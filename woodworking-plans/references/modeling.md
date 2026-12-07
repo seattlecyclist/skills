@@ -108,6 +108,28 @@ The shape entries:
 { lathe: [[15, 0], [15, 0.5], { arc: [14.75, 0.75], center: [14.75, 0.5] }], axis: 'z' }
 ```
 
+- A part that runs at an angle in plan (a 45° bracket, a diagonal stretcher, a leg turned to face
+  the diagonal) still gets its taper, arch or bevel down its own length: give the `outline` or
+  `cutout` a `turn`. The profile is seen along a level line turned `turn` degrees about z
+  (counter-clockwise from above), drawn as if the part ran along x (`axis: 'y'`: u along the part,
+  v the height z) or seen end on (`axis: 'x'`: u across the part, v the height). u is measured from
+  `from: [x, y]` (default the part's origin) along the turned direction. Use two turned outlines
+  for a stick at 45°: one for its width, one for its taper. The cut list notes the taper in the
+  part's own plane; print the true outline with `pattern: true`.
+
+```js
+// bracket 1-3/4 wide running at 45° from (7.76, 6.51): 2-1/4" tall at the leg, tapering to 1-1/2" at the hub 6-7/8" on
+{ outline: [[-0.875, 7], [0.875, 7], [0.875, 12], [-0.875, 12]], axis: 'x', turn: 45, from: [7.76, 6.51] },   // its width
+{ outline: [[-1, 7], [7.875, 7], [7.875, 10.125], [1, 10.875], [-1, 10.875]], axis: 'y', turn: 45, from: [7.76, 6.51] }   // its taper
+```
+
+- Every joint closes. Where the end of an angled or shaped part meets another part, that part must
+  cover the end: no open gap where a square end meets a sloped or turned face (a bracket set on a
+  splayed leg's corner), and no end hanging past a smaller mate (a 2-1/4" bracket on a 1-1/2" hub).
+  The check fails these as `open-joint`. Close them the way the shop does: cut the end to the
+  mating face's angle or slope, turn one part so a flat face meets the other, or taper the part
+  from one end to the other so each end fits its mate. A smaller block set inside a larger face
+  (a spacer on a leg top) is a reveal, and fine.
 - `outline` keeps what is inside the profile; `cutout` removes it. `span: [from, to]` limits either
   to part of the blank along the axis (a taper that stops partway through the thickness).
 - `roundover` and `chamfer` ease the blank's straight edges. To ease a shaped edge (a round seat,
@@ -148,8 +170,12 @@ The shape entries:
 `scripts/explode.js` works these out from the joints when `explode` is left out: each part moves
 out of its joint (up out of a slot, along a tenon, off a face), far enough to clear it, starting from
 the furthest part it joins; a part held from both sides spreads them; later sections move off as a
-unit. Set vectors by hand only when the render check or a look at the views says one is wrong, using
-these rules:
+unit. Last, an anti-collision pass (`separate` in plan-core.js) checks every pair of parts at full
+explode, judged on their blanks before grooves and mortises are cut, and pushes any that overlap apart
+along a direction one of them already travels (the top rail lifts above a panel rising out of the
+bottom rail); hand-set vectors move only when nothing else can. The 3D view runs the same pass, so
+older pages are fixed when they load. Set vectors by hand only when the render check or a look at
+the views says one is wrong, using these rules:
 
 - Move parts along the direction they are assembled: rails up out of slots, tenoned parts away
   from mortises, drawers out the front, tops up.

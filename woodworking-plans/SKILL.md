@@ -62,7 +62,8 @@ Copy `examples/skeleton/plan.js`. Every driving number goes in `PARAMS`; derive 
   stair-step cuts: `outline` for arched or curved edges, round and oval tops and tapers,
   `cutout` for mitres, bevels, coves and curved cutouts, `lathe` for turned legs and round tops
   with an edge profile, `splay` for legs splayed one or both ways, `roundover` and `chamfer` for
-  eased edges (`ease` on an outline for a round-over that follows a curve). The box is the blank;
+  eased edges (`ease` on an outline for a round-over that follows a curve), and `turn` on an
+  outline or cutout for a taper down a part that runs at an angle in plan. The box is the blank;
   the shape is what you saw, rout or turn from it. See `modeling.md` (Curves and angles). A builder who
   says the curve looks like steps is right: there is no resolution to raise; use a shape. The
   drawings and cut list give every angle in degrees and every radius (with its rise or centre)
@@ -100,13 +101,46 @@ Copy `examples/skeleton/plan.js`. Every driving number goes in `PARAMS`; derive 
   hinge cannot reach is wrong, not something to adjust out. Count hinges by height and weight (2 to
   36" and 20 lb, 3 to 60", 4 to 84"), 3"–4" from the ends. Model the doors, the hinges as hardware
   parts on the hinge edge, and the 35 mm cup bores at the maker's depth in `bores`. Declare every
-  opening in `doors` (plan-schema.md): the check proves each door against its hinge and the page
+  opening in `doors` (plan-schema.md), once: two doors that share an opening are one entry with
+  `hinged: 'pair'`, not a left and a right entry over the same opening. The check proves each door against its hinge and the page
   prints the Door Breakout. List the hinges by maker and model with their plates, and the pulls with
   their screws. The wall cabinet example shows the whole pattern.
 - Leave `explode` and `callout` out; they are worked out from the joints. Set them only to fix a
   view the render check shows is wrong (including a "balloon leaders cross" warning that reads badly). Drawers are the exception: auto explode lifts parts out of
   their grooves, so set boxes, slides and fronts by hand to come out the front (the dresser does).
 - Number parts in build order across sections; write `steps` in build order with the parts each adds.
+- Pick solid-wood thicknesses the way the lumber comes: 3/4, 5/8 and 1/2 plane from 4/4, 1"
+  from 5/4, 1-1/4 from 6/4, 1-1/2 and 1-3/4 from 8/4. An odd thickness costs a board of its own;
+  the check warns (`lumber-yield`) when a stock group uses under 35% of the wood drawn for it.
+  Leave `stock.board` out for hardwood: the diagrams pick the board widths and lengths that waste
+  least. Set `stock.buy: 'dimensional'` only when the builder buys S4S boards by count.
+- Typed dimension labels must match what they span (`dim-label` error; leave `text` off and the
+  drawing prints the true size), and sizes written in the steps should match the parts they name
+  (`text-size` warning). `render_check.js` re-measures every drawn dimension as well.
+- The check builds the plan 200 times with ordinary shop error (cuts off by up to 1/32", thickness
+  by 1/64") and placing each part off the faces it is glued or seated against. A clearance of 1/4"
+  or less that closes, or a loose piece that stops fitting between its neighbours, in 5% of builds
+  is a `fragile-fit` warning; two chains of parts that meet more than 1/16" out in 10% of builds is
+  `stack-up`. Leave the clearance it names, or tell the builder to cut that part to fit after the
+  rest is assembled. `meta.check.saw_error` and `thickness_error` change the error assumed.
+- Strength and stability (Wood Handbook numbers by species):
+  - `shelf-sag`: a shelf between supports, with any edge strip glued along it, against the
+    Sagulator's 0.02" per foot under 25 lb per sq ft of books. Give a part `load` (lb per sq ft)
+    to check something else that carries weight.
+  - `tip-over`: a free-standing piece 27" or taller and 30 lb or more. With drawers or doors it is
+    put through the ASTM F2057-23 tests: drawers two-thirds out and filled with 8.5 lb per cu ft,
+    a 10 lb push at the highest hand-hold up to 56", and a 60 lb child on the front of each
+    drawer, with the back raised 1.5° as on carpet. Anything else gets the push test (`tip-risk`).
+    It is a warning until the standard's text is confirmed (`meta.check.tip_fail: true` makes it
+    an error). Declare `interlock` on a `drawers` record when only one drawer of each bank can
+    open, and `meta.mount: 'wall'` (or `'built-in'`) for pieces anchored to the building.
+  - `drawer-path`: each drawer's box and front run out the length of the slides without hitting
+    the case or the drawers around them (an error).
+  - `wood-movement`: a solid part floating across its grain (a panel in grooves, an inset front)
+    needs half its seasonal movement (4% moisture swing) as room.
+- To measure the model while reviewing, `PlanCore.measure(M, plan, question)` answers in words:
+  `{ part }`, `{ between: [a, b] }`, `{ at: [x, y, z] }` and `{ slide: [ids], toward: '-y' }` (how far
+  those parts move together before they hit wood, and what).
 - `materials` colours are illustration tints, yellow to gold (maple about `#f2e38a`), not photo-real wood.
 
 Then the shop paperwork. The page already derives the shopping list, tools list, shop cut list,
@@ -179,6 +213,6 @@ reference PDF pages, not memory.
 
 ## Style
 
-The template already draws the magazine look (`style-guide.md` has it page by page). Write steps
-short and imperative, and say why when it isn't obvious ("pare the slot bottoms flat; the rails
-bear on them").
+The template already draws the plan: a magazine supplement's structure in a design-review look
+(`style-guide.md` has both). Write steps short and imperative, and say why when it isn't obvious
+("pare the slot bottoms flat; the rails bear on them").

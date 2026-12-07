@@ -1,0 +1,597 @@
+{
+ "meta": {
+  "series": "Shop Plan",
+  "plan_no": "001",
+  "rev": "D",
+  "date": "Sketch",
+  "title": "Splayed-Leg Coffee Table",
+  "subtitle": "Walnut, floating bevelled top, four diagonal legs",
+  "overall": {
+   "w": 54,
+   "d": 24,
+   "h": 12.375
+  },
+  "wood": "Walnut"
+ },
+ "materials": {
+  "wood": {
+   "color": "#e8c27a"
+  }
+ },
+ "parts": [
+  {
+   "id": "1",
+   "name": "Legs",
+   "qty": 4,
+   "t": 7.5416,
+   "w": 7.5416,
+   "l": 10.875,
+   "material": "Walnut",
+   "stock": "solid",
+   "note": "Splayed out along the diagonal, about 32\u00b0 from plumb seen from the corner (24\u00b0 in the front and side views), and turned 45\u00b0 so a flat face meets the bracket; top and foot cut level.",
+   "shape": [
+    {
+     "box": [
+      1.3082,
+      0.0582,
+      0,
+      7.5416,
+      7.5416,
+      10.875
+     ]
+    },
+    {
+     "outline": [
+      [
+       1.8412,
+       0
+      ],
+      [
+       3.9092,
+       0
+      ],
+      [
+       10.7567,
+       10.875
+      ],
+      [
+       8.6887,
+       10.875
+      ]
+     ],
+     "axis": "y",
+     "turn": 45,
+     "tool": "bandsaw"
+    },
+    {
+     "outline": [
+      [
+       -1.7589,
+       -1
+      ],
+      [
+       -0.0089,
+       -1
+      ],
+      [
+       -0.0089,
+       11.875
+      ],
+      [
+       -1.7589,
+       11.875
+      ]
+     ],
+     "axis": "x",
+     "turn": 45,
+     "tool": "tablesaw"
+    }
+   ],
+   "instances": [
+    {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "explode": [
+      -3.25,
+      -3.25,
+      0
+     ]
+    },
+    {
+     "at": [
+      54,
+      0,
+      0
+     ],
+     "mirror": "x",
+     "explode": [
+      3.25,
+      -3.25,
+      0
+     ]
+    },
+    {
+     "at": [
+      0,
+      24,
+      0
+     ],
+     "mirror": "y",
+     "explode": [
+      -3.25,
+      3.25,
+      0
+     ]
+    },
+    {
+     "at": [
+      54,
+      24,
+      0
+     ],
+     "rot": 180,
+     "explode": [
+      3.25,
+      3.25,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "name": "Brackets",
+   "qty": 4,
+   "t": 2.25,
+   "w": 6.6331,
+   "l": 6.6331,
+   "material": "Walnut",
+   "stock": "solid",
+   "note": "Runs at 45\u00b0 in plan from the leg to the hub. Straight taper in height, 2-1/4\" at the leg to 1-1/2\" at the hub; the leg end is cut to the leg's slope so it sits flat on the leg's face.",
+   "shape": [
+    {
+     "box": [
+      6.6107,
+      5.3607,
+      8.625,
+      6.6331,
+      6.6331,
+      2.25
+     ]
+    },
+    {
+     "outline": [
+      [
+       -1.7589,
+       7.625
+      ],
+      [
+       -0.0089,
+       7.625
+      ],
+      [
+       -0.0089,
+       11.625
+      ],
+      [
+       -1.7589,
+       11.625
+      ]
+     ],
+     "axis": "x",
+     "turn": 45,
+     "tool": "bandsaw"
+    },
+    {
+     "outline": [
+      [
+       8.7104,
+       7.625
+      ],
+      [
+       16.9706,
+       7.625
+      ],
+      [
+       16.9706,
+       10.125
+      ],
+      [
+       10.7567,
+       10.875
+      ]
+     ],
+     "axis": "y",
+     "turn": 45,
+     "tool": "bandsaw"
+    }
+   ],
+   "instances": [
+    {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "explode": [
+      -3.25,
+      -3.25,
+      0
+     ]
+    },
+    {
+     "at": [
+      54,
+      0,
+      0
+     ],
+     "mirror": "x",
+     "explode": [
+      3.25,
+      -3.25,
+      0
+     ]
+    },
+    {
+     "at": [
+      0,
+      24,
+      0
+     ],
+     "mirror": "y",
+     "explode": [
+      -3.25,
+      3.25,
+      0
+     ]
+    },
+    {
+     "at": [
+      54,
+      24,
+      0
+     ],
+     "rot": 180,
+     "explode": [
+      3.25,
+      3.25,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "name": "Spacer Blocks",
+   "qty": 4,
+   "t": 0.5,
+   "w": 1.7678,
+   "l": 1.7678,
+   "material": "Walnut",
+   "stock": "solid",
+   "shape": [
+    {
+     "box": [
+      6.6161,
+      5.3661,
+      10.875,
+      1.7678,
+      1.7678,
+      0.5
+     ]
+    },
+    {
+     "outline": [
+      [
+       6.6161,
+       6.25
+      ],
+      [
+       7.5,
+       5.3661
+      ],
+      [
+       8.3839,
+       6.25
+      ],
+      [
+       7.5,
+       7.1339
+      ]
+     ],
+     "axis": "z"
+    }
+   ],
+   "instances": [
+    {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "explode": [
+      -3.25,
+      -3.25,
+      0
+     ]
+    },
+    {
+     "at": [
+      54,
+      0,
+      0
+     ],
+     "mirror": "x",
+     "explode": [
+      3.25,
+      -3.25,
+      0
+     ]
+    },
+    {
+     "at": [
+      0,
+      24,
+      0
+     ],
+     "mirror": "y",
+     "explode": [
+      -3.25,
+      3.25,
+      0
+     ]
+    },
+    {
+     "at": [
+      54,
+      24,
+      0
+     ],
+     "rot": 180,
+     "explode": [
+      3.25,
+      3.25,
+      0
+     ]
+    }
+   ],
+   "note": "Turned 45\u00b0 with the leg, centred on its top."
+  },
+  {
+   "id": "4",
+   "name": "Hub Blocks",
+   "qty": 2,
+   "t": 1.5,
+   "w": 2.5,
+   "l": 1.75,
+   "material": "Walnut",
+   "stock": "solid",
+   "note": "Pointed outer end: two 45\u00b0 faces for the brackets.",
+   "shape": [
+    {
+     "box": [
+      -1.25,
+      -1.25,
+      8.625,
+      1.75,
+      2.5,
+      1.5
+     ]
+    },
+    {
+     "outline": [
+      [
+       -1.25,
+       0
+      ],
+      [
+       0,
+       -1.25
+      ],
+      [
+       0.5,
+       -1.25
+      ],
+      [
+       0.5,
+       1.25
+      ],
+      [
+       0,
+       1.25
+      ]
+     ],
+     "axis": "z",
+     "tool": "bandsaw"
+    }
+   ],
+   "instances": [
+    {
+     "at": [
+      13.25,
+      12,
+      0
+     ],
+     "explode": [
+      -3.25,
+      0,
+      0
+     ]
+    },
+    {
+     "at": [
+      40.75,
+      12,
+      0
+     ],
+     "mirror": "x",
+     "explode": [
+      3.25,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "name": "Stretcher",
+   "qty": 1,
+   "t": 1.25,
+   "w": 1.5,
+   "l": 26.5,
+   "material": "Walnut",
+   "stock": "solid",
+   "shape": [
+    {
+     "box": [
+      0,
+      0,
+      0,
+      26.5,
+      1.25,
+      1.5
+     ]
+    }
+   ],
+   "instances": [
+    {
+     "at": [
+      13.75,
+      11.375,
+      8.625
+     ],
+     "explode": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "name": "Top",
+   "qty": 1,
+   "t": 1,
+   "w": 24,
+   "l": 54,
+   "material": "Walnut",
+   "stock": "solid",
+   "note": "Bevelled underneath all round, leaving a 3/8\" edge.",
+   "shape": [
+    {
+     "box": [
+      0,
+      0,
+      0,
+      54,
+      24,
+      1
+     ]
+    },
+    {
+     "cutout": [
+      [
+       -1,
+       0.8523
+      ],
+      [
+       2.75,
+       0
+      ],
+      [
+       2.75,
+       -1
+      ],
+      [
+       -1,
+       -1
+      ]
+     ],
+     "axis": "y"
+    },
+    {
+     "cutout": [
+      [
+       51.25,
+       0
+      ],
+      [
+       55,
+       0.8523
+      ],
+      [
+       55,
+       -1
+      ],
+      [
+       51.25,
+       -1
+      ]
+     ],
+     "axis": "y"
+    },
+    {
+     "cutout": [
+      [
+       -1,
+       0.8523
+      ],
+      [
+       2.75,
+       0
+      ],
+      [
+       2.75,
+       -1
+      ],
+      [
+       -1,
+       -1
+      ]
+     ],
+     "axis": "x"
+    },
+    {
+     "cutout": [
+      [
+       21.25,
+       0
+      ],
+      [
+       25,
+       0.8523
+      ],
+      [
+       25,
+       -1
+      ],
+      [
+       21.25,
+       -1
+      ]
+     ],
+     "axis": "x"
+    }
+   ],
+   "instances": [
+    {
+     "at": [
+      0,
+      0,
+      11.375
+     ],
+     "explode": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

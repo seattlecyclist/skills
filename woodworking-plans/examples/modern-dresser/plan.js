@@ -240,7 +240,7 @@ module.exports = function build(P = PARAMS, J = require('../../scripts/joints.js
     const z0 = Math.max(T, R.bot), z1 = Math.min(zInTop, R.top + P.rowGap);
     return { name: NAMES[R.i] + ' drawers', slide: 'accuride-3832', length: S.l,
       opening: { at: banks.map(bx => [bx, 0, r(Z0 + z0)]), w: bankW, h: r(z1 - z0), d: backY },
-      box: [d.sides.id, d.fb.id, d.bot.id], slides: slides.id, front: { part: f.id, style: 'full-overlay' },
+      box: [d.sides.id, d.fb.id, d.bot.id], slides: slides.id, front: { part: f.id, style: 'full-overlay' }, pull: { item: 'routed finger pull on the back of the front\'s bottom edge' },
       waive: { 'drawer-wide': 'clothes weigh far less than the 100 lb rating, and the rabbeted, glued boxes stay square. For tools or files, use a slide rated for wide drawers (Accuride 3640 is rated on a 42" drawer).' } };
   });
 

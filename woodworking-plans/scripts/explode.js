@@ -12,6 +12,9 @@
  * The first part of each later section starts from its own offset, so assemblies stay together.
  *
  * Instances that already have `explode` keep it; set every explode by hand only to override.
+ * Last comes an anti-collision pass: any two copies whose blanks still overlap at full explode are
+ * pushed apart along a direction one of them already travels (hand-set vectors move only when nothing
+ * else can), so the exploded view never shows one part sitting through another.
  */
 (function () {
   'use strict';
@@ -128,9 +131,15 @@
       r.E = mean.slice(); r.E[a] = (from + pad) * dir[a];
       for (const x of use) x.q.deps.add(r.p.id);
     }
+    // last, no two copies may overlap at full explode: push any that still do apart (plan-core separate)
+    for (const r of all) r.I.explode = r.E.slice();
+    // a tall stack of parts resting on each other comes off as one block, not one pad per layer
+    const stacked = new Set(C.unstack(M, { keep: (p, I) => !!raw[p.index][I.index] }).flatMap(c => c.parts));
+    const pushed = new Set(C.separate(M, { fixed: (p, I) => !!raw[p.index][I.index] }).map(m => m.part + '#' + m.index).concat([...stacked]));
+    for (const r of all) r.E = r.I.explode.slice();
     const q = v => Math.sign(v) * Math.round(Math.abs(v) * 4) / 4;
     for (const r of all) {
-      if (r.fixed) continue;
+      if (r.fixed && !pushed.has(r.p.id + '#' + r.I.index)) continue;
       const src = plan.parts[r.p.index];
       if (!src.instances || !src.instances.length) src.instances = [{ at: [0, 0, 0] }];
       src.instances[r.I.index].explode = r.E.map(v => q(v) || 0);

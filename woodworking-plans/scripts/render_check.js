@@ -8,7 +8,9 @@
  * plan.pdf from the page's own Printable PDF link. Prints one line per problem:
  *   page errors, NaN in drawings, balloons that overlap or leave the drawing, section views that
  *   did not render, sideways scrolling on a phone, parts that pass through each other at full
- *   explode, and PDF failures. Exit code 1 when there is a problem.
+ *   explode, and PDF failures. Exit code 1 when there is a problem. Every drawn dimension is
+ *   re-measured: its line against the distance it stands for, and its printed figure against its label.
+ * Every angle figure must sit nearer its own corner than any other corner in its view.
  * Also prints warnings that do not fail the check: balloon leaders that cross each other (the style
  * asks that they not, but allows it now and then; fix with a part's `callout` if it reads badly).
  *
@@ -56,6 +58,9 @@ try { ({ chromium } = require('playwright')); } catch (e) { console.error('Playw
   const ctx = await b.newContext({ acceptDownloads: true, viewport: { width: 1200, height: 900 } });
   const pg = await ctx.newPage(); watch(pg, 'desktop'); await route(pg);
   await pg.goto('file://' + html); await pg.waitForTimeout(4000);
+  // the 3D view opens without callouts; turn them on so its balloons are checked too
+  await pg.evaluate(() => { const b = document.getElementById('lbl'); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); });
+  await pg.waitForTimeout(500);
   const audit = await pg.evaluate(() => {
     const out = [];
     for (const el of document.querySelectorAll('svg *')) for (const a of el.getAttributeNames()) if (/NaN|Infinity/.test(el.getAttribute(a))) { out.push('NaN in a drawing: <' + el.tagName + ' ' + a + '="' + el.getAttribute(a) + '">'); break; }
@@ -73,8 +78,38 @@ try { ({ chromium } = require('playwright')); } catch (e) { console.error('Playw
     const o3 = document.getElementById('ov'); if (o3 && +o3.dataset.crossings) xs.push('3D view: ' + o3.dataset.crossings + ' pair(s) of balloon leaders cross');
     const ov = document.getElementById('ov');
     if (ov) { const c = [...ov.querySelectorAll('g > circle:not(.ltr)')].filter(x => +x.getAttribute('r') > 5).map(x => [+x.getAttribute('cx'), +x.getAttribute('cy'), +x.getAttribute('r')]); c.forEach((p, i) => c.slice(i + 1).forEach(q => { if (Math.hypot(p[0] - q[0], p[1] - q[1]) < p[2] + q[2] - 1) out.push('3D view: two balloons overlap'); })); }
-    return { out, warn: xs };
+    // every drawn dimension, re-measured: the drawn line against the distance it stands for, and the
+    // printed figure (whole number, raised numerator, denominator) against the label it was given and,
+    // for a plain length, against the distance
+    const C = window.PlanCore, K = 10, sheetOf = el => { const s = el.closest('section, figure, .detail'); const h = s && s.querySelector('h2, h3, figcaption, .ttl'); return h ? h.textContent.trim().slice(0, 60) : 'drawing'; };
+    let measured = 0;
+    for (const g of document.querySelectorAll('g.dim[data-len]')) {
+      const len = +g.dataset.len, label = g.dataset.label, ln = g.querySelectorAll(':scope > line')[2], t = g.querySelector('text');
+      if (!ln || !t) continue;
+      const drawn = Math.hypot(ln.x2.baseVal.value - ln.x1.baseVal.value, ln.y2.baseVal.value - ln.y1.baseVal.value) / K;
+      const pictorial = g.hasAttribute('data-pictorial');   // joint details foreshorten; their labels give true size
+      if (!pictorial && Math.abs(drawn - len) > 1 / 64) out.push(sheetOf(g) + ': the ' + label + ' dimension line is drawn ' + C.fmt(drawn) + ' long but measures ' + C.fmt(len) + ' in the model');
+      const fn = t.querySelector('tspan.fn'), fd = t.querySelector('tspan.fd');
+      let shown = null;
+      if (fn && fd) { const whole = t.firstChild && t.firstChild.nodeType === 3 ? +t.firstChild.textContent || 0 : 0; shown = whole + (+fn.textContent) / (+fd.textContent.replace('⁄', '')); }
+      const claim = C.labelClaim(label);
+      if (claim && shown != null && claim.lo === claim.hi && Math.abs(shown - claim.lo) > 1e-6) out.push(sheetOf(g) + ': the label ' + label + ' prints as ' + C.fmt(shown));
+      if (claim && !pictorial && (len < claim.lo - 1 / 32 || len > claim.hi + 1 / 32)) out.push(sheetOf(g) + ': the dimension labelled ' + label + ' spans ' + C.fmt(len));
+      measured++;
+    }
+    // every angle figure reads as its own corner's: nearer that corner than any other in its view
+    for (const g of document.querySelectorAll('g.meas')) {
+      const ts = [...g.querySelectorAll('text[data-corner]')], cs = ts.map(t => t.dataset.corner.split(',').map(Number));
+      ts.forEach((t, i) => {
+        // measured from where the figure is pinned: the end it is set flush from, or its middle
+        const bb = t.getBBox(), an = t.getAttribute('text-anchor'), m = [an === 'start' ? bb.x : an === 'end' ? bb.x + bb.width : bb.x + bb.width / 2, bb.y + bb.height / 2], d = c => Math.hypot(c[0] - m[0], c[1] - m[1]);
+        if (cs.some((c, j) => j !== i && Math.hypot(c[0] - cs[i][0], c[1] - cs[i][1]) > 1e-3 && d(c) < d(cs[i]))) out.push(sheetOf(g) + ': the ' + t.textContent + ' angle sits nearer another corner than its own');
+      });
+    }
+    if (!measured && document.querySelector('g.dim')) xs.push('no dimensions carry data-len; the dimension audit did not run');
+    return { out, warn: xs, measured };
   });
+  if (audit.measured) console.log('Dimensions re-measured: ' + audit.measured);
   problems.push(...audit.out.map(a => 'desktop: ' + a));
   warnings.push(...audit.warn.map(a => 'desktop: ' + a));
   await pg.screenshot({ path: path.join(outDir, 'desktop.png'), fullPage: true });
