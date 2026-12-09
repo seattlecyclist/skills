@@ -15,7 +15,7 @@ import sys
 import urllib.error
 import urllib.request
 
-DEFAULT_URL = "https://3dprinter.mikeporter.ai"
+DEFAULT_URL = "https://partwire.mikeporter.ai"
 
 
 def main():
