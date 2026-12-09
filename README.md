@@ -9,6 +9,7 @@ Each skill is a folder with a `SKILL.md`, and each has a section below with what
 | [end-grain-boards](#end-grain-boards) | Design end-grain cutting boards with 3D cubes, stars or any geometric pattern: a checked cut list, glue-up and re-cut sequence, diagrams and a photoreal render. |
 | [gta-render](#gta-render) | Turn a photo of people into painted open-world crime-game poster art with a neon sunset or any scene, keeping every face recognisable. |
 | [motion-video](#motion-video) | Make a short promo or explainer motion video for any product: real screens, 3D objects that assemble and get measured, captions, sound, voiceover, in 16:9 and 9:16. |
+| [print-ready-check](#print-ready-check) | Check that a 3D-printable part an agent designed (CadQuery, build123d, OpenSCAD, STL) will really print: verdict, fixes with coordinates, best orientation, time and grams. |
 | [plan-to-photo](#plan-to-photo) | Turn a furniture plan and a description of a room into a photorealistic render of the piece in that room, built from the plan's exact geometry. |
 | [woodworking-plans](#woodworking-plans) | Design furniture and shop projects as magazine-style woodworking plans with a 3D exploded view, cut list and drawings, with every design checked for fit and joinery. |
 
@@ -24,6 +25,7 @@ ln -s ~/src/skills/annotated-demo-video ~/.claude/skills/annotated-demo-video
 ln -s ~/src/skills/end-grain-boards ~/.claude/skills/end-grain-boards
 ln -s ~/src/skills/gta-render ~/.claude/skills/gta-render
 ln -s ~/src/skills/motion-video ~/.claude/skills/motion-video
+ln -s ~/src/skills/print-ready-check ~/.claude/skills/print-ready-check
 ln -s ~/src/skills/plan-to-photo ~/.claude/skills/plan-to-photo
 ln -s ~/src/skills/woodworking-plans ~/.claude/skills/woodworking-plans
 ```
@@ -345,6 +347,28 @@ python3 $MV/scripts/mix.py film.mp4 --sfx film.sfx.wav --vo vo.wav --out final.m
 ```
 
 Full workflow, beat sheet, principles, voiceover paths and pitfalls: [motion-video/SKILL.md](motion-video/SKILL.md).
+
+---
+
+## print-ready-check
+
+Before a coding agent shows you a part it designed for 3D printing, it checks that the part will really
+print. It exports an STL locally (CadQuery, build123d, OpenSCAD), sends it to a free checker, and loops on
+the fixes until the verdict is `ready`.
+
+**What you get**
+
+- A verdict: ready, ready with warnings, not ready, or needs a mesh.
+- Each problem with a concrete fix and its coordinates in the model's own frame. The checks cover walls
+  thinner than 0.4 or 0.8 mm, open edges, separate solids, bed fit (with the scale that fits), overhangs
+  and support, plate contact, gaps that fuse, and inch exports read as millimetres.
+- The best of six orientations, with the `rotate()` for OpenSCAD and CadQuery.
+- Print time and grams, labelled as an estimate unless a real Bambu Studio slice ran.
+- A report link to hand to a person.
+
+`scripts/check.py` uses only the Python standard library. The same check is an MCP tool
+(`check_print_ready`, no token) and a plain HTTP endpoint (`POST /api/print-ready`).
+The checker is tuned for a Bambu Lab X2D with a 0.4 mm nozzle. Python is never run on the server.
 
 ---
 
