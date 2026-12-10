@@ -363,12 +363,12 @@ the fixes until the verdict is `ready`.
   thinner than 0.4 or 0.8 mm, open edges, separate solids, bed fit (with the scale that fits), overhangs
   and support, plate contact, gaps that fuse, and inch exports read as millimetres.
 - The best of six orientations, with the `rotate()` for OpenSCAD and CadQuery.
-- Print time and grams, labelled as an estimate unless a real Bambu Studio slice ran.
+- Print time and grams, labelled as an estimate unless a real slicer ran.
 - A report link to hand to a person.
 
 `scripts/check.py` uses only the Python standard library. The same check is an MCP tool
 (`check_print_ready`, no token) and a plain HTTP endpoint (`POST /api/print-ready`).
-The checker is tuned for a Bambu Lab X2D with a 0.4 mm nozzle. Python is never run on the server.
+The checker is tuned for FDM printing with a 0.4 mm nozzle. Python is never run on the server.
 
 ---
 
