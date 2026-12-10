@@ -32,6 +32,20 @@ python3 scripts/check.py part.stl --material PLA --units in
 python3 scripts/check.py part.scad                 # OpenSCAD source, if the server can render it
 ```
 
+Say how the part will be used, so the check can judge it and the estimate matches:
+
+```bash
+python3 scripts/check.py bracket.stl --strength strong --load-axis z     # it carries load along Z
+python3 scripts/check.py lid.stl --cosmetic-face +z --hole-fit slide      # the top shows, pins slide in its holes
+python3 scripts/check.py mount.stl --inserts 4 --insert-size M3 --quantity 10
+python3 scripts/check.py part.stl --infill-pct 40 --walls 4 --layer-mm 0.16   # expert overrides
+```
+
+Pick `--strength` and `--load-axis` whenever the part takes load. FDM parts are weakest between layers.
+The check then picks a way up that keeps the layers from splitting, and warns when it can't (`strength_direction`).
+`--cosmetic-face` keeps the visible face off the supports (`cosmetic_face`). `--hole-fit` checks hole clearances
+(`holes`).
+
 The script needs only the Python standard library. It prints a short summary and writes the full report
 to `part.print-ready.json`. It exits 0 when the part is ready, 1 when it prints with warnings, and 2 when
 it is not ready or the check could not run. Set `PRINT_READY_URL` to use another server.
@@ -67,6 +81,9 @@ purpose or a deliberately thin flexure. Then say so. Typical fixes:
 | bed_contact | Add a flat of at least 6 × 6 mm on the bottom |
 | gaps | Leave 0.3 mm or more between faces that must stay apart |
 | units | Export in mm, or pass `--units in` |
+| strength_direction | Re-orient or redesign so the load runs along the layers, not across them |
+| cosmetic_face | Put the visible face up, or away from the plate and the supports |
+| holes | Size the holes for the fit given (press, slide or loose) |
 
 Stop when the verdict is `ready`, or when every warning that remains is intended and explained.
 Re-check after every change: fixes interact. A thicker wall can push the part off the bed.

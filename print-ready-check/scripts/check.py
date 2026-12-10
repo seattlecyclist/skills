@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Send an STL (or OpenSCAD source) to the print-ready checker and print the verdict.
 
-    python3 check.py part.stl [--material PETG|PLA] [--units mm|in] [--no-slice] [--url URL]
+    python3 check.py part.stl [--material PETG|PLA|TPU] [--units mm|in] [--strength strong] [--load-axis z] ...
+
+Print settings (all optional): --colour, --strength light|standard|strong, --finish draft|standard|fine,
+--quantity N, --load-axis x|y|z, --cosmetic-face +z, --hole-fit as_modelled|press|slide|loose,
+--inserts N, --insert-size M3, and expert overrides --infill-pct, --walls, --layer-mm.
 
 Exit 0 = ready, 1 = ready with warnings, 2 = not ready / needs a mesh / error.
 The full JSON report is written next to the file as <name>.print-ready.json.
@@ -21,9 +25,15 @@ DEFAULT_URL = "https://partwire.mikeporter.ai"
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("file", help="part.stl (binary or ASCII) or part.scad")
-    ap.add_argument("--material", default="PETG", choices=["PETG", "PLA"])
+    ap.add_argument("--material", default="PETG", choices=["PETG", "PLA", "TPU"])
     ap.add_argument("--units", default="mm", choices=["mm", "in"])
     ap.add_argument("--no-slice", action="store_true", help="skip the real slicer even if the server has it (faster)")
+    for flag, kw in [("--colour", {}), ("--strength", {"choices": ["light", "standard", "strong"]}),
+                     ("--finish", {"choices": ["draft", "standard", "fine"]}), ("--quantity", {"type": int}),
+                     ("--load-axis", {"choices": ["x", "y", "z"]}), ("--cosmetic-face", {"choices": ["+x", "-x", "+y", "-y", "+z", "-z"]}),
+                     ("--hole-fit", {"choices": ["as_modelled", "press", "slide", "loose"]}), ("--inserts", {"type": int}),
+                     ("--insert-size", {}), ("--infill-pct", {"type": int}), ("--walls", {"type": int}), ("--layer-mm", {"type": float})]:
+        ap.add_argument(flag, **kw)
     ap.add_argument("--url", default=os.environ.get("PRINT_READY_URL", DEFAULT_URL))
     args = ap.parse_args()
 
@@ -31,6 +41,9 @@ def main():
     with open(args.file, "rb") as f:
         data = f.read()
     body = {"filename": name, "material": args.material, "units": args.units, "slice": not args.no_slice}
+    for key in ["colour", "strength", "finish", "quantity", "load_axis", "cosmetic_face", "hole_fit", "inserts", "insert_size", "infill_pct", "walls", "layer_mm"]:
+        if getattr(args, key) is not None:
+            body[key] = getattr(args, key)
     if name.lower().endswith(".scad"):
         body["source"] = data.decode("utf-8", "replace")
     elif name.lower().endswith(".py"):
@@ -74,6 +87,9 @@ def main():
     o = report.get("orientation")
     if o and not o.get("as_modelled"):
         print(f"  Best way up: {o['up']} up -> OpenSCAD {o['openscad']}" + (f", CadQuery {o['cadquery']}" if o.get("cadquery") else ""))
+    total = report.get("total")
+    if total:
+        print(f"  Total for {total.get('quantity', '')}: {total.get('time', '')} {total.get('grams', '')} g".rstrip())
     if report.get("report_url"):
         print(f"  Report: {report['report_url']}")
     print(f"  Full JSON: {out}")
