@@ -8,7 +8,7 @@ description: Check that a 3D-printable part you designed (CadQuery, build123d, O
 A model that looks right in code can still fail on the printer: walls thinner than the nozzle, open
 edges, a part too big for the bed, overhangs that sag, a sphere with no flat face to stand on, or an
 inch export read as millimetres. This skill sends the part to a free checker and loops on the fixes
-until it is ready. The checker is tuned for a Bambu Lab X2D (0.4 mm nozzle, 256 × 256 × 260 mm bed).
+until it is ready. The checker is tuned for FDM printing with a 0.4 mm nozzle and a 256 × 256 × 260 mm build volume.
 Its rules hold for most 0.4 mm FDM printers.
 
 ```
@@ -48,7 +48,7 @@ Send `stl_base64` or `source`.
 - `orientation`: the best way up, with `openscad` (`rotate([...])`) and `cadquery` (`.rotate(...)`). Rotate the
   part in your code if you hand over a print-ready file. Otherwise tell the person which face goes down.
 - `estimate`: `time`, `grams`, `support_grams`. When `source` is `estimate` (±30%), say so. When it is `slicer`,
-  the numbers come from a real Bambu Studio slice.
+  the numbers come from a real slicer run.
 - `report_url`: a page with the same report for a person. Include it when you hand over.
 - `ai_fix`: an optional AI-drafted code change. Treat it as a suggestion, not as a check.
 
