@@ -23,6 +23,7 @@ The checker never runs your Python, so export on this machine first:
 - **build123d**: `export_stl(part, "part.stl")`
 - **OpenSCAD**: `openscad -o part.stl part.scad` (or send the .scad itself if it has no import, include or use)
 - Export in **millimetres**. If the model is in inches, pass `--units in`.
+- **Image-to-3D models** (a GLB from Hunyuan3D, Meshy, Tripo or TRELLIS): send the GLB as it is with one real measurement, `--real-size "4 in"` (height unless `--real-size-axis` says width, depth or longest). Ask your person how big it should be; never guess. Walls under 1.2 mm are flagged on these.
 
 ## 2. Check it
 
@@ -55,7 +56,7 @@ Send `stl_base64` or `source`.
 
 ## 3. Read the report
 
-- `verdict`: `ready`, `ready_with_warnings`, `not_ready`, or `needs_mesh` (you sent code: export an STL).
+- `verdict`: `ready`, `ready_with_warnings`, `not_ready`, `needs_mesh` (you sent code: export an STL), or `needs_size` (a GLB or other unitless AI mesh: ask your person how big it should be and pass `--real-size "4 in"`).
 - `checks[]`: `code`, `status` (pass, warn, fail), `detail`, `fix`, and for thin walls and gaps `where.box_mm`
   and `where.points_mm`, which give the coordinates of the problem in your model's own frame. Use them to find
   the feature in your code.

@@ -6,6 +6,8 @@
 Print settings (all optional): --colour, --strength light|standard|strong, --finish draft|standard|fine,
 --quantity N, --load-axis x|y|z, --cosmetic-face +z, --hole-fit as_modelled|press|slide|loose,
 --inserts N, --insert-size M3, and expert overrides --infill-pct, --walls, --layer-mm.
+A GLB (or unitless OBJ) from an image-to-3D tool needs one real measurement:
+    python3 check.py model.glb --real-size "4 in" [--real-size-axis height|width|depth|longest]
 
 Exit 0 = ready, 1 = ready with warnings, 2 = not ready / needs a mesh / error.
 The full JSON report is written next to the file as <name>.print-ready.json.
@@ -24,7 +26,7 @@ DEFAULT_URL = "https://partwire.mikeporter.ai"
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("file", help="part.stl (binary or ASCII) or part.scad")
+    ap.add_argument("file", help="part.stl (binary or ASCII), .3mf, .obj, .step, .glb or part.scad")
     ap.add_argument("--material", default="PETG", choices=["PETG", "PLA", "TPU"])
     ap.add_argument("--units", default="mm", choices=["mm", "in"])
     ap.add_argument("--no-slice", action="store_true", help="skip the real slicer even if the server has it (faster)")
@@ -32,7 +34,9 @@ def main():
                      ("--finish", {"choices": ["draft", "standard", "fine"]}), ("--quantity", {"type": int}),
                      ("--load-axis", {"choices": ["x", "y", "z"]}), ("--cosmetic-face", {"choices": ["+x", "-x", "+y", "-y", "+z", "-z"]}),
                      ("--hole-fit", {"choices": ["as_modelled", "press", "slide", "loose"]}), ("--inserts", {"type": int}),
-                     ("--insert-size", {}), ("--infill-pct", {"type": int}), ("--walls", {"type": int}), ("--layer-mm", {"type": float})]:
+                     ("--insert-size", {}), ("--infill-pct", {"type": int}), ("--walls", {"type": int}), ("--layer-mm", {"type": float}),
+                     ("--real-size", {"help": 'one real measurement for a GLB/AI mesh, e.g. "4 in" or "100 mm"'}),
+                     ("--real-size-axis", {"choices": ["height", "width", "depth", "longest"]})]:
         ap.add_argument(flag, **kw)
     ap.add_argument("--url", default=os.environ.get("PRINT_READY_URL", DEFAULT_URL))
     args = ap.parse_args()
@@ -41,7 +45,7 @@ def main():
     with open(args.file, "rb") as f:
         data = f.read()
     body = {"filename": name, "material": args.material, "units": args.units, "slice": not args.no_slice}
-    for key in ["colour", "strength", "finish", "quantity", "load_axis", "cosmetic_face", "hole_fit", "inserts", "insert_size", "infill_pct", "walls", "layer_mm"]:
+    for key in ["colour", "strength", "finish", "quantity", "load_axis", "cosmetic_face", "hole_fit", "inserts", "insert_size", "infill_pct", "walls", "layer_mm", "real_size", "real_size_axis"]:
         if getattr(args, key) is not None:
             body[key] = getattr(args, key)
     if name.lower().endswith(".scad"):
