@@ -4,7 +4,7 @@
 //   node record.cjs storyboard.json --out ./walkthrough
 //
 // Writes <out>/frames/NN.png (already cropped to the viewport) and <out>/manifest.json, which
-// finish.py turns into the MP4, the contact sheet and the HTML player. See SKILL.md for the
+// finish.py turns into the MP4 and the contact sheet. See SKILL.md for the
 // storyboard format. Every run with the same storyboard and app state gives the same frames:
 // fixed viewport and scale, animations and carets off, fonts awaited, clock optionally frozen.
 const fs = require("fs");

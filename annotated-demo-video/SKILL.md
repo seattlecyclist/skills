@@ -1,22 +1,20 @@
 ---
 name: annotated-demo-video
-description: Produce a narrated, annotated walkthrough video of a real running web app — title and chapter cards, the exact elements ringed with caption cards, a closing "what happened" frame — as a shareable HTML player plus an MP4, deterministically from a JSON storyboard and verified with a contact sheet. Use for bug repros (before/after), feature or flow showcases, and "walk a stakeholder through this PR's affected surfaces". Triggers on "demo video", "bug repro video", "annotated walkthrough", "showcase this flow", "video of this PR for review".
+description: Produce a narrated, annotated walkthrough video of a real running web app — title and chapter cards, the exact elements ringed with caption cards, a closing "what happened" frame — as an MP4, deterministically from a JSON storyboard and verified with a contact sheet. Use for bug repros (before/after), feature or flow showcases, and "walk a stakeholder through this PR's affected surfaces". Triggers on "demo video", "bug repro video", "annotated walkthrough", "showcase this flow", "video of this PR for review".
 ---
 
 # Annotated demo / walkthrough video (drive the real app, narrate on-screen, verify)
 
 Turns a flow in a **real running web app** into a narrated walkthrough: a title card, then one still per
 step with the element that matters ringed in the accent colour, the rest of the page dimmed, and a
-caption card ("3 / 12", a short title, one or two sentences). The same frames come out three ways:
+caption card ("3 / 12", a short title, one or two sentences). The same frames come out two ways:
 
-- **`<name>.html`**: a self-contained player (frames inlined) with autoplay, a step rail with chapters,
-  Back/Next and arrow keys, light and dark mode. Publish it as an Artifact or host it anywhere.
 - **`<name>.mp4`**: H.264, one still per step with crossfades, each held for its reading time.
 - **`sheet.png`**: a contact sheet to check the run at a glance before showing anyone.
 
-Everything is scripted. The same storyboard against the same app state gives byte-identical frames,
-MP4 and HTML (fixed viewport and scale, animations, transitions, carets and focus rings off, fonts
-awaited, clock optionally frozen).
+Everything is scripted. The same storyboard against the same app state gives byte-identical frames
+and MP4 (fixed viewport and scale, animations, transitions, carets and focus rings off, fonts awaited,
+clock optionally frozen).
 
 Two shapes, same storyboard format:
 
@@ -40,8 +38,8 @@ environment-specific; examples there are from Rails apps, but nothing depends on
 | `scripts/record.cjs` | Playwright recorder: runs a storyboard JSON against a URL, writes `frames/` + `manifest.json` |
 | `adapters/capybara_walkthrough.rb` | Same output from inside a Rails/Capybara system test (fixtures, sign-in helpers, jobs) |
 | `scripts/annotate.js` | The overlay drawing both recorders inject (`__wt.titleCard`, `__wt.frame`, `__wt.ready`) |
-| `scripts/finish.py` | Crops, contact sheet, MP4 (ffmpeg xfade) and HTML player from a manifest |
-| `assets/player.html`, `assets/theme.json` | Player template and the default theme (violet palette, Outfit type) |
+| `scripts/finish.py` | Crops, contact sheet and MP4 (ffmpeg xfade) from a manifest |
+| `assets/theme.json` | The default overlay theme (violet palette, Outfit type) |
 | `examples/demo-site/`, `examples/storyboard.json`, `examples/run_example.sh` | A tiny task board, a 5-step showcase storyboard and the self-test |
 | `examples/checkout/` | A Shopify-style checkout with a planted subtotal bug, a before/after storyboard and `run_checkout.sh` |
 | `scripts/lib.mjs`, `hero.template.mjs`, `walkthrough.template.mjs`, `verify.sh` | Live-recording harness (`recordVideo` webm) for motion a still can't show |
@@ -99,7 +97,7 @@ which ffmpeg || brew install ffmpeg
 `CHROMIUM_PATH` to point at a specific browser binary.
 
 **Self-test once per machine:** `bash $WT/examples/run_example.sh /tmp/wt-example`. Expect 5 frames,
-`demo.mp4`, `demo.html`, `sheet.png`. If this fails the environment is the problem, not your storyboard.
+`demo.mp4`, `sheet.png`. If this fails the environment is the problem, not your storyboard.
 `bash $WT/examples/checkout/run_checkout.sh /tmp/wt-checkout` records the before/after bug demo (7 frames).
 
 ---
@@ -201,8 +199,7 @@ Interaction patterns (the ones that bite):
 - **Before/after:** serve the fixed build on a second URL (or a second checkout on another port) and
   `goto` it at the start of the "After" chapter; the frames repeat the same selectors and `{{ }}` values.
   Open each chapter with its own title card (`"type": "title"` with a `kicker` such as "Before" / "After")
-  so the boundary is visible in the MP4 too, not only in the player's step rail; every caption card also
-  carries the current chapter name.
+  so the boundary is visible in the MP4; every caption card also carries the current chapter name.
 - To read a value back for your own checks, **`return` it from `page.evaluate`** (console.log inside the
   browser is not captured to your stdout).
 
@@ -224,26 +221,23 @@ and rerun.
 
 ## 5. Build
 
-`python3 $WT/scripts/finish.py <dir> --name <kebab-name>`. Options: `--fade 0.6`, `--jpeg-width 1200`,
-`--quality 82`, `--crf 22`, `--no-video`, `--wpm 200`, `--seconds N`.
+`python3 $WT/scripts/finish.py <dir> --name <kebab-name>`. Options: `--fade 0.6`, `--crf 22`, `--no-video`, `--wpm 200`, `--seconds N`.
 
 **THE READING-TIME RULE (hold ∝ word count, not a magic number).** Each step is held for
-`base + words/wpm`, clamped (defaults `wpm:200, base:1.2s, min:2.2s, max:9s`), in both the MP4 and the
-player's autoplay. A short caption gets a quick beat and a dense one gets up to `max` — no per-scene
+`base + words/wpm`, clamped (defaults `wpm:200, base:1.2s, min:2.2s, max:9s`), in the MP4. A short caption gets a quick beat and a dense one gets up to `max` — no per-scene
 tuning. Tune `--wpm` for a faster/slower pace; use `--seconds` only when a fixed hold is really wanted.
 
 Compression: UI frames are flat, so the MP4 is small; raise `--crf` for smaller files and eyeball one
-frame for legibility. The HTML warns when it passes 15 MB; lower `--jpeg-width`.
+frame for legibility.
 
 ---
 
 ## 6. Deliver and output the path — never commit into the app repo
 
-Publish `<name>.html` with the Artifact tool (icon `video`; it already has a `<title>`, light and dark
-tokens and a phone layout). Deliver the MP4 as a file. Tell the person it was recorded from the real app
+Deliver the MP4 as a file. Tell the person it was recorded from the real app
 with demo data, and mention any bug the recording turned up.
 
-These assets are **ephemeral**: the mp4, HTML, frames, contact sheet, storyboard, seed script and any
+These assets are **ephemeral**: the mp4, frames, contact sheet, storyboard, seed script and any
 throwaway test exist only to be watched/shared once. They live in the **OS temp dir** (`/tmp/demos`),
 **not the workspace** — so they can never be accidentally committed.
 
@@ -251,9 +245,8 @@ throwaway test exist only to be watched/shared once. They live in the **OS temp 
   Don't create `docs/<area>/assets/...` or stage the mp4. If git status shows one, it's misplaced.
   (The committed outputs under this skill's own `examples/` are the one exception: they document the
   skill itself.)
-- **Always end with the absolute path(s)** of the finished assets — at minimum the mp4, plus the HTML
-  and contact sheet: `🎬 /tmp/demos/<id>/<name>.mp4`, `🌐 /tmp/demos/<id>/<name>.html`,
-  `🖼  /tmp/demos/<id>/sheet.png`, plus the Artifact link if published. This is **not optional and has no
+- **Always end with the absolute path(s)** of the finished assets — at minimum the mp4, plus the contact
+  sheet: `🎬 /tmp/demos/<id>/<name>.mp4`, `🖼  /tmp/demos/<id>/sheet.png`. This is **not optional and has no
   exceptions**. The full path goes in the **final user-facing message** of the run, spelled out in full —
   not only in a script's stdout, not only in a subagent's report, never abbreviated (`~/…`, `<id>.mp4`,
   "in /tmp/demos"). It still goes there when the video was attached to a PR, when the run was delegated
@@ -272,8 +265,8 @@ The `//` comments below are explanation only; real storyboards are plain JSON (s
 
 ```json
 {
-  "title": "Adding a task",                       // player heading, and the default title card kicker's subject
-  "kicker": "Tasks · new in this release",        // small caps line on the title card and above the player heading
+  "title": "Adding a task",                       // default title card's subject
+  "kicker": "Tasks · new in this release",        // small caps line on the title card
   "note": "Recorded from the demo site with sample data.",
   "base_url": "http://127.0.0.1:3000/",           // opened first; relative URLs in goto resolve against it
   "viewport": { "width": 1440, "height": 900 },   // frame size; keep 16:10 or 16:9
@@ -346,8 +339,7 @@ offset and takes a viewport shot.
 
 ## Theming
 
-`assets/theme.json` is the default (fonts via `font_css`, the accent and card colours, and the player's
-light and dark palettes). Override a few keys inline with `"theme": {...}` in the storyboard, or write a
+`assets/theme.json` is the default (fonts via `font_css`, the accent and card colours). Override a few keys inline with `"theme": {...}` in the storyboard, or write a
 whole theme file from the product's design tokens and point `theme_file` at it (or pass `theme:` to
 `walkthrough_start`). Keep the accent strong enough to read as a ring on both white and dark pages.
 
@@ -410,7 +402,7 @@ when a plain captioned video or a set of stills is all that's wanted, use the `r
 [ ] Rehearsed headless — end-state asserted; re-seeded if consumed
 [ ] Storyboard: title card, one idea per frame, ≤6-word titles, ≤30-word bodies, live values via {{ }}, ends on the outcome; every selector checked in the source
 [ ] Recorded into /tmp/demos/<id>; sheet.png read and every frame correct; DB end-state re-confirmed
-[ ] finish.py built <name>.html + <name>.mp4 (reading-time holds, CRF-tuned, frame eyeballed); HTML published as an Artifact
-[ ] FINAL MESSAGE states the full absolute mp4/html/sheet paths — no exceptions, even after a PR attach
+[ ] finish.py built <name>.mp4 (reading-time holds, CRF-tuned, frame eyeballed)
+[ ] FINAL MESSAGE states the full absolute mp4/sheet paths — no exceptions, even after a PR attach
     or a delegated run; assets left in /tmp, NOT copied into the app repo or committed
 ```

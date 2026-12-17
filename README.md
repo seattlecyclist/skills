@@ -48,7 +48,6 @@ was verified against the running app, not just described.
 **What you get**
 
 - An MP4 with crossfades, each frame held for its reading time.
-- A self-contained HTML player with a step rail, chapters, keyboard controls and dark mode.
 - A contact sheet of every frame. The agent reads this to verify the recording before showing anyone.
 
 **Why it is a guardrail**
@@ -71,11 +70,7 @@ frames against the fixed page. Every caption carries the chapter name.
 https://github.com/user-attachments/assets/68274163-33cb-4c1b-8b47-ae092297337d
 
 
-[![Checkout bug demo, shown in the HTML player on the frame where the subtotal is wrong](annotated-demo-video/examples/checkout/output/player.png)](annotated-demo-video/examples/checkout/output/checkout-bug.mp4)
-
-
 - 🎬 Video: [checkout-bug.mp4](annotated-demo-video/examples/checkout/output/checkout-bug.mp4)
-- 🌐 HTML player: [checkout-bug.html](annotated-demo-video/examples/checkout/output/checkout-bug.html) (download and open)
 - 🖼 Contact sheet: [sheet.png](annotated-demo-video/examples/checkout/output/sheet.png)
 
 The pages, storyboard and run script are in
