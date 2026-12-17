@@ -66,7 +66,7 @@ A **bug-repro** walkthrough:
 4. Shows the **wrong outcome**; ends with a **"what actually happened"** frame: ring the wrong value, and
    the caption gives the ✗ facts plus **Net:** impact.
 5. For a **before/after**, add an "After" chapter that repeats the key frames against the fixed build
-   (same cart, same data) so the two totals sit side by side in the step rail.
+   (same cart, same data) so the viewer sees both totals one chapter apart.
 
 A **showcase/walkthrough**: title card (what we're showing + why it matters) → each surface with a
 caption naming what changed → optional closing frame stating the decision being asked.
