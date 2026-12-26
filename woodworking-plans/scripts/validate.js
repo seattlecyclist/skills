@@ -8,12 +8,13 @@
   const C = require('./plan-core.js');
 
   const KEYS = {
-    plan: ['meta', 'materials', 'sections', 'parts', 'cutlist_notes', 'joints', 'bores', 'hardware', 'details', 'details_intro', 'view', 'stock', 'cutting_note', 'steps', 'revisions', 'review', 'jigs', 'story_sticks', 'finish', 'hardware_note', 'drawers', 'doors'],
-    meta: ['series', 'plan_no', 'rev', 'date', 'title', 'subtitle', 'overall', 'wood', 'skill', 'time', 'intro', 'needs', 'basis', 'changed', 'check', 'tools', 'toolkit'],
-    basis: ['what', 'from', 'note'],
+    plan: ['meta', 'materials', 'sections', 'parts', 'cutlist_notes', 'joints', 'bores', 'hardware', 'details', 'details_intro', 'view', 'stock', 'cutting_note', 'steps', 'revisions', 'review', 'jigs', 'story_sticks', 'finish', 'hardware_note', 'drawers', 'doors', 'standins'],
+    meta: ['series', 'plan_no', 'rev', 'date', 'title', 'subtitle', 'overall', 'wood', 'skill', 'time', 'intro', 'needs', 'basis', 'changed', 'check', 'tools', 'toolkit', 'mount'],
+    basis: ['what', 'from', 'note', 'param'],
+    standin: ['name', 'box', 'note'],
     changed: ['what', 'why'],
-    part: ['id', 'name', 'section', 'qty', 't', 'w', 'l', 'material', 'stock', 'mat', 'glueup', 'stock_t', 'blank', 'size', 'note', 'shape', 'instances', 'stage', 'callout', 'drawing', 'min_wall', 'pattern', 'grain'],
-    shape: ['box', 'cut', 'role', 'through', 'tool', 'outline', 'cutout', 'lathe', 'splay', 'roundover', 'chamfer', 'axis', 'span', 'center', 'edges', 'ease', 'section', 'top'],
+    part: ['id', 'name', 'section', 'qty', 't', 'w', 'l', 'material', 'stock', 'mat', 'glueup', 'stock_t', 'blank', 'size', 'note', 'shape', 'instances', 'stage', 'callout', 'drawing', 'min_wall', 'pattern', 'grain', 'load', 'fixed'],
+    shape: ['box', 'cut', 'role', 'through', 'tool', 'outline', 'cutout', 'lathe', 'splay', 'roundover', 'chamfer', 'axis', 'span', 'center', 'edges', 'ease', 'section', 'top', 'turn', 'from'],
     instance: ['at', 'rot', 'mirror', 'explode', 'label'],
     joint: ['id', 'type', 'title', 'parts', 'glue', 'fasteners', 'gap', 'note', 'at', 'radius', 'explode'],
     bore: ['id', 'joint', 'kind', 'label', 'at', 'dir', 'd', 'depth', 'len', 'counterbore', 'washer', 'nut', 'bit', 'access', 'through', 'hardware', 'cross', 'copies', 'qty'],
@@ -23,8 +24,8 @@
     jig: ['title', 'sub', 'purpose', 'use', 'for', 'parts', 'items', 'w', 'h', 'font', 'wide'],
     stick: ['title', 'axis', 'parts', 'from', 'to', 'marks', 'note', 'width'],
     finish: ['title', 'note', 'steps'],
-    drawer: ['name', 'slide', 'length', 'opening', 'box', 'slides', 'front', 'pull', 'mount', 'note', 'waive'],
-    opening: ['at', 'w', 'h', 'd'],
+    drawer: ['name', 'slide', 'length', 'opening', 'box', 'slides', 'front', 'pull', 'mount', 'note', 'waive', 'interlock', 'slide_screw', 'joinery', 'marks', 'liner'],
+    opening: ['at', 'w', 'h', 'd', 'estimated'],
     dfront: ['part', 'style'],
     pull: ['item', 'cc', 'screw', 'qty', 'through_box', 'at', 'note'],
     door: ['name', 'hinge', 'cabinet', 'style', 'opening', 'frame', 'leaves', 'hinges', 'hinged', 'cup', 'plate', 'construction', 'pull', 'catch', 'note', 'waive'],
@@ -35,7 +36,7 @@
     review: ['rev', 'change', 'verdict', 'mates', 'checks'],
     check: ['check', 'evidence', 'result']
   };
-  const FROM = ['you', 'reference', 'photo', 'choice'];
+  const FROM = ['you', 'reference', 'photo', 'choice', 'estimate'];
   const STOCK = ['solid', 'sheet', 'hardware'], RESULTS = ['pass', 'fixed', 'flag', 'fail'], KINDS = ['bolt', 'screw', 'cross-dowel', 'hole', 'peg'];
   const DIRS = ['+x', '-x', '+y', '-y', '+z', '-z'];
 
@@ -75,6 +76,14 @@
       }
       if (!['x', 'y', 'z'].includes(s.axis)) E(sa + '.axis', 'should be "x", "y" or "z": the axis the profile is seen along (the saw cuts through it along this axis)');
       if (s.span != null) nums(s.span, 2, sa + '.span');
+      if (s.turn != null) {
+        // a profile seen along a level line turned about z: tapers down a part that runs at an angle in plan
+        if (typeof s.turn !== 'number' || !isFinite(s.turn)) E(sa + '.turn', 'should be degrees, counter-clockwise from above (45 for a part running at 45° in plan)');
+        if (s.lathe) E(sa + '.turn', 'only an outline or cutout turns; a turning takes its own axis');
+        else if (s.axis === 'z') E(sa + '.turn', 'turn swings a profile seen along x or y about z; a profile seen along z is already drawn in plan');
+        if (s.ease != null) E(sa + '.ease', 'ease does not follow a turned profile yet; round its edges with a separate roundover');
+      }
+      if (s.from != null) { if (s.turn == null) W(sa + '.from', 'only a turned profile takes from'); nums(s.from, 2, sa + '.from'); }
       if (s.center != null) { if (!s.lathe) W(sa + '.center', 'only a lathe profile takes a center'); nums(s.center, 2, sa + '.center'); }
       if (s.tool && !C.TOOLS[s.tool] && !['lathe', 'spokeshave', 'jigsaw', 'coping saw', 'plane', 'sander', 'scroll saw'].includes(s.tool)) W(sa + '.tool', 'tool "' + s.tool + '" is not one the tools list knows');
       try {
@@ -96,6 +105,14 @@
       if (!b.what) E(at + '.what', 'missing: say which size or feature');
       if (!FROM.includes(b.from)) E(at + '.from', 'must be one of ' + FROM.join(', ') + ' (got ' + JSON.stringify(b.from) + ')');
       if (b.from === 'photo' && !b.note) W(at + '.note', 'a size estimated from a photo should say what it was scaled from');
+      if (b.from === 'estimate' && !b.param) W(at + '.param', 'an estimate the builder should measure names the PARAMS key it sets, so they can type the real size');
+      if (b.param != null && (typeof b.param !== 'string' || !b.param)) E(at + '.param', 'must be the name of a top-level PARAMS number');
+    });
+    arr(plan.standins, 'standins').forEach((sd, i) => {
+      const at = 'standins[' + i + ']'; keys(sd, 'standin', at);
+      if (!sd.name) E(at + '.name', 'missing: say what it stands in for (TV, mattress, person for scale)');
+      if (!Array.isArray(sd.box) || sd.box.length !== 6 || sd.box.some(v => !isFinite(C.parseLen(v)))) E(at + '.box', 'must be [x, y, z, w, d, h] in inches');
+      else if (sd.box.slice(3).some(v => C.parseLen(v) <= 0)) E(at + '.box', 'width, depth and height must be more than 0');
     });
     arr(meta.changed, 'meta.changed').forEach((c, i) => { const at = 'meta.changed[' + i + ']'; keys(c, 'changed', at); if (!c.what) E(at + '.what', 'missing'); });
 
@@ -257,6 +274,14 @@
       const ids = v => [].concat(v == null ? [] : v);
       if (!ids(d.box).length) E(at + '.box', 'missing: the box part numbers (sides, front and back, bottom)');
       ids(d.box).concat(ids(d.slides)).forEach(id => { if (!has(id)) E(at, 'part ' + id + ' does not exist'); });
+      // The box is only the parts the slides carry inside the opening: a front or a pull listed here makes
+      // the drawer checks measure a box as tall and deep as the front plus the pulls, and raise false fits.
+      const fronts = new Set(obj(d.front) ? ids(d.front.part).map(String) : []);
+      const partName = id => { const q = parts.find(x => obj(x) && String(x.id) === String(id)); return q && q.name ? String(q.name) : ''; };
+      ids(d.box).forEach(id => {
+        if (fronts.has(String(id))) E(at + '.box', 'part ' + id + ' is the drawer front: list it under front.part only, not in box');
+        else if (/\b(pulls?|knobs?|handles?)\b/i.test(partName(id))) E(at + '.box', 'part ' + id + ' (' + partName(id) + ') is a pull: leave it out of box and give it under pull, so the box size is the sides, ends and bottom only');
+      });
       if (d.front != null) { keys(d.front, 'dfront', at + '.front'); if (obj(d.front)) { ids(d.front.part).forEach(id => { if (!has(id)) E(at + '.front.part', 'part ' + id + ' does not exist'); }); if (d.front.style != null && !['inset', 'overlay', 'full-overlay', 'false-front'].includes(d.front.style)) E(at + '.front.style', 'should be inset, overlay, full-overlay or false-front'); } }
       if (d.pull != null) keys(d.pull, 'pull', at + '.pull');
     });

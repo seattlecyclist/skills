@@ -7,55 +7,62 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,300;0,400;0,700;0,800;1,300;1,400;1,700&family=Roboto:wght@400;700;900&family=Gelasio:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
 <style>
-/* The look of a classic woodworking-magazine drawings supplement: white letter pages,
-   condensed sans for every label, a Century-style serif for running text, peach-filled line
-   drawings, a green-ruled material list box, a blue hardware box, red only for the title and for
-   identifying letters. Pages stay white in both themes (they are the drawing); only the ground darkens. */
+/* The look of an engineering design review: a small-caps teal breadcrumb over a large dark-slate
+   title, a grey deck and a hairline rule; one humanist sans throughout; drawings in muted cream and
+   tan with ochre outlines, hatched sections in deeper tan, leader-line labels in slate, and rust only
+   for the numbers that matter (part letters, cut lines, provisional and photo-estimated sizes).
+   Pages stay near-white in both themes (they are the drawing); only the ground darkens. */
 :root{
-  --desk:#e7e5e0; --desk-fg:#3a3c3e;
-  --paper:#ffffff; --ink:#231f20; --ink-2:#5c5959; --rule:#231f20; --hair:#b1b0b0;
-  --part:#feecda;                     /* flat fill for parts in 2D drawings */
-  --steel:#c5c2be;                    /* hardware, steel */
-  --red:#9b282d; --red-2:#c42d3b;     /* title; part letters and "All 4" notes */
-  --green:#00553c; --green-soft:#e9f2ec;  /* material list box */
-  --hw:#185578;                       /* hard-to-find hardware box */
-  --sel:#185578; --sel-soft:#d6e4ee;  /* current selection */
-  --bad:#b3261e; --bad-soft:#f6dcd8; --warn:#8a5a00; --warn-soft:#f6e7c8; --ok:#00553c; --ok-soft:#e9f2ec;
-  --f-sans:"Roboto Condensed","Univers Condensed","Helvetica Neue Condensed","Arial Narrow",Arial,sans-serif;
-  --f-title:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --f-num:"Helvetica Neue",Helvetica,Arial,sans-serif;
-  --f-body:"Century Old Style Std","Century Schoolbook","Gelasio",Georgia,serif;
+  --desk:#eceeed; --desk-fg:#3d4a52;
+  --paper:#ffffff; --ink:#2b3a42; --ink-2:#66737b; --rule:#d3d8dc; --hair:#dde1e4;
+  --teal:#3a7d7e; --teal-soft:#e6f0ef;   /* breadcrumbs, section heads, selection, the proposed outline */
+  --part:#f6e6c4;                     /* flat fill for parts in 2D drawings: cream */
+  --part-2:#e9cda2;                   /* tan: second tone, case edges */
+  --part-cut:#d6aa63; --hatch:#8c6a33; /* hatched section faces */
+  --part-edge:#bf8e3f;                /* ochre outline around parts */
+  --steel:#e2e6e8; --steel-edge:#86939a;  /* hardware, steel: cool grey */
+  --red:#a8603b; --red-2:#a8603b;     /* rust: part letters, "All 4" notes, cut lines, provisional notes */
+  --green:#3a7d7e; --green-soft:#f5f2e9;  /* material list panel */
+  --hw:#3a7d7e;                       /* hard-to-find hardware panel */
+  --sel:#3a7d7e; --sel-soft:#dcebea;  /* current selection */
+  --bad:#a8432f; --bad-soft:#f6e1da; --warn:#a8603b; --warn-soft:#f8ead9; --ok:#3a7d7e; --ok-soft:#e6f0ef;
+  --f-sans:"Noto Sans","DejaVu Sans",Verdana,"Segoe UI",system-ui,sans-serif;
+  --f-title:var(--f-sans);
+  --f-num:var(--f-sans);
+  --f-body:var(--f-sans);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--desk:#1b1c1e;--desk-fg:#c9c4b8;color-scheme:dark}}
 :root[data-theme="dark"]{--desk:#1b1c1e;--desk-fg:#c9c4b8;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--desk);color:var(--ink);font:16px/1.45 var(--f-body);margin:0;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body{background:var(--desk);color:var(--ink);font:15px/1.5 var(--f-body);margin:0;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .stack{max-width:960px;margin:0 auto;display:grid;gap:28px}
-.sheet{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12),0 12px 32px -20px rgba(0,0,0,.5);padding:44px 52px 22px;min-width:0;display:flex;flex-direction:column}
+.sheet{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(30,40,46,.08),0 10px 28px -22px rgba(30,40,46,.45);border:1px solid var(--hair);padding:40px 48px 22px;min-width:0;display:flex;flex-direction:column}
 .inner{display:grid;gap:22px;min-width:0;flex:1}
-.sheet>h2{font:700 1.65rem/1 var(--f-sans);text-transform:uppercase;margin:0 0 18px;letter-spacing:0}
-.foot{margin-top:34px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:baseline;font:italic 400 .8rem/1.2 var(--f-sans);color:var(--ink)}
-.foot .l{font-style:italic}.foot .c{font-style:normal;font-size:.72rem}.foot .r{text-align:right;font-style:normal}
+.hd{margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--hair)}
+.hd.only{padding-bottom:10px}
+.crumb{font:700 .78rem/1.3 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--teal)}
+.crumb i{font-style:normal;padding:0 .45em;font-weight:400}
+.hd h2,.sheet>h2{font:700 clamp(1.6rem,3.4vw,2.15rem)/1.15 var(--f-sans);color:var(--ink);margin:8px 0 0;letter-spacing:-.005em;text-wrap:balance}
+.foot{margin-top:34px;padding-top:10px;border-top:1px solid var(--hair);display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:baseline;font:400 .74rem/1.2 var(--f-sans);color:var(--ink-2)}
+.foot .l{text-transform:uppercase;letter-spacing:.05em;font-weight:700;color:var(--teal)}.foot .c{font-style:normal;font-size:.72rem}.foot .r{text-align:right;font-style:normal}
 .sheet.even .foot .l{order:3;text-align:right}.sheet.even .foot .r{order:1;text-align:left}.sheet.even .foot .c{order:2}
-h3{font:700 1.05rem/1.15 var(--f-sans);margin:0;text-wrap:balance}
-h3 small{font-weight:300;font-style:italic;font-size:.85em;margin-left:.3em}
+h3{font:700 1.02rem/1.2 var(--f-sans);margin:0;text-wrap:balance;color:var(--ink)}
+h3 small{font-weight:400;font-size:.85em;margin-left:.3em;color:var(--ink-2)}
 p{margin:0}
 .fr{font-size:.62em;white-space:nowrap;letter-spacing:0}
 .fr sup{vertical-align:.55em;font-size:1em}.fr sub{vertical-align:0;font-size:1em}
 
 /* masthead */
-.mast .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start}
-.mark{font:800 2.5rem/.86 var(--f-sans);text-transform:uppercase;letter-spacing:-.01em;border-bottom:0}
-.mark span{display:block}
-.mark small{display:block;font:italic 400 .62rem/1.2 var(--f-sans);text-transform:none;letter-spacing:0;margin-top:5px}
-.mast .tt{text-align:right}
-.mast h1{font:700 clamp(1.9rem,4.6vw,2.6rem)/1.05 var(--f-title);color:var(--red);margin:0;text-wrap:balance}
-.mast .issue{font:700 1.05rem/1.3 var(--f-title);margin-top:4px}
-.pdfl{display:inline-block;margin-top:8px;font:italic 700 .95rem/1.2 var(--f-sans);color:var(--hw);text-underline-offset:3px}
-.pdfs{display:block;font:italic 300 .8rem/1.3 var(--f-sans);min-height:1.3em}
+.mast .top{padding-bottom:20px;border-bottom:1px solid var(--hair)}
+.mast h1{font:800 clamp(2rem,4.8vw,2.85rem)/1.1 var(--f-title);color:var(--ink);margin:10px 0 0;letter-spacing:-.01em;text-wrap:balance}
+.mast .stats{font:700 .95rem/1.4 var(--f-sans);color:var(--ink);margin-top:14px}
+.mast .stats i{font-style:normal;font-weight:400;color:var(--ink-2);padding:0 .55em}
+.mast .tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:12px}
+.pdfl{display:inline-block;font:600 .88rem/1.2 var(--f-sans);color:var(--teal);text-underline-offset:3px}
+.pdfs{display:block;font:400 .8rem/1.3 var(--f-sans);color:var(--ink-2);min-height:1.3em}
 /* while the PDF is being made, and when printing: letter-width pages, no screen controls */
 html.printing .stack{width:880px;max-width:none}
 html.printing .vbar,html.printing .stepbox,html.printing .hint,html.printing figcaption .zb,html.printing .pdfl,html.printing .pdfs,html.printing button.lk,html.printing [data-joint],html.printing .units{display:none!important}
@@ -67,23 +74,22 @@ html.printing .sheet{box-shadow:none}
   .vbar,.stepbox,.hint,figcaption .zb,.pdfl,.pdfs,button.lk,[data-joint],.units{display:none!important}
   figure,.ml,.hwbox,.callbox,tr{break-inside:avoid}
 }
-.mast .sub{font:italic 400 .95rem/1.35 var(--f-title);margin-top:4px;text-wrap:balance}
-.cols{columns:2 300px;column-gap:28px;font-size:.98rem;line-height:1.42}
-.cols p{margin:0 0 .5em;text-indent:1em;hyphens:auto}
-.cols p:first-child{text-indent:0}
-.cols p.lead .dc{float:left;font:400 4.1em/.8 var(--f-body);color:var(--red);padding:.06em .08em 0 0}
-.need{break-inside:avoid;margin:2px 0 12px;border:6px solid var(--green);background:var(--green-soft);padding:10px 14px 12px;font:400 .95rem/1.35 var(--f-sans)}
-.need h3{font:700 1.15rem/1 var(--f-sans);text-transform:uppercase;padding-bottom:6px;border-bottom:2px solid var(--green);margin-bottom:6px}
+.mast .sub{font:400 1rem/1.45 var(--f-title);color:var(--ink-2);margin-top:8px;text-wrap:pretty}
+.cols{columns:2 300px;column-gap:36px;font-size:.95rem;line-height:1.55}
+.cols p{margin:0 0 .75em;hyphens:auto}
+.cols p.lead{font-size:1.02rem}
+.need{break-inside:avoid;margin:2px 0 14px;border:1px solid var(--hair);border-top:2px solid var(--teal);background:var(--green-soft);padding:12px 16px 14px;font:400 .9rem/1.45 var(--f-sans)}
+.need h3{font:700 .8rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--teal);padding-bottom:8px;border-bottom:1px solid var(--hair);margin-bottom:8px}
 .need dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 10px;margin:0 0 6px}
 .need dt{font-weight:700}.need dd{margin:0}
 .need ul{margin:0;padding-left:1.05em}
-.basis{break-inside:avoid;margin:2px 0 12px;border:2px solid var(--ink);padding:10px 14px 12px;font:400 .95rem/1.35 var(--f-sans)}
-.basis h3{font:700 1.15rem/1 var(--f-sans);text-transform:uppercase;padding-bottom:6px;border-bottom:2px solid var(--ink);margin-bottom:6px}
-.basis h4{font:700 .8rem/1 var(--f-sans);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 4px}
+.basis{break-inside:avoid;margin:2px 0 14px;border:1px solid var(--hair);border-top:2px solid var(--teal);padding:12px 16px 14px;font:400 .9rem/1.45 var(--f-sans)}
+.basis h3{font:700 .8rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--teal);padding-bottom:8px;border-bottom:1px solid var(--hair);margin-bottom:8px}
+.basis h4{font:700 .74rem/1 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin:10px 0 5px}
 .basis ul{margin:0;padding:0;list-style:none}
 .basis li{margin:0 0 4px}
 .basis .src{display:inline-block;font:700 .68rem/1.5 var(--f-sans);text-transform:uppercase;letter-spacing:.04em;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-right:2px;vertical-align:1px;white-space:nowrap}
-.basis .src.photo{color:var(--red)}
+.basis .src{color:var(--teal)}.basis .src.photo{color:var(--red-2)}.basis li:has(.src.photo){color:var(--red-2)}
 .basis .note{color:var(--ink-2)}
 
 /* 3D viewer: the hero illustration */
@@ -91,13 +97,13 @@ html.printing .sheet{box-shadow:none}
 .viewer canvas{display:block;width:100%;height:clamp(340px,64vh,660px);touch-action:none;cursor:grab}
 .viewer canvas:active{cursor:grabbing}
 .viewer svg.ov{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
-.ov .co circle{fill:#fff;stroke:var(--ink);stroke-width:1.1}
+.ov .co circle{fill:#fff;stroke:var(--ink);stroke-width:.9}
 .ov .co text{font:400 13px var(--f-num);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
 .ov .co line{stroke:var(--ink);stroke-width:.8}
 .ov .co.hi circle{fill:var(--sel);stroke:var(--sel)}.ov .co.hi text{fill:#fff}
 .ov .co.dim{opacity:.18}
 .ov .co circle.ltr{fill:#fff;stroke:var(--red-2)}.ov .co text.ltr{fill:var(--red-2);font-weight:700}
-.vcap{position:absolute;right:10px;bottom:8px;font:italic 700 1rem/1 var(--f-sans);pointer-events:none}
+.vcap{position:absolute;right:10px;bottom:8px;font:700 .78rem/1 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);pointer-events:none}
 figure.mlx{position:relative;margin:0 0 -14px;z-index:0}
 figure.mlx img{display:block;width:100%;height:auto}
 figure.mlx svg.ov{position:absolute;inset:0;width:100%;height:100%}
@@ -105,16 +111,16 @@ figure.mlx .vcap{bottom:26px;right:4px;padding:0}
 figure.mlx .co{cursor:pointer;pointer-events:auto}
 figure.mlx .co.hi circle:last-of-type,figure.mlx .co.hv circle:last-of-type{fill:var(--sel);stroke:var(--sel)}figure.mlx .co.hi text,figure.mlx .co.hv text{fill:#fff}
 .ml{position:relative;z-index:1}
-.vbar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:8px 8px 0;border-top:1px solid var(--hair);font:400 .85rem/1 var(--f-sans)}
+.vbar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 8px 0;border-top:1px solid var(--hair);font:400 .82rem/1 var(--f-sans)}
 .vbar .grp{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.vbar label{font-weight:700;font-style:italic;color:var(--ink)}
-button.b{font:400 .82rem/1 var(--f-sans);color:var(--ink);background:#fff;border:1px solid var(--ink);padding:5px 8px;cursor:pointer;border-radius:0}
+.vbar label{font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--teal)}
+button.b{font:400 .8rem/1 var(--f-sans);color:var(--ink);background:#fff;border:1px solid #c3cacf;padding:6px 9px;cursor:pointer;border-radius:3px}
 button.b:hover{background:var(--sel-soft)}
-button.b[aria-pressed="true"]{background:var(--ink);color:#fff}
+button.b[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
 button.b:focus-visible,input:focus-visible,tr:focus-visible,.svgw:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
 input[type=range]{accent-color:var(--ink);width:150px}
-.hint{position:absolute;left:10px;top:8px;font:italic 300 .8rem/1.2 var(--f-sans);color:var(--ink-2);pointer-events:none}
-.tip{position:absolute;pointer-events:none;background:var(--hw);color:#fff;font:400 .85rem/1.3 var(--f-sans);padding:5px 8px;max-width:260px;transform:translate(12px,12px)}
+.hint{position:absolute;left:10px;top:8px;font:400 .76rem/1.2 var(--f-sans);color:var(--ink-2);pointer-events:none}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:3px;font:400 .85rem/1.3 var(--f-sans);padding:5px 8px;max-width:260px;transform:translate(12px,12px)}
 .tip b{font-weight:700}
 .stepbox{display:none;padding:10px 8px 0;font:400 .95rem/1.35 var(--f-sans)}
 .stepbox.on{display:block}
@@ -122,97 +128,98 @@ input[type=range]{accent-color:var(--ink);width:150px}
 .nogl{padding:40px 16px;text-align:center;font-family:var(--f-sans);color:var(--ink-2)}
 
 /* material list: the green box */
-.ml{border:6px solid var(--green);background:var(--green-soft);padding:12px 18px 14px;min-width:0}
-.ml>h2{font:700 1.65rem/1 var(--f-sans);text-transform:uppercase;margin:0;padding-bottom:7px;border-bottom:2px solid var(--green)}
+.ml{border:1px solid var(--hair);border-top:2px solid var(--teal);background:var(--green-soft);padding:14px 18px 16px;min-width:0}
+.ml>h2{font:700 .82rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin:0;padding-bottom:8px;border-bottom:1px solid var(--hair)}
 .ml .mcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:6px}
 .tw{overflow-x:auto;min-width:0}
-.dbk{break-inside:avoid;margin:6px 0 22px}.dbk h3{font:700 1.05rem/1.2 var(--f-sans);border-bottom:2px solid var(--ink);padding-bottom:4px;margin:0 0 8px}.dbg{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px;align-items:start}.dbg figure{margin:0}.dbx{width:100%;height:auto;display:block}.dbg th{text-align:left;white-space:nowrap;vertical-align:top;padding-right:10px}@media (max-width:700px){.dbg{grid-template-columns:1fr}}
-table{border-collapse:collapse;width:100%;font:400 .95rem/1.25 var(--f-sans);font-variant-numeric:tabular-nums}
-th{font-weight:700;text-align:left;padding:5px 4px 2px;white-space:nowrap;vertical-align:bottom}
-td{padding:3px 4px 2px;border-bottom:1px solid var(--rule);vertical-align:top}
+.dbk{break-inside:avoid;margin:6px 0 26px}.dbk h3{font:700 .82rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);border-bottom:1px solid var(--hair);padding-bottom:6px;margin:0 0 10px}.dbx text{font-family:var(--f-sans)}.dbg{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px;align-items:start}.dbg figure{margin:0}.dbx{width:100%;height:auto;display:block}.dbg th{text-align:left;white-space:nowrap;vertical-align:top;padding-right:10px}@media (max-width:700px){.dbg{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font:400 .88rem/1.35 var(--f-sans);font-variant-numeric:tabular-nums}
+th{font-weight:700;text-align:left;padding:6px 4px 3px;white-space:nowrap;vertical-align:bottom}
+td{padding:4px 4px 3px;border-bottom:1px solid var(--rule);vertical-align:top}
 .ml th.d,.ml td.d{text-align:left;padding-left:10px}
 td.d{white-space:nowrap}
 td .n{font-weight:700;margin-right:.3em}
-.note{font:italic 300 .85rem/1.3 var(--f-sans);color:var(--ink)}
+.note{font:400 .8rem/1.4 var(--f-sans);color:var(--ink-2)}
 tbody tr[data-part]{cursor:pointer}
 tbody tr[data-part]:hover,tbody tr.hi{background:var(--sel-soft)}
-.chip{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;font:400 .78rem/1 var(--f-num);border:1px solid var(--ink);border-radius:999px;padding:0 4px;margin:1px 2px;cursor:pointer;background:#fff;color:var(--ink);vertical-align:.08em}
+.chip{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;font:400 .74rem/1 var(--f-num);border:1px solid var(--steel-edge);border-radius:999px;padding:0 4px;margin:1px 2px;cursor:pointer;background:#fff;color:var(--ink);vertical-align:.08em}
 .chip:hover{background:var(--sel-soft)}
 .mlnote{margin-top:6px}
 
 /* hard-to-find hardware: the blue box */
-.hwbox{background:var(--hw);color:#fff;padding:14px 18px 12px;font:italic 700 .98rem/1.32 var(--f-sans);min-width:0}
-.hwbox h3{font:italic 700 1.45rem/1.1 var(--f-sans);margin:0 0 6px}
+.hwbox{background:var(--teal-soft);color:var(--ink);border-top:2px solid var(--teal);padding:14px 18px 12px;font:400 .9rem/1.45 var(--f-sans);min-width:0}
+.hwbox h3{font:700 .82rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin:0 0 8px}
 .hwbox ul{list-style:none;margin:0;padding:0}
 .hwbox li .row{display:flex;align-items:baseline;gap:4px}
 .hwbox li .it{flex:0 1 auto;min-width:0}
-.hwbox li .ld{flex:1 1 0;min-width:12px;border-bottom:2px dotted rgba(255,255,255,.85);transform:translateY(-.25em)}
+.hwbox li .ld{flex:1 1 0;min-width:12px;border-bottom:1px dotted var(--steel-edge);transform:translateY(-.25em)}
+.hwbox li .src{font-weight:700}
 .hwbox li .src{flex:0 0 auto;white-space:nowrap}
-.hwbox .hn{display:block;font-weight:300;font-size:.85rem;margin:-1px 0 3px}
-.hwbox .foot2{margin-top:8px;text-align:center;font-weight:300}
+.hwbox .hn{display:block;font-size:.8rem;color:var(--ink-2);margin:-1px 0 4px}
+.hwbox .foot2{margin-top:8px;text-align:center;color:var(--ink-2)}
 .hwbox [data-part]{cursor:pointer}
-.hwbox li.hi{outline:1px solid #fff}
+.hwbox li.hi{outline:1px solid var(--teal)}
 
-/* drawings: titled in bold italic, view name in light italic, no frames */
+/* drawings: titled in bold caps, a slash, then the view in grey; no frames */
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px 34px;align-items:start}
 figure{margin:0;display:flex;flex-direction:column;min-width:0;background:var(--paper);position:relative}
 figure.wide{grid-column:1/-1}
 figure .svgw{position:relative;overflow:hidden;touch-action:none;cursor:grab;aspect-ratio:var(--ar,4/3);max-width:100%}
 figure svg.dw{display:block;width:100%;height:100%}
 figcaption{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:0 0 4px}
-figcaption .ft{font:italic 700 1rem/1.1 var(--f-sans)}
-figcaption .ft small{display:block;font-weight:300;font-size:.8rem;margin-top:1px}
+figcaption .ft{font:700 .8rem/1.35 var(--f-sans);text-transform:uppercase;letter-spacing:.05em;color:var(--ink)}
+figcaption .ft small{display:inline;font-weight:400;font-size:.95em;text-transform:none;letter-spacing:0;color:var(--ink-2)}
+figcaption .ft small::before{content:"/";padding:0 .45em;color:var(--ink-2)}
 figcaption .zb{display:flex;gap:2px;opacity:.35;transition:opacity .15s}
 figure:hover figcaption .zb,figure:focus-within figcaption .zb{opacity:1}
-figcaption .zb button{font:400 .8rem/1 var(--f-sans);width:22px;height:20px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;padding:0}
+figcaption .zb button{font:400 .8rem/1 var(--f-sans);width:22px;height:20px;border:1px solid #c3cacf;border-radius:3px;background:#fff;color:var(--ink);cursor:pointer;padding:0}
 figcaption .zb button:hover{background:var(--sel-soft)}
 figure:fullscreen{background:#fff;padding:16px}figure:fullscreen .svgw{aspect-ratio:auto;flex:1}
 svg.dw .face{fill:var(--part);stroke:none}
 svg.dw .face.hw{fill:var(--steel)}
-svg.dw .edge{stroke:var(--ink);stroke-width:1;fill:none;vector-effect:non-scaling-stroke;stroke-linecap:square}
+svg.dw .edge{stroke:var(--part-edge);stroke-width:1.1;fill:none;vector-effect:non-scaling-stroke;stroke-linecap:square}
 svg.dw g.hi .face{fill:var(--sel-soft)} svg.dw g.hi .edge{stroke:var(--sel);stroke-width:1.6}
-svg.dw .dim line,svg.dw .dim path{stroke:var(--ink);stroke-width:.6;vector-effect:non-scaling-stroke;fill:none}
+svg.dw .dim line,svg.dw .dim path{stroke:var(--ink);stroke-width:.55;vector-effect:non-scaling-stroke;fill:none}
 svg.dw .dim polygon{fill:var(--ink)}
 svg.dw .dim text{font-family:var(--f-sans);font-weight:400;fill:var(--ink)}
 svg.dw .dim rect{fill:var(--paper)}
-svg.dw .lbl{font-family:var(--f-sans);font-weight:300;font-style:italic;fill:var(--ink)}
+svg.dw .lbl{font-family:var(--f-sans);font-weight:400;fill:var(--ink)}
 svg.dw .dtx{font-family:var(--f-sans);font-weight:400;fill:var(--ink)}
 svg.dw .red{font-family:var(--f-sans);font-weight:700;fill:var(--red-2)}
-svg.dw .callout circle{fill:#fff;stroke:var(--ink);vector-effect:non-scaling-stroke;stroke-width:.9}
+svg.dw .callout circle{fill:#fff;stroke:var(--ink);vector-effect:non-scaling-stroke;stroke-width:.75}
 svg.dw .callout text{font-family:var(--f-num);font-weight:400;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
-svg.dw .callout line{stroke:var(--ink);stroke-width:.7;vector-effect:non-scaling-stroke}
+svg.dw .callout line{stroke:var(--ink);stroke-width:.6;vector-effect:non-scaling-stroke}
 svg.dw g.hi .callout circle,svg.dw g.hi>.callout circle{fill:var(--sel)}svg.dw g.hi .callout text{fill:#fff}
-svg.dw .det-wood{fill:var(--part);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
-svg.dw .det-end{fill:#f6d3b0;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+svg.dw .det-wood{fill:var(--part);stroke:var(--part-edge);stroke-width:1;vector-effect:non-scaling-stroke}
+svg.dw .det-end{fill:var(--part-2);stroke:var(--part-edge);stroke-width:1;vector-effect:non-scaling-stroke}
 svg.dw .det-none{fill:#fff;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
-svg.dw .det-steel{fill:var(--steel);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+svg.dw .det-steel{fill:var(--steel);stroke:var(--steel-edge);stroke-width:1;vector-effect:non-scaling-stroke}
 svg.dw .thin{stroke:var(--ink);stroke-width:.6;vector-effect:non-scaling-stroke;fill:none}
 svg.dw .dash{stroke-dasharray:5 3}
-svg.dw .board{fill:#fff;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
-svg.dw .piece{fill:var(--part);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+svg.dw .board{fill:#fff;stroke:var(--steel-edge);stroke-width:1;vector-effect:non-scaling-stroke}
+svg.dw .piece{fill:var(--part);stroke:var(--part-edge);stroke-width:1;vector-effect:non-scaling-stroke}
 svg.dw g.hi .piece{fill:var(--sel-soft);stroke:var(--sel)}
 
 /* joinery, steps and review */
-.plain th{border-bottom:2px solid var(--ink)}
+.plain th{border-bottom:1px solid var(--rule)}.plain thead th{border-bottom-color:var(--ink)}
 .plain td.n{font-weight:700;width:2.6em}
-.steps{columns:2 300px;column-gap:28px;font-size:.98rem;line-height:1.42}
+.steps{columns:2 300px;column-gap:36px;font-size:.93rem;line-height:1.55}
 .steps p{margin:0 0 .65em;hyphens:auto}
-.steps p b{font:700 1rem/1 var(--f-sans)}
-.steps button.lk{font:italic 400 .85rem/1 var(--f-sans);background:none;border:0;padding:0 0 0 .25em;color:var(--hw);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
-.callbox{border:1px solid var(--ink);padding:10px 14px;break-inside:avoid}
+.steps p b{font:700 .95rem/1 var(--f-sans);color:var(--ink)}
+.steps button.lk{font:600 .8rem/1 var(--f-sans);background:none;border:0;padding:0 0 0 .25em;color:var(--teal);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.callbox{border:1px solid var(--hair);border-top:2px solid var(--teal);padding:12px 16px;break-inside:avoid}
 .callbox h3{margin-bottom:4px}
-.verdict{display:inline-block;font:700 .72rem/1 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;padding:3px 6px;border:1px solid currentColor;vertical-align:.1em}
+.verdict{display:inline-block;font:700 .68rem/1 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;padding:3px 6px;border:1px solid currentColor;border-radius:3px;vertical-align:.1em}
 .v-pass{color:var(--ok);background:var(--ok-soft)}.v-fixed{color:var(--hw);background:var(--sel-soft)}.v-flag,.v-warn{color:var(--warn);background:var(--warn-soft)}.v-fail,.v-error{color:var(--bad);background:var(--bad-soft)}
-.checks{display:grid;gap:5px;margin:0;padding:0;list-style:none;font:400 .95rem/1.3 var(--f-sans)}
+.checks{display:grid;gap:6px;margin:0;padding:0;list-style:none;font:400 .88rem/1.4 var(--f-sans)}
 .checks li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;align-items:start}
 .rev{display:grid;gap:12px}
-.rev+.rev{border-top:2px solid var(--ink);padding-top:16px}
+.rev+.rev{border-top:1px solid var(--hair);padding-top:18px}
 .rev table td:first-child{min-width:9em}
 .inner>*,.rev>*,.callbox>*{min-width:0}
 @media (max-width:720px){
   .sheet{padding:22px 16px 14px}
   .mast .top{grid-template-columns:minmax(0,1fr)}.mast .tt{text-align:left}
-  .mark{font-size:2rem}
   .ml{padding:10px 10px 12px;border-width:4px}.ml .mcols{grid-template-columns:minmax(0,1fr)}
   .foot{grid-template-columns:1fr auto;}.foot .c{display:none}
   .viewer{margin:16px 0 0}
@@ -220,43 +227,43 @@ svg.dw g.hi .piece{fill:var(--sel-soft);stroke:var(--sel)}
 /* shop cut list, shopping list, patterns, shop aids, finishing, "don't" panels */
 .ck{width:1.05em;height:1.05em;accent-color:var(--green);margin:0;vertical-align:-.15em}
 .cl td,.cl th{white-space:nowrap}.cl td.nm{white-space:normal;min-width:10em}
-.cl tr.grp th{padding-top:12px;border-bottom:2px solid var(--ink);font-size:.9rem}
+.cl tr.grp th{padding-top:14px;border-bottom:1px solid var(--ink);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--teal)}
 .cl tr.done td{color:var(--ink-2)}.cl tr.done td.nm{text-decoration:line-through;text-decoration-thickness:1px}
 .cl .rough{color:var(--ink-2)}
-.shop{border:6px solid var(--green);background:var(--green-soft);padding:10px 16px 12px;font:400 .98rem/1.4 var(--f-sans)}
-.shop h3{font:700 1.15rem/1 var(--f-sans);text-transform:uppercase;padding-bottom:6px;border-bottom:2px solid var(--green);margin-bottom:6px}
+.shop{border:1px solid var(--hair);border-top:2px solid var(--teal);background:var(--green-soft);padding:12px 16px 14px;font:400 .9rem/1.45 var(--f-sans)}
+.shop h3{font:700 .8rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--teal);padding-bottom:8px;border-bottom:1px solid var(--hair);margin-bottom:8px}
 .shop ul{margin:0;padding-left:1.1em;columns:2 260px;column-gap:24px}.shop li{break-inside:avoid}
-.shop .drawn{font-weight:300;font-style:italic}
-.lgd{display:flex;flex-wrap:wrap;gap:4px 18px;font:italic 300 .85rem/1.3 var(--f-sans)}
+.shop .drawn{color:var(--ink-2)}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 18px;font:400 .8rem/1.4 var(--f-sans);color:var(--ink-2)}
 .lgd .r{color:var(--red-2);font-style:normal;font-weight:700}
 svg.dw .cutl{stroke:var(--red-2);stroke-width:1.4;stroke-dasharray:7 3;vector-effect:non-scaling-stroke;fill:none}
 svg.dw .cutl.first{stroke-width:2.2;stroke-dasharray:none}
 svg.dw .cutn{font-family:var(--f-sans);font-weight:700;fill:var(--red-2)}
-svg.dw .gr{stroke:var(--ink-2);stroke-width:.7;vector-effect:non-scaling-stroke;fill:none}
-svg.dw .grh{fill:var(--ink-2)}
+svg.dw .gr{stroke:var(--steel-edge);stroke-width:.7;vector-effect:non-scaling-stroke;fill:none}
+svg.dw .grh{fill:var(--steel-edge)}
 svg.dw .face.sec{fill:url(#sechatch)}
 /* joint details: shaded faces by direction, cut faces darker, a missing mortise in red */
 svg.dw .jdf{stroke-width:.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-svg.dw .jdf2{fill:#fbe3cb;stroke:#fbe3cb} svg.dw .jdf0{fill:#f2d3bc;stroke:#f2d3bc} svg.dw .jdf1{fill:#e6bf9f;stroke:#e6bf9f}
-svg.dw .jdf.in{fill:#a9764f;stroke:#a9764f}
+svg.dw .jdf2{fill:#f8ebcf;stroke:#f8ebcf} svg.dw .jdf0{fill:#efd8ae;stroke:#efd8ae} svg.dw .jdf1{fill:#e1c08b;stroke:#e1c08b}
+svg.dw .jdf.in{fill:#b98b48;stroke:#b98b48}
 svg.dw .hw .jdf{fill:var(--steel);stroke:var(--steel)}
-svg.dw .jde{stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linecap:round}
+svg.dw .jde{stroke:var(--part-edge);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linecap:round}
 svg.dw .jdm{stroke:var(--red-2);stroke-width:1.8;stroke-dasharray:6 3;vector-effect:non-scaling-stroke;fill:none}
 svg.dw .jdb{fill:#fff;stroke:var(--ink);stroke-width:.8;vector-effect:non-scaling-stroke}
-svg.dw .jdl line{stroke:var(--ink);stroke-width:.6;vector-effect:non-scaling-stroke}
+svg.dw .jdl line{stroke:var(--ink);stroke-width:.55;vector-effect:non-scaling-stroke}
 svg.dw .jdl circle{fill:var(--ink)}
 svg.dw .jdl text{font-family:var(--f-sans);font-weight:400;fill:var(--ink)}
 svg.dw .jdl.bad line{stroke:var(--red-2)} svg.dw .jdl.bad circle,svg.dw .jdl.bad text{fill:var(--red-2);font-weight:700}
-figure.jd .jdt{font:400 .86rem/1.35 var(--f-sans);margin-top:6px}
+figure.jd .jdt{font:400 .84rem/1.4 var(--f-sans);margin-top:8px}
 figure.jd .jdt th{text-align:left;font-weight:700;padding-right:10px;white-space:nowrap;vertical-align:top}
 figure.jd .jdt p.note{margin:.4em 0 0}
 .jdx{color:var(--red-2);font-weight:700}
 figure.jd-bad figcaption .ft{color:var(--red-2)}
-svg.dw .cpl{stroke:var(--ink);stroke-width:2;stroke-dasharray:14 3 3 3;vector-effect:non-scaling-stroke;fill:none}
-svg.dw .cpa{fill:var(--ink)}
-svg.dw .stick{fill:var(--part);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+svg.dw .cpl{stroke:var(--teal);stroke-width:1.6;stroke-dasharray:14 3 3 3;vector-effect:non-scaling-stroke;fill:none}
+svg.dw .cpa{fill:var(--teal)}
+svg.dw .stick{fill:var(--part);stroke:var(--part-edge);stroke-width:1;vector-effect:non-scaling-stroke}
 svg.dw .tick{stroke:var(--ink);stroke-width:.9;vector-effect:non-scaling-stroke}
-svg.dw .hwk{fill:var(--steel);stroke:var(--ink);stroke-width:.8;vector-effect:non-scaling-stroke}
+svg.dw .hwk{fill:var(--steel);stroke:var(--steel-edge);stroke-width:.8;vector-effect:non-scaling-stroke}
 svg.dw .hwk.wood{fill:var(--part)}
 svg.dw .thr{stroke:var(--ink);stroke-width:.5;vector-effect:non-scaling-stroke;fill:none}
 svg.dw .chk{fill:none;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
@@ -264,18 +271,19 @@ svg.dw .nox{stroke:var(--red-2);stroke-width:3;vector-effect:non-scaling-stroke;
 figure[data-fullsize] .svgw{max-width:min(100%,calc(var(--win) * 1in))}
 figure.actual{overflow-x:auto}figure.actual .svgw{aspect-ratio:auto;max-width:none;width:calc(var(--win) * 1in);height:calc(var(--hin) * 1in)}
 figcaption .zb button.one{width:auto;padding:0 4px}
-.fsnote{font:italic 300 .85rem/1.3 var(--f-sans);margin-top:4px}
+.fsnote{font:400 .8rem/1.4 var(--f-sans);color:var(--ink-2);margin-top:4px}
 .jig{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px 28px;align-items:start}
-.jig+.jig{border-top:2px solid var(--ink);padding-top:20px}
+.jig+.jig{border-top:1px solid var(--hair);padding-top:20px}
 .jig .jt{display:grid;gap:8px;font-size:.98rem}
 @media (max-width:720px){.jig{grid-template-columns:minmax(0,1fr)}}
-.dont{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;border:2px solid var(--red-2);padding:8px 10px;margin:4px 0 .8em;break-inside:avoid;font:400 .92rem/1.35 var(--f-sans)}
+.dont{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;border:1px solid var(--red-2);border-left-width:3px;padding:8px 10px;margin:4px 0 .8em;break-inside:avoid;font:400 .92rem/1.35 var(--f-sans)}
 .dont .x{font:800 1.5rem/1 var(--f-sans);color:var(--red-2)}
 .dont b{color:var(--red-2);text-transform:uppercase;letter-spacing:.04em}
 .dont figure{grid-column:1/-1}
-.units{display:inline-flex;gap:0;margin-left:10px;vertical-align:.1em}
-.units button{font:400 .78rem/1 var(--f-sans);border:1px solid var(--ink);background:#fff;color:var(--ink);padding:3px 6px;cursor:pointer}
-.units button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.units{display:inline-flex;gap:0;vertical-align:.1em}
+.units button{font:400 .76rem/1 var(--f-sans);border:1px solid #c3cacf;background:#fff;color:var(--ink);padding:4px 7px;cursor:pointer}
+.units button:first-child{border-radius:3px 0 0 3px}.units button:last-child{border-radius:0 3px 3px 0}
+.units button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
 .mmu{font-size:.8em}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -1780,6 +1788,9 @@ figcaption .zb button.one{width:auto;padding:0 4px}
     // 11b. drawers (plan.drawers): box, slide and front against the slide maker's numbers
     out.stats.drawers = drawerChecks(M, plan, err, warn, pass);
 
+    // 11c. doors (plan.doors): leaves and hinges against the hinge maker's overlay and reveal tables
+    out.stats.doors = doorChecks(M, plan, err, warn, pass);
+
     // 12. overall size
     const world = { min: [Infinity, Infinity, Infinity], max: [-Infinity, -Infinity, -Infinity] };
     for (const { i } of inst) if (i.bbox) for (let a = 0; a < 3; a++) { world.min[a] = Math.min(world.min[a], i.bbox.min[a]); world.max[a] = Math.max(world.max[a], i.bbox.max[a]); }
@@ -2239,6 +2250,7 @@ figcaption .zb button.one{width:auto;padding:0 4px}
         const cl = [B.min[0] - lo[0], hi[0] - B.max[0]], below = B.min[2] - lo[2], above = hi[2] - B.max[2], rear = hi[1] - B.max[1];
         Object.assign(row, { box: { w: bw, h: bh, d: bd, side: ts, inside: ts != null ? bw - 2 * ts : null, recess, at: B.min }, clear: { left: cl[0], right: cl[1], below, above, rear, front: B.min[1] - lo[1] } });
         const tol = 1 / 128, eq = (a, b, t) => Math.abs(a - b) <= (t || 1 / 64);
+        const fm = v => fmt(v) + ' (' + String(Math.round(v * 25.4 * 2) / 2) + ' mm)';   // undermount makers work in mm
         if (s.kind === 'side') {
           const bad = cl.filter(c => c < s.clear[0] - tol || c > s.clear[1] + tol);
           if (bad.length) err('drawer-clearance', tag + ': the ' + s.name + ' needs ' + fmt(s.clear[0]) + '–' + fmt(s.clear[1]) + ' between the box and the opening on each side, but the model leaves ' + cl.map(v => fmt(v)).join(' and ') + '. Box width should be ' + fmt(W - s.clear[0] - s.clear[1]) + ' (opening ' + fmt(W) + ' − 2 × ' + fmt((s.clear[0] + s.clear[1]) / 2) + '), not ' + fmt(bw) + '.', boxIds);
@@ -2246,11 +2258,11 @@ figcaption .zb button.one{width:auto;padding:0 4px}
           if (s.minH && bh < s.minH - tol) err('drawer-height', tag + ': a ' + fmt(bh) + ' box is shorter than the ' + fmt(s.minH) + ' this slide needs.', boxIds);
         } else if (s.kind === 'under') {
           const want = W - s.k;
-          if (ts != null && !eq(bw - 2 * ts, want, 1 / 32)) err('drawer-inside-width', tag + ': the ' + s.name + ' needs an inside width of opening − ' + fmt(s.k) + ' = ' + fmt(want) + ', but the box is ' + fmt(bw - 2 * ts) + ' inside (' + fmt(bw) + ' outside with ' + fmt(ts) + ' sides). Box width should be ' + fmt(want + 2 * ts) + '.', boxIds);
-          if (ts != null && (ts > s.side[1] + tol || ts < s.side[0] - tol)) err('drawer-side-thickness', tag + ': ' + fmt(ts) + ' box sides; the ' + s.name + ' takes ' + fmt(s.side[0]) + ' to ' + fmt(s.side[1]) + '.', boxIds);
-          if (bh > H - s.h + tol) err('drawer-height', tag + ': a ' + fmt(bh) + ' box is too tall for a ' + fmt(H) + ' opening on this slide (at most opening − ' + fmt(s.h) + ' = ' + fmt(H - s.h) + ').', boxIds);
-          if (below < s.below - tol) err('drawer-under', tag + ': the box sits ' + fmt(below) + ' above the opening floor; the runner needs ' + fmt(s.below) + ' under it.', boxIds);
-          if (recess != null && s.recess && recess < s.recess - tol) err('drawer-recess', tag + ': the bottom is ' + fmt(recess) + ' up from the bottom of the sides; this slide needs it at least ' + fmt(s.recess) + ' up so the runner fits underneath.', boxIds);
+          if (ts != null && !eq(bw - 2 * ts, want, 1 / 32)) err('drawer-inside-width', tag + ': the ' + s.name + ' needs an inside width of opening − ' + fm(s.k) + ' = ' + fmt(want) + ', but the box is ' + fmt(bw - 2 * ts) + ' inside (' + fmt(bw) + ' outside with ' + fmt(ts) + ' sides). Box width should be ' + fmt(want + 2 * ts) + '.', boxIds);
+          if (ts != null && (ts > s.side[1] + tol || ts < s.side[0] - tol)) err('drawer-side-thickness', tag + ': ' + fmt(ts) + ' box sides; the ' + s.name + ' takes ' + fm(s.side[0]) + ' to ' + fm(s.side[1]) + '.', boxIds);
+          if (bh > H - s.h + tol) err('drawer-height', tag + ': a ' + fmt(bh) + ' box is too tall for a ' + fmt(H) + ' opening on this slide (at most opening − ' + fm(s.h) + ' = ' + fmt(H - s.h) + ').', boxIds);
+          if (below < s.below - tol) err('drawer-under', tag + ': the box sits ' + fmt(below) + ' above the opening floor; the runner needs ' + fm(s.below) + ' under it.', boxIds);
+          if (recess != null && s.recess && recess < s.recess - tol) err('drawer-recess', tag + ': the bottom is ' + fm(recess) + ' up from the bottom of the sides; this slide needs it at least ' + fm(s.recess) + ' up so the runner fits underneath.', boxIds);
           if (L != null && !eq(bd, s.len(L), 1 / 16)) err('drawer-length', tag + ': a ' + fmt(L) + ' ' + s.name + ' needs a box ' + fmt(s.len(L)) + ' long; the model\'s is ' + fmt(bd) + '.', boxIds);
           if (L != null && s.depth && D < s.depth(L) - tol) err('drawer-depth', tag + ': a ' + fmt(L) + ' runner needs at least ' + fmt(s.depth(L)) + ' inside the cabinet; the opening is ' + fmt(D) + ' deep. Use a shorter runner.', boxIds);
           if (s.minIn && ts != null && bw - 2 * ts < s.minIn) warn('drawer-narrow', tag + ': ' + fmt(bw - 2 * ts) + ' inside is narrower than the ' + fmt(s.minIn) + ' the locking devices need.', boxIds);
@@ -2312,7 +2324,235 @@ figcaption .zb button.one{width:auto;padding:0 4px}
     return rows;
   }
 
-  const api = { SLIDES, slideSpec, drawerSize, drawerChecks, measures, at3, plAxes, faces, profile, shapedAway, toLocalPt, toWorldPt, isShape, cutList, buyList, toolsFor, storyMarks, cutOrder, hasGrain, storeName, expandBores, cutDepth, TOOLS, nominal, parseLen, fmt, fmtHTML, fracParts, normalize, solid, surface, check, pack, layouts, lumberStats, toAABB, xformAABB, inter, vol };
+  // ---------- doors: hinge catalogue, sizing and checks (references/doors.md) ----------
+  // Millimetres, as the hinge makers publish them. overlay: the door's overlay on the face the hinge
+  // mounts to = k + C − H (C = cup boring distance from the door edge, H = mounting plate height);
+  // an inset door's reveal is −(k + C − H). adj = side adjustment either way after hanging. reveal =
+  // the maker's minimum reveal at the hinge edge by door thickness (rows) and cup distance (cols).
+  const BLUM_REVEAL = { C: [3, 4, 5, 6, 7], T: { 16: [0.5, 0.5, 0.5, 0.5, 0.5], 19: [1, 1, 0.9, 0.9, 0.9], 22: [1.8, 1.7, 1.7, 1.6, 1.6], 24: [2.7, 2.5, 2.4, 2.3, 2.2], 26: [4.3, 3.8, 3.4, 3.2, 3] } };
+  const SALICE_REVEAL = { C: [3, 4, 5, 6], T: { 16: [0.5, 0.5, 0.5, 0.5], 17: [0.7, 0.7, 0.7, 0.7], 18: [0.9, 0.9, 0.9, 0.9], 19: [1.2, 1.2, 1.2, 1.2], 20: [1.5, 1.5, 1.5, 1.5], 21: [1.8, 1.8, 1.8, 1.8], 22: [2.4, 2.1, 2.1, 2.1], 23: [3.7, 2.7, 2.6, 2.5], 24: [5.1, 4.1, 3.1, 3], 25: [6.5, 5.5, 4.1, 3.5], 26: [7.8, 6.8, 5.4, 4.4] } };
+  const GRASS_REVEAL = { C: [3, 4, 5, 6, 7], T: { 16: [0.6, 0.6, 0.6, 0.6, 0.6], 17: [0.6, 0.6, 0.6, 0.6, 0.6], 18: [0.7, 0.7, 0.7, 0.7, 0.7], 19: [0.9, 0.9, 0.9, 0.9, 0.9], 20: [1.1, 1.1, 1.1, 1.1, 1.1], 21: [1.4, 1.3, 1.3, 1.3, 1.3], 22: [1.6, 1.6, 1.6, 1.5, 1.5], 24: [2.4, 2.1, 2.1, 2.1, 2] } };
+  const HETTICH_REVEAL = { C: [3, 4, 4.5, 5, 6, 7], T: { 15: [0.2, 0.2, 0.2, 0.2, 0.2, 0.2], 16: [0.3, 0.3, 0.3, 0.3, 0.3, 0.3], 17: [0.4, 0.4, 0.4, 0.4, 0.4, 0.4], 18: [0.6, 0.6, 0.6, 0.6, 0.6, 0.5], 19: [0.8, 0.8, 0.8, 0.8, 0.7, 0.7], 20: [1.1, 1, 1, 1, 1, 0.9], 21: [1.4, 1.3, 1.3, 1.3, 1.2, 1.2], 22: [2.2, 1.8, 1.7, 1.6, 1.6, 1.5], 23: [3, 2.6, 2.4, 2.2, 2, 1.9], 24: [3.9, 3.4, 3.2, 3, 2.6, 2.4] } };
+  const blum = { cup: 35, depth: 13, C: [3, 7], adj: 2, plates: [0, 3, 6, 9], t: [16, 26], reveal: BLUM_REVEAL, angle: 110, pattern: '45/9.5', plateSet: 37, screws: '#6 × 5/8" pan-head (plate), #6 × 1/2" (cup)', source: 'Blum CLIP top BLUMOTION 110° planning sheet (Blum Inc. catalogue p. 12)' };
+  const salice = { cup: 35, depth: 11.5, C: [3, 6], adj: 2, plates: [0, 1.5, 3, 5], t: [16, 26], reveal: SALICE_REVEAL, angle: 110, pattern: '45/9.5', plateSet: 37, screws: '#6 × 5/8" pan-head', source: 'Salice Concealed Hinges for the Cabinet, USA catalogue (overlay formulas p. 4, minimum reveal p. 70)' };
+  const grass = { cup: 35, depth: 12.6, C: [3, 7], adj: 2, plates: [0, 2, 3], t: [16, 24], reveal: GRASS_REVEAL, angle: 110, pattern: '45/9.5', plateSet: 37, screws: '#6 × 5/8" pan-head', source: 'Grass Tiomos 110 catalogue pages (planning dimensions, minimum reveal)' };
+  const hettich = { cup: 35, depth: 13, C: [3, 7], adj: 2, plates: [0, 1.5, 3, 5], t: [15, 24], reveal: HETTICH_REVEAL, angle: 110, pattern: 'TH 52/5.5', plateSet: 37, screws: '#6 × 5/8" pan-head or 5 mm Euro screws', source: 'Hettich Sensys brochure HUK 14987 (8645i planning tables)' };
+  const HINGES = {
+    'blum-clip-top-110': Object.assign({}, blum, { kind: 'overlay', name: 'Blum CLIP top BLUMOTION 110° full overlay (71B3550)', k: 11, cabinet: 'frameless' }),
+    'blum-clip-top-110-half': Object.assign({}, blum, { kind: 'overlay', name: 'Blum CLIP top BLUMOTION 110° half overlay (71B3650)', k: 1.5, cabinet: 'frameless' }),
+    'blum-clip-top-110-inset': Object.assign({}, blum, { kind: 'inset', name: 'Blum CLIP top BLUMOTION 110° inset (71B3750)', k: -7, cabinet: 'frameless' }),
+    'blum-compact-39c': { kind: 'fixed', name: 'Blum COMPACT BLUMOTION 39C face-frame hinge', cabinet: 'face-frame', overlays: [1, 1.25, 1.3125, 1.375, 1.5, 1.5625], frameT: 0.75, cup: 35, depth: 13, C: [3, 3], t: [16, 26], reveal: BLUM_REVEAL, angle: 107, pattern: '45/9.5', screws: '#6 × 5/8" into the frame', source: 'Blum COMPACT BLUMOTION 39C programme (overlay = model suffix ÷ 16")' },
+    'salice-110': Object.assign({}, salice, { kind: 'overlay', name: 'Salice 200 series 110° full overlay ("A" crank, C2P6A99)', k: 15, cabinet: 'frameless' }),
+    'salice-110-half': Object.assign({}, salice, { kind: 'overlay', name: 'Salice 200 series 110° half overlay ("G" crank)', k: 6, cabinet: 'frameless' }),
+    'salice-110-inset': Object.assign({}, salice, { kind: 'inset', name: 'Salice 200 series 110° inset ("P" crank)', k: -2, cabinet: 'frameless' }),
+    'salice-110-face-frame': Object.assign({}, salice, { kind: 'overlay', name: 'Salice 110° 1/2" overlay face-frame hinge ("D" crank)', k: 10, cabinet: 'face-frame' }),
+    'grass-tiomos-110': Object.assign({}, grass, { kind: 'overlay', name: 'Grass Tiomos 110 full overlay (crank 0, F028138519)', k: 15, cabinet: 'frameless' }),
+    'grass-tiomos-110-k3': Object.assign({}, grass, { kind: 'overlay', name: 'Grass Tiomos 110 overlay (crank 3, F028138520)', k: 12, cabinet: 'frameless' }),
+    'grass-tiomos-110-half': Object.assign({}, grass, { kind: 'overlay', name: 'Grass Tiomos 110 half overlay (crank 9.5, F028138521)', k: 5.5, cabinet: 'frameless' }),
+    'hettich-sensys-110': Object.assign({}, hettich, { kind: 'overlay', name: 'Hettich Sensys 8645i 110° full overlay', k: 12.5, cabinet: 'frameless' }),
+    'hettich-sensys-110-half': Object.assign({}, hettich, { kind: 'overlay', name: 'Hettich Sensys 8645i 110° half overlay', k: 3, cabinet: 'frameless' }),
+    'hettich-sensys-110-inset': Object.assign({}, hettich, { kind: 'inset', name: 'Hettich Sensys 8645i 110° inset', k: -4, cabinet: 'frameless' }),
+    'butt-hinge': { kind: 'butt', name: 'Butt hinges, mortised (inset doors)', cabinet: 'any', t: [0, 99], source: 'traditional; see doors.md' }
+  };
+  // a door's hinge: a catalogue key, or an object (optionally { like: key, ...overrides })
+  function hingeSpec(h) {
+    if (typeof h === 'string') return HINGES[h] ? Object.assign({ key: h }, HINGES[h]) : null;
+    if (h && typeof h === 'object') return Object.assign({ key: h.like || 'custom' }, h.like && HINGES[h.like] ? HINGES[h.like] : {}, h);
+    return null;
+  }
+  // the maker's minimum reveal (mm) for a door thickness and cup distance: interpolated between rows
+  function hingeReveal(s, Tmm, Cmm) {
+    const R = s && s.reveal; if (!R) return null;
+    let ci = 0; R.C.forEach((c, i) => { if (c <= Cmm + 1e-6) ci = i; });
+    const ts = Object.keys(R.T).map(Number).sort((a, b) => a - b);
+    if (Tmm <= ts[0]) return R.T[ts[0]][ci];
+    for (let i = 1; i < ts.length; i++) if (Tmm <= ts[i]) { const a = ts[i - 1], b = ts[i], u = (Tmm - a) / (b - a); return Math.round((R.T[a][ci] * (1 - u) + R.T[b][ci] * u) * 10) / 10; }
+    return R.T[ts[ts.length - 1]][ci];
+  }
+  // the cup distance and plate that give an overlay (mm, negative = inset reveal): the plate that
+  // leaves the cup distance nearest the middle of its range, so the adjustment is spent evenly
+  function hingeSetup(s, overlayMM) {
+    if (!s || s.kind === 'butt') return null;
+    if (s.kind === 'fixed') { const o = s.overlays.map(v => v * 25.4).reduce((a, b) => Math.abs(b - overlayMM) < Math.abs(a - overlayMM) ? b : a); return { C: s.C[0], H: 0, overlay: o, fits: Math.abs(o - overlayMM) <= 1 }; }
+    const mid = (s.C[0] + s.C[1]) / 2, opts = [];
+    for (const H of s.plates || [0]) { const C = Math.round((overlayMM - s.k + H) * 2) / 2; if (C >= s.C[0] - 1e-6 && C <= s.C[1] + 1e-6) opts.push({ C, H, overlay: s.k + C - H }); }
+    if (!opts.length) return { fits: false, C: null, H: null };
+    opts.sort((a, b) => Math.abs(a.C - mid) - Math.abs(b.C - mid) || a.H - b.H);
+    return Object.assign({ fits: true }, opts[0]);
+  }
+  // hinges a door needs: Salice's chart by height and weight; Blum adds one over 600 mm wide
+  function hingeCount(h, lb, w) {
+    const n = h <= 36 && lb <= 20 ? 2 : h <= 60 && lb <= 40 ? 3 : h <= 84 && lb <= 60 ? 4 : 5;
+    return n + (w > 600 / 25.4 ? 1 : 0);
+  }
+  // pounds per cubic inch, for the hinge count: plywood ~42 pcf, MDF ~48, hardwood ~40, softwood ~28, glass 156
+  function density(mat) {
+    const m = String(mat || '').toLowerCase();
+    return /mdf|hdf/.test(m) ? 48 / 1728 : /glass/.test(m) ? 156 / 1728 : /ply|birch|melamine|particle/.test(m) ? 42 / 1728 : /pine|fir|cedar|spruce|poplar/.test(m) ? 28 / 1728 : 40 / 1728;
+  }
+  const solidWood = mat => !/ply|mdf|hdf|melamine|particle|glass|steel|board/i.test(String(mat || ''));
+  // door sizes for an opening: what the designer aims for. o: style, leaves (1|2), frame (the case
+  // edge or frame member width around the opening, one number or {left,right,top,bottom}), reveal at
+  // exposed edges, gap between leaves, overlay (face frame and partial overlay)
+  function doorSize(open, o) {
+    o = o || {};
+    const W = parseLen(open.w), H = parseLen(open.h), n = o.leaves || 1, style = o.style || 'full-overlay';
+    const fr = typeof o.frame === 'object' && o.frame ? o.frame : { left: o.frame, right: o.frame, top: o.frame, bottom: o.frame };
+    const f = k => fr[k] != null ? parseLen(fr[k]) : 0.75;
+    const rev = o.reveal != null ? parseLen(o.reveal) : style === 'inset' ? 0.09375 : 0.0625, gap = o.gap != null ? parseLen(o.gap) : style === 'inset' ? 0.09375 : 0.125;
+    const r32 = v => Math.floor(v * 32 + 1e-6) / 32;
+    let ov;
+    if (style === 'inset') ov = { left: -rev, right: -rev, top: -rev, bottom: -rev };
+    else if (style === 'full-overlay') ov = { left: f('left') - rev, right: f('right') - rev, top: f('top') - rev, bottom: f('bottom') - rev };
+    else if (style === 'half-overlay') ov = { left: f('left') / 2 - gap / 2, right: f('right') / 2 - gap / 2, top: f('top') - rev, bottom: f('bottom') - rev };
+    else { const v = o.overlay != null ? parseLen(o.overlay) : 0.5; ov = { left: v, right: v, top: v, bottom: v }; }
+    const total = W + ov.left + ov.right, w = r32((total - (n - 1) * gap) / n), h = r32(H + ov.top + ov.bottom);
+    return { w, h, leaves: n, overlay: ov, gap: n > 1 ? gap : null, reveal: rev, overlayMM: Math.round(ov.left * 25.4 * 10) / 10 };
+  }
+  function doorChecks(M, plan, err, warn, pass) {
+    const rows = [], tol = 1 / 128, ids = v => [].concat(v == null ? [] : v).map(String), fm = v => fmt(v) + ' (' + (Math.round(v * 254) / 10) + ' mm)';
+    const insts = (list, lo, hi, pad) => { const out = []; for (const id of list) { const p = M.byId[id]; if (!p) continue; for (const I of p.instances) if (I.bbox && within(ctr(I.bbox), lo, hi, pad)) out.push({ p, I, b: I.bbox }); } return out; };
+    const cupBores = (plan.bores || []).filter(b => b.kind === 'hole' && /cup|hinge/i.test(b.label || '') && parseLen(b.d) > 1);
+    (plan.doors || []).forEach((d, di) => {
+      const nm = d.name || 'Door ' + (di + 1), s = hingeSpec(d.hinge);
+      if (!s) { err('door-hinge', nm + ': hinge "' + (typeof d.hinge === 'string' ? d.hinge : '?') + '" is not in the catalogue (' + Object.keys(HINGES).join(', ') + '). Name one, or give the maker\'s numbers as an object.'); return; }
+      const op = d.opening || {}, W = parseLen(op.w), H = parseLen(op.h), style = d.style || 'full-overlay', cab = d.cabinet || s.cabinet || 'frameless';
+      const ats = Array.isArray(op.at && op.at[0]) ? op.at : [op.at || [0, 0, 0]];
+      const fr0 = d.frame == null ? 0.75 : d.frame, fr = typeof fr0 === 'object' ? fr0 : { left: fr0, right: fr0, top: fr0, bottom: fr0 }, f = k => fr[k] != null ? parseLen(fr[k]) : 0.75;
+      const leafIds = ids(d.leaves), hingeIds = ids(d.hinges);
+      const waived = new Set(), warn0 = warn, err0 = err;
+      warn = (code, msg, parts) => { const why = d.waive && d.waive[code]; if (!why) return warn0(code, msg, parts); if (!waived.has(code)) { waived.add(code); pass(code, msg + ' Accepted: ' + why); } };
+      if (s.kind !== 'butt' && s.cabinet !== 'any' && s.cabinet !== cab) warn('door-hinge-type', nm + ': the ' + s.name + ' is made for ' + s.cabinet + ' cabinets; this one is ' + cab + '.', hingeIds);
+      if (s.kind === 'inset' && style !== 'inset') err('door-hinge-type', nm + ': an inset hinge (' + s.name + ') cannot hang a ' + style + ' door.', hingeIds);
+      if (s.kind === 'overlay' && style === 'inset') err('door-hinge-type', nm + ': an overlay hinge (' + s.name + ') cannot hang an inset door; use the maker\'s inset (full-crank) version.', hingeIds);
+      ats.forEach((at0, k) => {
+        const at = at0.map(parseLen), lo = [at[0], at[1], at[2]], hi = [at[0] + W, at[1], at[2] + H];
+        const tag = nm + (ats.length > 1 ? ' (' + (k + 1) + ' of ' + ats.length + ')' : '');
+        const row = { name: nm, index: k, count: ats.length, hinge: s, style, cabinet: cab, opening: { at, w: W, h: H }, frame: { left: f('left'), right: f('right'), top: f('top'), bottom: f('bottom') }, leaves: [] };
+        rows.push(row);
+        const lv = insts(leafIds, [lo[0] - 3, lo[1] - 3, lo[2] - 3], [hi[0] + 3, lo[1] + 2, hi[2] + 3], [0, 0, 0]).sort((a, c) => a.b.min[0] - c.b.min[0]);
+        if (!lv.length) { err('door-no-leaf', tag + ': no door (' + leafIds.map(i => '#' + i).join(', ') + ') hangs in front of the opening at ' + at.map(v => fmt(v)).join(', ') + '.', leafIds); return; }
+        const pair = lv.length > 1, hinged = d.hinged || (pair ? 'pair' : 'left');
+        if (hinged === 'pair' && lv.length !== 2) err('door-leaves', tag + ': a pair of doors needs two leaves in the opening; the model has ' + lv.length + '.', leafIds);
+        const Cmm = d.cup != null ? Number(d.cup) : null, Hmm = d.plate != null ? Number(d.plate) : 0;
+        lv.forEach((x, li) => {
+          const B = x.b, w = B.max[0] - B.min[0], h = B.max[2] - B.min[2], t = B.max[1] - B.min[1];
+          const ed = { left: lo[0] - B.min[0], right: B.max[0] - hi[0], bottom: lo[2] - B.min[2], top: B.max[2] - hi[2] };   // + overlay, − reveal
+          const side = hinged === 'pair' ? (li === 0 ? 'left' : 'right') : hinged;
+          const lb = w * h * t * density(x.p.material), Tmm = t * 25.4;
+          const L = { id: x.p.id, w, h, t, edges: ed, side, weight: lb, material: x.p.material };
+          row.leaves.push(L);
+          const ltag = tag + (lv.length > 1 ? ', ' + side + ' door' : '');
+          // thickness against the hinge
+          if (s.t && (Tmm > s.t[1] + 0.3)) err('door-thickness', ltag + ': a ' + fm(t) + ' door is thicker than the ' + s.name + ' takes (' + s.t[1] + ' mm).', [x.p.id]);
+          else if (s.t && Tmm < s.t[0] - 0.3) warn('door-thickness', ltag + ': a ' + fm(t) + ' door is thinner than the ' + s.name + ' is made for (' + s.t[0] + ' mm); the cup leaves too little wood behind it.', [x.p.id]);
+          // hinges along the hinge edge
+          if (s.kind !== 'butt' || hingeIds.length) {
+            const ex = side === 'left' ? B.min[0] : B.max[0];
+            const hs = insts(hingeIds, [ex - 2.5, B.min[1] - 1, B.min[2]], [ex + 2.5, B.max[1] + 4, B.max[2]], [0, 0, 0]).map(q => ctr(q.b)[2] - B.min[2]).sort((a, c) => a - c);
+            L.hinges = hs; L.need = hingeCount(h, lb, w);
+            if (!hingeIds.length) warn('door-no-hinges', ltag + ': no hinge part is named, so the hinges are not on the material list or in the model.', [x.p.id]);
+            else if (!hs.length) err('door-hinges', ltag + ': no hinge (' + hingeIds.map(i => '#' + i).join(', ') + ') sits on the ' + side + ' edge of this door.', hingeIds);
+            else {
+              if (hs.length < L.need) err('door-hinge-count', ltag + ': a ' + fmt(h) + ' tall, ' + fmt(w) + ' wide door weighing about ' + Math.round(lb) + ' lb needs ' + L.need + ' hinges (Salice: 2 to 36" and 20 lb, 3 to 60" and 40 lb, 4 to 84" and 60 lb; Blum: one more over 600 mm wide); the model has ' + hs.length + '.', hingeIds);
+              const ends = [hs[0], h - hs[hs.length - 1]];
+              if (ends.some(e => e < 2 - tol || e > 6 + tol)) warn('door-hinge-position', ltag + ': hinge centres ' + ends.map(e => fmt(e)).join(' and ') + ' from the door ends; set them about 3"–4" in (2" to 6").', hingeIds);
+            }
+          }
+          // overlay or reveal at the hinge edge, from the hinge maker's formula
+          const hov = ed[side];
+          if (s.kind === 'overlay' || s.kind === 'inset') {
+            const C = Cmm != null ? Cmm : (hingeSetup(s, hov * 25.4) || {}).C;
+            const Hh = Cmm != null ? Hmm : ((hingeSetup(s, hov * 25.4) || {}).H || 0);
+            L.cup = C; L.plate = Hh;
+            if (C == null) err('door-overlay', ltag + ': the door ' + (hov >= 0 ? 'overlays the ' + side + ' edge by ' + fm(hov) : 'leaves a ' + fm(-hov) + ' reveal') + ', which no cup distance (' + s.C[0] + '–' + s.C[1] + ' mm) and plate (' + (s.plates || [0]).join(', ') + ' mm) on the ' + s.name + ' gives (overlay = ' + s.k + ' + cup distance − plate). Change the door size or the hinge.', [x.p.id]);
+            else {
+              if (C < s.C[0] - 1e-6 || C > s.C[1] + 1e-6) err('door-cup', ltag + ': a ' + C + ' mm cup distance is outside the ' + s.name + '\'s ' + s.C[0] + '–' + s.C[1] + ' mm range.', [x.p.id]);
+              const give = s.k + C - Hh; L.hingeOverlay = give;
+              if (Math.abs(hov * 25.4 - give) > (s.adj || 2) + 0.2) err('door-overlay', ltag + ': the ' + s.name + ' with a ' + C + ' mm cup distance on a ' + Hh + ' mm plate gives ' + (give >= 0 ? give + ' mm overlay' : -give + ' mm reveal') + ' (' + s.k + ' + ' + C + ' − ' + Hh + ', ±' + (s.adj || 2) + ' mm adjustment), but the door ' + (hov >= 0 ? 'overlays ' + fm(hov) : 'leaves a ' + fm(-hov) + ' reveal') + ' on its hinge edge.' + ((h => h && h.fits ? ' Bore the cup ' + h.C + ' mm from the edge and use the ' + h.H + ' mm plate.' : ' No cup distance and plate on this hinge reaches it (' + (s.k + s.C[0] - Math.max(...(s.plates || [0]))) + ' to ' + (s.k + s.C[1]) + ' mm): resize the door or choose another hinge.')(hingeSetup(s, hov * 25.4))), [x.p.id]);
+            }
+          } else if (s.kind === 'fixed') {
+            L.cup = s.C[0]; L.plate = 0;
+            const o = s.overlays.find(v => Math.abs(v - hov) <= 1 / 32 + tol);
+            if (!o) err('door-overlay', ltag + ': the ' + s.name + ' comes in ' + s.overlays.map(v => fmt(v)).join(', ') + ' overlays; the door overlays ' + fmt(hov) + ' on its hinge edge.', [x.p.id]);
+            else L.hingeOverlay = o * 25.4;
+          }
+          // the hinge-edge reveal must clear the swing (inset), and exposed reveals stay even
+          const rv = hingeReveal(s, Tmm, L.cup != null ? L.cup : 3); L.minReveal = rv;
+          if (style === 'inset') {
+            const g = Object.values(ed).map(v => -v);
+            if (g.some(v => v < 1 / 32 - tol)) err('door-fit', ltag + ': the inset door is ' + fmt(w) + ' × ' + fmt(h) + ' in a ' + fmt(W) + ' × ' + fmt(H) + ' opening; it needs a gap all round (1/16"–1/8").', [x.p.id]);
+            else if (g.some(v => v > 0.1875 + tol)) warn('door-fit', ltag + ': the inset door leaves ' + g.map(v => fmt(v)).join(', ') + ' gaps; more than 3/16" reads as a mistake.', [x.p.id]);
+            if (rv != null && -ed[side] * 25.4 < rv - 0.05) err('door-swing', ltag + ': a ' + fm(t) + ' inset door needs at least ' + rv + ' mm at its hinge edge to swing past the case (' + s.name + ', ' + (L.cup != null ? L.cup : 3) + ' mm cup distance); it has ' + fm(-ed[side]) + '. Widen the gap, ease the edge or bore the cup further in.', [x.p.id]);
+          } else {
+            for (const e of ['left', 'right', 'top', 'bottom']) {
+              if (pair && ((e === 'right' && li === 0) || (e === 'left' && li === 1))) continue;
+              const fe = style === 'half-overlay' && (e === 'left' || e === 'right') ? f(e) / 2 : f(e);
+              if (cab === 'face-frame') { if (ed[e] > fe - 0.25 + tol) warn('door-frame-show', ltag + ': the door overlays the frame ' + fmt(ed[e]) + ' at the ' + e + ', leaving less than 1/4" of the ' + fmt(fe) + ' frame showing.', [x.p.id]); continue; }
+              const rev = fe - ed[e];
+              if (rev < -tol) warn('door-reveal', ltag + ': the door runs ' + fmt(-rev) + ' past the ' + e + ' edge of the case.', [x.p.id]);
+              else if (rev < 1 / 32 - tol || rev > 0.1875 + tol) warn('door-reveal', ltag + ': ' + fmt(rev) + ' reveal at the ' + e + ' edge; frameless doors want 1/16"–1/8".', [x.p.id]);
+            }
+          }
+          // pull screw: through the door, plus about 1/4"
+          const pl = d.pull;
+          if (pl && pl.screw) {
+            const m = String(pl.screw).match(/[x×]\s*([0-9\-\/. ]+)"?\s*$/i);
+            const len = m ? (() => { try { return parseLen(m[1].trim()); } catch (e) { return null; } })() : null;
+            if (len != null && (len < t + 0.125 - tol || len > t + 0.5 + tol)) warn('door-pull-screw', ltag + ': a ' + fmt(len) + ' pull screw through a ' + fmt(t) + ' door; use about ' + fmt(t + 0.25) + '.', [x.p.id]);
+          }
+          // the cup bore: diameter and depth from the hinge sheet, inside the door
+          if (s.cup) {
+            const cb = cupBores.find(b => b.copies && b.copies.some(c => { const q = c.at.map(parseLen); return q[0] >= B.min[0] - 0.1 && q[0] <= B.max[0] + 0.1 && q[2] >= B.min[2] && q[2] <= B.max[2]; }));
+            if (cb) {
+              const bd = parseLen(cb.d) * 25.4, dp = parseLen(cb.depth) * 25.4; L.bore = { d: bd, depth: dp, id: cb.id };
+              if (Math.abs(bd - s.cup) > 0.6) err('door-cup', ltag + ': the hinge cup is bored ' + Math.round(bd * 10) / 10 + ' mm; the ' + s.name + ' needs ' + s.cup + ' mm.', [x.p.id]);
+              if (s.depth && (dp < s.depth - 0.6 || dp > Tmm - 2)) warn('door-cup', ltag + ': the cup is bored ' + Math.round(dp * 10) / 10 + ' mm deep; the hinge wants ' + s.depth + ' mm and at least 2 mm of door behind it.', [x.p.id]);
+            }
+          }
+          // frame-and-panel: the panel sits in its grooves with room to move
+          const cn = d.construction;
+          if (cn && cn.type === 'frame-and-panel' && cn.panel != null) {
+            const g = parseLen(cn.groove != null ? cn.groove : 0.375), pnl = insts(ids(cn.panel), B.min, B.max, [0.1, 0.5, 0.1])[0];
+            const st = insts(ids(cn.stiles), B.min, B.max, [0.1, 0.5, 0.1]), rl = insts(ids(cn.rails), B.min, B.max, [0.1, 0.5, 0.1]);
+            if (pnl && st.length >= 2 && rl.length >= 2) {
+              const P2 = pnl.b, mid = ctr(B), sl = st.find(q => ctr(q.b)[0] < mid[0]), sr = st.find(q => ctr(q.b)[0] > mid[0]), rb = rl.find(q => ctr(q.b)[2] < mid[2]), rt = rl.find(q => ctr(q.b)[2] > mid[2]);
+              const clearW = sl && sr ? sr.b.min[0] - sl.b.max[0] : 0, clearH = rb && rt ? rt.b.min[2] - rb.b.max[2] : 0;
+              const eW = ((P2.max[0] - P2.min[0]) - clearW) / 2, eH = ((P2.max[2] - P2.min[2]) - clearH) / 2;
+              L.panel = { w: P2.max[0] - P2.min[0], h: P2.max[2] - P2.min[2], engageW: eW, engageH: eH, groove: g, solid: solidWood(pnl.p.material) };
+              if (eW > g + tol || eH > g + tol) err('door-panel', ltag + ': the panel runs ' + fmt(Math.max(eW, eH)) + ' into ' + fmt(g) + ' deep grooves; it cannot go in.', [pnl.p.id]);
+              else if (L.panel.solid && g - eW < 1 / 16 - tol && L.panel.w > 6) warn('door-panel', ltag + ': a ' + fmt(L.panel.w) + ' wide solid panel has only ' + fmt(g - eW) + ' a side to swell; cut it to leave about 1/8" a side (less in a dry winter shop).', [pnl.p.id]);
+              if (Math.min(eW, eH) < 0.25 - tol) warn('door-panel', ltag + ': the panel sits only ' + fmt(Math.min(eW, eH)) + ' in its groove and can pull out as it shrinks; aim for 1/4" or more.', [pnl.p.id]);
+            }
+          }
+        });
+        // the pair's meeting gap
+        if (lv.length === 2) {
+          const g = lv[1].b.min[0] - lv[0].b.max[0]; row.gap = g;
+          const solid = lv.some(x => solidWood(x.p.material));
+          if (g < 1 / 32 - tol) err('door-gap', tag + ': the two doors are ' + fmt(g) + ' apart; they bind. Leave 1/16"–1/8".', leafIds);
+          else if (g > 0.1875 + tol || g < 1 / 16 - tol) warn('door-gap', tag + ': ' + fmt(g) + ' between the doors; 1/16"–1/8" reads as even.', leafIds);
+          else if (solid && g < 5 / 32 - tol) warn('door-gap', tag + ': ' + fmt(g) + ' between solid-wood doors; they swell across their width, so shops leave about 4 mm (5/32").', leafIds);
+        }
+      });
+      warn = warn0; err = err0;
+    });
+    // doors hinged back to back on one partition both open at once: twice the minimum reveal between them
+    const edges = [];
+    rows.forEach(r => r.leaves.forEach(L => { const x = r.opening.at[0] + (L.side === 'left' ? -L.edges.left : r.opening.w + L.edges.right); edges.push({ r, L, x }); }));
+    for (let i = 0; i < edges.length; i++) for (let j = i + 1; j < edges.length; j++) {
+      const a = edges[i], b = edges[j]; if (a.L.side === b.L.side) continue;
+      const [lf, rt] = a.L.side === 'left' ? [a, b] : [b, a];   // a left-hinged door's edge to the right of a right-hinged one
+      const g = lf.x - rt.x, za = [lf.r.opening.at[2] - lf.L.edges.bottom, lf.r.opening.at[2] + lf.r.opening.h + lf.L.edges.top], zb = [rt.r.opening.at[2] - rt.L.edges.bottom, rt.r.opening.at[2] + rt.r.opening.h + rt.L.edges.top];
+      if (g < -tol || g > 2 || Math.min(za[1], zb[1]) - Math.max(za[0], zb[0]) < 1) continue;
+      const need = ((lf.L.minReveal || 0) + (rt.L.minReveal || 0)) / 25.4;
+      if (g < need - 0.002) err('door-swing', lf.r.name + ' and ' + rt.r.name + ': doors hinged back to back are ' + fmt(g) + ' apart; both open at once, so they need the two minimum reveals, ' + Math.round(need * 254) / 10 + ' mm. Use a thinner door, ease the edges or move the cups.', [lf.L.id, rt.L.id]);
+    }
+    if (rows.some(r => r.leaves.length)) pass('doors', rows.length + ' door opening' + (rows.length === 1 ? '' : 's') + ' measured against the hinge maker\'s overlay and reveal tables.');
+    return rows;
+  }
+
+  const api = { HINGES, hingeSpec, hingeReveal, hingeSetup, hingeCount, doorSize, doorChecks, SLIDES, slideSpec, drawerSize, drawerChecks, measures, at3, plAxes, faces, profile, shapedAway, toLocalPt, toWorldPt, isShape, cutList, buyList, toolsFor, storyMarks, cutOrder, hasGrain, storeName, expandBores, cutDepth, TOOLS, nominal, parseLen, fmt, fmtHTML, fracParts, normalize, solid, surface, check, pack, layouts, lumberStats, toAABB, xformAABB, inter, vol };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.PlanCore = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -2341,8 +2581,12 @@ figcaption .zb button.one{width:auto;padding:0 4px}
 
   // running footer, as on every page of the magazine supplement: publication left, line centre, folio right
   const foot = () => '<div class="foot"><span class="l">' + esc(meta.series || 'Shop Plan') + (meta.date ? '&ensp;' + esc(meta.date) : '') + '</span><span class="c">' + esc(meta.title || '') + (meta.rev ? ' · Rev ' + esc(meta.rev) : '') + '</span><span class="r pg"></span></div>';
+  // every sheet opens the way a design review does: a teal breadcrumb (plan / revision), the sheet's
+  // name as a large slate title and a hairline rule; sheets that title their own box keep the breadcrumb only
+  const crumb = tail => '<div class="crumb">' + esc(meta.title || 'Shop Plan') + (tail ? '<i>/</i>' + esc(tail) : '') + '</div>';
   function sheet(title, html, head) {
-    const el = T('<section class="sheet">' + (title && head !== false ? '<h2>' + esc(title) + '</h2>' : '') + '<div class="inner">' + html + '</div>' + foot() + '</section>');
+    const hd = title && head !== false ? '<header class="hd">' + crumb(meta.rev ? 'Rev ' + meta.rev : '') + '<h2>' + esc(title) + '</h2></header>' : '<header class="hd only">' + crumb(title) + '</header>';
+    const el = T('<section class="sheet">' + hd + '<div class="inner">' + html + '</div>' + foot() + '</section>');
     el.setAttribute('aria-label', title);
     sheets.push(el); app.appendChild(el); return el;
   }
@@ -2353,8 +2597,7 @@ figcaption .zb button.one{width:auto;padding:0 4px}
   const TOOLS = meta.toolkit === false ? [] : C.toolsFor(M, P).concat(Array.isArray(meta.toolkit) ? meta.toolkit : []);
   // ---- masthead + overview: wordmark, red title, the exploded view as the lead illustration, two-column intro ----
   const ov = meta.overall || {};
-  const words = String(meta.series || 'Shop Plan').split(' ');
-  const mark = '<div class="mark" aria-hidden="true"><span>' + esc(words[0]) + '</span>' + (words.length > 1 ? '<span>' + esc(words.slice(1).join(' ')) + '</span>' : '') + '<small>' + (meta.plan_no ? 'Plan No. ' + esc(meta.plan_no) : '') + (meta.rev ? (meta.plan_no ? ' · ' : '') + 'Rev ' + esc(meta.rev) : '') + '</small></div>';
+  const mastCrumb = '<div class="crumb">' + [esc(meta.series || 'Shop Plan'), meta.plan_no ? 'Plan No. ' + esc(meta.plan_no) : '', meta.rev ? 'Rev ' + esc(meta.rev) : ''].filter(Boolean).join('<i>/</i>') + '</div>';
   const glance = [['Overall', ov.w ? F(C.parseLen(ov.w)) + ' W x ' + F(C.parseLen(ov.d)) + ' D x ' + F(C.parseLen(ov.h)) + ' H' : ''], ['Wood', esc(meta.wood || '')], ['Skill', esc(meta.skill || '')], ['Shop time', esc(meta.time || '')]].filter(r => r[1]);
   const need = '<div class="need"><h3>What You’ll Need</h3><dl>' + glance.map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join('') + '</dl><ul>' + BUY.map(buyLine).concat((meta.needs || []).map(rich)).map(n => '<li>' + n + '</li>').join('') + '</ul>' + (TOOLS.length ? '<p style="margin-top:6px;text-indent:0"><b>Tools:</b> ' + TOOLS.map(esc).join('; ') + '.</p>' : '') + '</div>';
   // where the governing sizes came from (meta.basis) and what changed from the builder's reference (meta.changed)
@@ -2364,14 +2607,14 @@ figcaption .zb button.one{width:auto;padding:0 4px}
   const basis = (meta.basis || []).length || (meta.changed || []).length ? '<div class="basis"><h3>Where the Sizes Come From</h3>' +
     ((meta.basis || []).length ? '<ul>' + meta.basis.map(basisLine).join('') + '</ul>' : '') +
     ((meta.changed || []).length ? '<h4>Changed From Your Reference</h4><ul>' + meta.changed.map(changedLine).join('') + '</ul>' : '') + '</div>' : '';
-  const intro = (meta.intro || []).map((p, i) => i === 0 ? '<p class="lead"><span class="dc">' + esc(p.charAt(0)) + '</span>' + rich(p.slice(1)) + '</p>' : '<p>' + rich(p) + '</p>');
+  const intro = (meta.intro || []).map((p, i) => '<p' + (i === 0 ? ' class="lead"' : '') + '>' + rich(p) + '</p>');
   const mast = T('<section class="sheet mast" aria-label="Overview">' +
-    '<div class="top">' + mark + '<div class="tt"><h1>' + esc(meta.title || 'Project Plan') + '</h1>' + (meta.date ? '<div class="issue">' + esc(meta.date) + '</div>' : '') + (meta.subtitle ? '<div class="sub">' + esc(meta.subtitle) + '</div>' : '') + '<a href="#" class="pdfl" id="pdf">Printable PDF of these plans</a><span class="units" role="group" aria-label="Units"><button type="button" data-u="in" aria-pressed="' + (units !== 'mm') + '">in</button><button type="button" data-u="mm" aria-pressed="' + (units === 'mm') + '">mm</button></span><span class="pdfs" id="pdfs" role="status"></span></div></div>' +
+    '<div class="top">' + mastCrumb + '<h1>' + esc(meta.title || 'Project Plan') + '</h1>' + (meta.subtitle || meta.date ? '<div class="sub">' + esc(meta.subtitle || '') + (meta.subtitle && meta.date ? ' · ' : '') + esc(meta.date || '') + '</div>' : '') + (glance.length ? '<div class="stats">' + glance.map(r => r[1]).join('<i>|</i>') + '</div>' : '') + '<div class="tools"><a href="#" class="pdfl" id="pdf">Printable PDF of these plans</a><span class="units" role="group" aria-label="Units"><button type="button" data-u="in" aria-pressed="' + (units !== 'mm') + '">in</button><button type="button" data-u="mm" aria-pressed="' + (units === 'mm') + '">mm</button></span></div><span class="pdfs" id="pdfs" role="status"></span></div>' +
     '<div class="viewer" id="viewer"><canvas id="gl" aria-label="Interactive 3D exploded view of the project"></canvas><svg class="ov" id="ov"></svg><div class="hint" id="hint"></div><div class="vcap">Exploded View</div><div class="tip" id="tip" hidden></div></div>' +
       '<div class="vbar">' +
         '<div class="grp"><label for="ex">Explode</label><input type="range" id="ex" min="0" max="100" value="' + (P.view && P.view.explode != null ? P.view.explode : 100) + '"><button class="b" id="play" type="button">Play</button></div>' +
         '<div class="grp" id="views"><label>View</label></div>' +
-        '<div class="grp"><button class="b" id="lbl" type="button" aria-pressed="true">Callouts</button><button class="b" id="iso" type="button" aria-pressed="false">Isolate</button><button class="b" id="asm" type="button" aria-pressed="false">Assembly steps</button></div>' +
+        '<div class="grp"><button class="b" id="lbl" type="button" aria-pressed="false">Callouts</button><button class="b" id="iso" type="button" aria-pressed="false">Isolate</button><button class="b" id="asm" type="button" aria-pressed="false">Assembly steps</button></div>' +
         '<span class="hint" style="position:static">Drag to orbit · right-drag to pan · ctrl+scroll or pinch to zoom</span>' +
       '</div><div class="stepbox" id="stepbox"></div>' +
     '<div class="cols" style="margin-top:22px">' + intro.slice(0, 1).join('') + need + basis + intro.slice(1).join('') + '</div>' +
@@ -2410,14 +2653,14 @@ figcaption .zb button.one{width:auto;padding:0 4px}
     return s;
   }
   let hatchN = 0;
-  // section hatching: thin ink lines at 45° over the part fill, spaced for this drawing's type size
+  // section hatching: thin brown lines at 45° over a deeper tan, spaced for this drawing's type size
   function secHatch(svg, fs) {
     const id = 'sh' + (++hatchN), w = fs * 0.55;
     const pat = svgEl('pattern', { id, width: w, height: w, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, svg.querySelector('defs'));
     // literal colours, not var(): the PDF draws full-size sheets from a copy of the svg with no stylesheet
     const cs = getComputedStyle(document.documentElement), tk = (k, d) => cs.getPropertyValue(k).trim() || d;
-    svgEl('rect', { width: w, height: w, fill: tk('--part', '#feecda') }, pat);
-    svgEl('line', { x1: 0, y1: 0, x2: 0, y2: w, stroke: tk('--ink', '#231f20'), 'stroke-width': fs * 0.06 }, pat);
+    svgEl('rect', { width: w, height: w, fill: tk('--part-cut', '#d6aa63') }, pat);
+    svgEl('line', { x1: 0, y1: 0, x2: 0, y2: w, stroke: tk('--hatch', '#8c6a33'), 'stroke-width': fs * 0.07 }, pat);
     return id;
   }
   // world/local plane coords (u,v) with v up -> svg y down
@@ -2550,7 +2793,7 @@ figcaption .zb button.one{width:auto;padding:0 4px}
   }
   function figure(svg, title, sub, wide, maxAr, full) {
     const vb = fitSVG(svg, full ? 4 : null);   // full size: a 0.4" margin, not the 1.4" the scaled drawings get
-    const fig = T('<figure' + (wide ? ' class="wide"' : '') + '><figcaption><span class="ft">' + esc(title) + (sub ? ' <small>(' + esc(sub) + ')</small>' : '') + '</span><span class="zb">' + (full ? '<button type="button" class="one" data-z="one" aria-pressed="false" aria-label="Show at actual size">1:1</button>' : '') + '<button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit" aria-label="Fit drawing">⤢</button><button type="button" data-z="fs" aria-label="Full screen">□</button></span></figcaption><div class="svgw"></div></figure>');
+    const fig = T('<figure' + (wide ? ' class="wide"' : '') + '><figcaption><span class="ft">' + esc(title) + (sub ? ' <small>' + esc(sub) + '</small>' : '') + '</span><span class="zb">' + (full ? '<button type="button" class="one" data-z="one" aria-pressed="false" aria-label="Show at actual size">1:1</button>' : '') + '<button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit" aria-label="Fit drawing">⤢</button><button type="button" data-z="fs" aria-label="Full screen">□</button></span></figcaption><div class="svgw"></div></figure>');
     const w = fig.querySelector('.svgw');
     w.style.setProperty('--ar', Math.max(0.6, Math.min(maxAr || 3.2, vb[2] / vb[3])).toFixed(3));
     w.appendChild(svg);
@@ -3089,16 +3332,16 @@ figcaption .zb button.one{width:auto;padding:0 4px}
       s += '<rect x="' + X(o.at[0]) + '" y="' + Y(o.at[2] + H) + '" width="' + Wd(W) + '" height="' + Wd(H) + '" fill="none" stroke="var(--ink)" stroke-width="1.5"/>';
       if (b) {
         const bx = b.at[0], bz = b.at[2];
-        s += '<rect x="' + X(bx) + '" y="' + Y(bz + b.h) + '" width="' + Wd(b.w) + '" height="' + Wd(b.h) + '" fill="#f4ec9e" stroke="var(--ink)" stroke-width="1"/>';
+        s += '<rect x="' + X(bx) + '" y="' + Y(bz + b.h) + '" width="' + Wd(b.w) + '" height="' + Wd(b.h) + '" fill="var(--part)" stroke="var(--part-edge)" stroke-width="1"/>';
         if (b.side) s += '<rect x="' + X(bx + b.side) + '" y="' + Y(bz + b.h) + '" width="' + Wd(b.w - 2 * b.side) + '" height="' + Wd(b.h - (b.recess || 0)) + '" fill="#fff" stroke="var(--ink)" stroke-width=".6"/>';
         if (r.slideAt) {
           const sz = o.at[2] + r.slideAt.bottom, sh = 2 * (r.slideAt.centre - r.slideAt.bottom);
-          if (r.slide.kind === 'side') for (const sx of [o.at[0], bx + b.w]) s += '<rect x="' + X(sx) + '" y="' + Y(sz + sh) + '" width="' + Wd(sx === o.at[0] ? bx - o.at[0] : o.at[0] + W - sx) + '" height="' + Wd(sh) + '" fill="#c5c2be" stroke="var(--ink)" stroke-width=".6"/>';
-          else s += '<rect x="' + X(bx) + '" y="' + Y(sz + sh) + '" width="' + Wd(b.w) + '" height="' + Wd(sh) + '" fill="#c5c2be" stroke="var(--ink)" stroke-width=".6"/>';
+          if (r.slide.kind === 'side') for (const sx of [o.at[0], bx + b.w]) s += '<rect x="' + X(sx) + '" y="' + Y(sz + sh) + '" width="' + Wd(sx === o.at[0] ? bx - o.at[0] : o.at[0] + W - sx) + '" height="' + Wd(sh) + '" fill="var(--steel)" stroke="var(--steel-edge)" stroke-width=".6"/>';
+          else s += '<rect x="' + X(bx) + '" y="' + Y(sz + sh) + '" width="' + Wd(b.w) + '" height="' + Wd(sh) + '" fill="var(--steel)" stroke="var(--steel-edge)" stroke-width=".6"/>';
         }
         s += '<text x="' + X(bx + b.w / 2) + '" y="' + Y(bz + b.h / 2) + '" font-size="11" text-anchor="middle" dominant-baseline="central" fill="var(--ink)">box ' + esc(FT(b.w)) + ' × ' + esc(FT(b.h)) + '</text>';
       }
-      if (r.front) { const e = r.front.edges; s += '<rect x="' + X(o.at[0] - e.left) + '" y="' + Y(o.at[2] + H + e.top) + '" width="' + Wd(r.front.w) + '" height="' + Wd(r.front.h) + '" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="4 3"/>'; }
+      if (r.front) { const e = r.front.edges; s += '<rect x="' + X(o.at[0] - e.left) + '" y="' + Y(o.at[2] + H + e.top) + '" width="' + Wd(r.front.w) + '" height="' + Wd(r.front.h) + '" fill="none" stroke="var(--hatch)" stroke-width="1.2" stroke-dasharray="4 3"/>'; }
       return s + '</svg>';
     };
     const html = groups.map((g, gi) => {
@@ -3125,9 +3368,67 @@ figcaption .zb button.one{width:auto;padding:0 4px}
       if (pl) rows.push(tr('Pull', esc([pl.item, pl.cc ? pl.cc + ' centres' : '', pl.screw ? pl.screw + ' screws' : ''].filter(Boolean).join(' · ')) + (pl.at ? '<div class="note">' + rich(pl.at) + '</div>' : '')));
       const ids = [...new Set(r.parts.concat((P.drawers.find(d => (d.name || '') === g.name) || {}).slides || []).concat(r.front ? [r.front.id] : []).map(String))];
       rows.push(tr('Parts', ids.map(chip).join('')));
-      return '<div class="dbk"><h3>' + esc(g.name) + (n > 1 ? ' · make ' + n : '') + '</h3><div class="dbg"><figure>' + sv(r) + '<figcaption class="note">Front section: opening, box (yellow), slides (grey), front (dashed).</figcaption></figure><div class="tw"><table class="plain">' + rows.join('') + '</table></div></div></div>';
+      return '<div class="dbk"><h3>' + esc(g.name) + (n > 1 ? ' · make ' + n : '') + '</h3><div class="dbg"><figure>' + sv(r) + '<figcaption class="note">Front section: opening (slate), box (cream), slides (grey), front (dashed).</figcaption></figure><div class="tw"><table class="plain">' + rows.join('') + '</table></div></div></div>';
     }).join('');
     sheet('Drawer Breakout', '<p>Each drawer opening, the slide it runs on and the box, front and pull sized from the slide maker\'s numbers. Measure every opening before you cut: the box width has only about 1/32" of slack on side-mount slides.</p>' + html);
+  }
+
+  // ---- door breakout: every door opening with its leaves, hinges, cups and pulls (plan.doors) ----
+  const oRows = (P.doors || []).length ? C.doorChecks(M, P, () => {}, () => {}, () => {}) : [];
+  if (oRows.some(r => r.leaves.length)) {
+    const groups = [];
+    for (const r of oRows) { if (!r.leaves.length) continue; const g = groups.find(x => x.name === r.name); if (g) g.rows.push(r); else groups.push({ name: r.name, rows: [r] }); }
+    const mmv = v => (Math.round(v * 10) / 10) + ' mm';
+    const sv = (r) => {
+      const o = r.opening, fr = r.frame, W = o.w + fr.left + fr.right, H = o.h + fr.top + fr.bottom, pad = 1.2;
+      const sc = Math.min(300 / (W + 2 * pad), 300 / (H + 2 * pad)), x0 = o.at[0] - fr.left - pad, z1 = o.at[2] + o.h + fr.top + pad;
+      const X = x => ((x - x0) * sc).toFixed(1), Y = z => ((z1 - z) * sc).toFixed(1), Wd = v => (v * sc).toFixed(1);
+      let s = '<svg class="dbx" viewBox="0 0 ' + Wd(W + 2 * pad) + ' ' + Wd(H + 2 * pad) + '" role="img" aria-label="Front view of the ' + esc(r.name) + ' opening">';
+      s += '<rect x="' + X(o.at[0] - fr.left) + '" y="' + Y(o.at[2] + o.h + fr.top) + '" width="' + Wd(W) + '" height="' + Wd(H) + '" fill="var(--part-2)" stroke="var(--part-edge)" stroke-width="1"/>';
+      s += '<rect x="' + X(o.at[0]) + '" y="' + Y(o.at[2] + o.h) + '" width="' + Wd(o.w) + '" height="' + Wd(o.h) + '" fill="#fff" stroke="var(--ink)" stroke-width="1.2"/>';
+      for (const L of r.leaves) {
+        const lx = o.at[0] - L.edges.left, lz = o.at[2] - L.edges.bottom;
+        s += '<rect x="' + X(lx) + '" y="' + Y(lz + L.h) + '" width="' + Wd(L.w) + '" height="' + Wd(L.h) + '" fill="rgba(246,230,196,.35)" stroke="var(--hatch)" stroke-width="1.2" stroke-dasharray="5 3"/>';
+        const hx = L.side === 'left' ? lx : lx + L.w;
+        for (const z of L.hinges || []) {
+          const cx = hx + (L.side === 'left' ? 1 : -1) * ((L.cup || 4) + 17.5) / 25.4;
+          s += '<circle cx="' + X(cx) + '" cy="' + Y(lz + z) + '" r="' + Wd(17.5 / 25.4) + '" fill="var(--steel)" stroke="var(--steel-edge)" stroke-width=".6"/>';
+        }
+        s += '<text x="' + X(lx + L.w / 2) + '" y="' + Y(lz + L.h / 2) + '" font-size="11" text-anchor="middle" dominant-baseline="central" fill="var(--ink)">' + esc(FT(L.w)) + ' × ' + esc(FT(L.h)) + '</text>';
+        s += '<text x="' + X(lx + L.w / 2) + '" y="' + Y(lz + L.h / 2) + '" dy="14" font-size="9" text-anchor="middle" dominant-baseline="central" fill="var(--ink)">hinged ' + L.side + '</text>';
+      }
+      return s + '</svg>';
+    };
+    const html = groups.map(g => {
+      const r = g.rows[0], s = r.hinge, o = r.opening, n = g.rows.length, rec = P.doors.find(d => (d.name || '') === g.name) || {};
+      const tr = (k, v) => '<tr><th>' + k + '</th><td>' + v + '</td></tr>';
+      const ed = v => Math.abs(v) < 1 / 128 ? 'flush' : v > 0 ? F(v) + ' overlay' : F(-v) + ' reveal';
+      const rows = [];
+      rows.push(tr('Opening', F(o.w) + ' wide × ' + F(o.h) + ' high · ' + esc(r.cabinet) + ' · ' + esc(r.style) + (r.leaves.length > 1 ? ' · pair' : ' · single door')));
+      rows.push(tr('Case edge around it', 'left ' + F(r.frame.left) + ', right ' + F(r.frame.right) + ', top ' + F(r.frame.top) + ', bottom ' + F(r.frame.bottom)));
+      const L0 = r.leaves[0];
+      const fw = r.style === 'inset' ? F(o.w) + ' − gaps' : F(o.w) + ' + ' + F(L0.edges.left) + ' + ' + F(r.leaves[r.leaves.length - 1].edges.right);
+      rows.push(tr('Door size', r.leaves.map(L => '<b>' + F(L.w) + ' × ' + F(L.h) + ' × ' + F(L.t) + '</b> (' + L.side + '-hinged' + (L.weight ? ', about ' + Math.round(L.weight) + ' lb' : '') + ')').join('<br>') + '<div class="note">Width: (' + fw + (r.gap != null ? ' − ' + F(r.gap) + ' gap' : '') + ')' + (r.leaves.length > 1 ? ' ÷ 2' : '') + '. Height: ' + F(o.h) + ' + ' + F(L0.edges.top) + ' + ' + F(L0.edges.bottom) + '.</div>'));
+      const meet = (L, e) => r.leaves.length > 1 && ((L.side === 'left' && e === 'right') || (L.side === 'right' && e === 'left'));
+      rows.push(tr('Edges', r.leaves.map(L => (r.leaves.length > 1 ? L.side + '-hinged door: ' : '') + ['left', 'right', 'top', 'bottom'].filter(e => !meet(L, e)).map(e => e + ' ' + ed(L.edges[e])).join(', ')).join('<br>') + (r.gap != null ? '<br><b>' + F(r.gap) + '</b> gap where the doors meet' : '')));
+      rows.push(tr('Hinge', '<b>' + esc(s.name) + '</b>' + (s.angle ? ' · opens ' + s.angle + '°' : '') + (s.pattern ? ' · screw pattern ' + esc(s.pattern) : '') + (s.source ? '<div class="note">Numbers from ' + esc(s.source) + '.</div>' : '')));
+      rows.push(tr('Hinges per door', r.leaves.map(L => (L.hinges || []).length + ' (needs ' + L.need + ') at ' + (L.hinges || []).map(z => F(z)).join(', ') + ' up from the door bottom').join('<br>')));
+      if (L0.cup != null) {
+        rows.push(tr('Cup bore', (s.cup ? s.cup + ' mm Forstner, ' + (s.depth ? s.depth + ' mm deep' : 'to the hinge sheet') + ', ' : '') + '<b>' + L0.cup + ' mm</b> from the door edge to the cup (cup centre ' + mmv(L0.cup + (s.cup || 35) / 2) + ' = ' + F((L0.cup + (s.cup || 35) / 2) / 25.4) + ' in)' + (L0.bore ? '; the plan bores it ' + mmv(L0.bore.d) + ' × ' + mmv(L0.bore.depth) : '')));
+        rows.push(tr('Mounting plate', L0.plate + ' mm plate' + (s.plateSet ? ', screws on the ' + s.plateSet + ' mm line back from the case front' : '') + (s.screws ? ' · ' + esc(s.screws) : '')));
+        if (L0.hingeOverlay != null) rows.push(tr('Overlay check', s.kind === 'fixed' ? 'The hinge is made for ' + mmv(L0.hingeOverlay) + '; the door overlays ' + F(L0.edges[L0.side]) : (s.k + ' + ' + L0.cup + ' − ' + L0.plate + ' = <b>' + mmv(L0.hingeOverlay) + '</b> ' + (L0.hingeOverlay >= 0 ? 'overlay' : 'reveal') + ' from the hinge (±' + (s.adj || 2) + ' mm adjustment); the door has ' + mmv(Math.abs(L0.edges[L0.side]) * 25.4))));
+      }
+      if (L0.minReveal != null) rows.push(tr('Swing clearance', 'At least ' + mmv(L0.minReveal) + ' at the hinge edge for a ' + mmv(L0.t * 25.4) + ' door; twice that between doors hinged back to back on one partition'));
+      const cn = rec.construction;
+      if (cn) rows.push(tr('Construction', esc(cn.type) + (L0.panel ? ' · panel ' + F(L0.panel.w) + ' × ' + F(L0.panel.h) + ' in ' + F(L0.panel.groove) + ' grooves, ' + F(L0.panel.engageW) + ' in each side groove' + (L0.panel.solid ? ' (solid: room to swell ' + F(L0.panel.groove - L0.panel.engageW) + ' a side)' : '') : '') + (cn.note ? '<div class="note">' + rich(cn.note) + '</div>' : '')));
+      const pl = rec.pull;
+      if (pl) rows.push(tr('Pull', esc([pl.item, pl.cc ? pl.cc + ' centres' : '', pl.screw ? pl.screw + ' screws' : ''].filter(Boolean).join(' · ')) + (pl.at ? '<div class="note">' + rich(pl.at) + '</div>' : '')));
+      if (rec.catch) rows.push(tr('Catch / closing', esc(rec.catch)));
+      const ids = [...new Set([].concat(rec.leaves || [], rec.hinges || [], cn ? [].concat(cn.stiles || [], cn.rails || [], cn.panel || []) : []).map(String))];
+      rows.push(tr('Parts', ids.map(chip).join('')));
+      return '<div class="dbk"><h3>' + esc(g.name) + (n > 1 ? ' · make ' + n : '') + '</h3><div class="dbg"><figure>' + sv(r) + '<figcaption class="note">Front view: case edge (tan), opening (white), doors (dashed) and hinge cups (grey).</figcaption></figure><div class="tw"><table class="plain">' + rows.join('') + '</table></div></div></div>';
+    }).join('');
+    sheet('Door Breakout', '<p>Each door opening, the hinge it hangs on and the door, cup bore and plate sized from the hinge maker\'s tables. Bore one test cup in scrap and hang it before boring the doors: the overlay comes from the cup distance, and the hinge only adjusts about 2 mm either way.</p>' + html);
   }
 
 
@@ -3824,7 +4125,7 @@ viewer.addEventListener('pointerleave', () => { armed = false; });
 canvas.addEventListener('wheel', e => { if (!armed && !e.ctrlKey && !e.metaKey) e.stopImmediatePropagation(); }, { capture: true });
 
 // materials: a flat tint per face direction, a little darker on end grain, like a hand-shaded plate
-const MATS = Object.assign({ wood: { color: '#f2e38a' }, hardware: { color: '#c5c2be' } }, P.materials || {});
+const MATS = Object.assign({ wood: { color: '#f1dfae' }, hardware: { color: '#d9dee1' } }, P.materials || {});
 // shading like the magazine's hand-coloured plates: lit tops go pale, faces turned away go to amber, not grey
 const LIT = new THREE.Color('#ffffff'), AMBER = new THREE.Color('#c98a3e'), GREY = new THREE.Color('#6d6a66');
 const SHADE = { '2,1': [LIT, 0.4], '1,-1': [null, 0], '0,-1': [1, 0.38], '0,1': [1, 0.5], '1,1': [1, 0.55], '2,-1': [1, 0.65] };
@@ -3895,7 +4196,7 @@ for (const p of M.parts) {
     const mesh = new THREE.Mesh(g, mat);
     const lg = new LineSegmentsGeometry();
     lg.setPositions(S.edges.flatMap(e => [...e[0], ...e[1]]));
-    const lmat = new LineMaterial({ color: new THREE.Color(tok('--ink') || '#231f20'), linewidth: 1.5, transparent: true });
+    const lmat = new LineMaterial({ color: new THREE.Color(tok('--ink') || '#2b3a42'), linewidth: 1.5, transparent: true });
     lineMats.push(lmat);
     const lines = new LineSegments2(lg, lmat);
     const group = new THREE.Group(); group.add(mesh); group.add(lines); root.add(group);
@@ -3976,8 +4277,8 @@ function apply() {
     r.mat.opacity = ghost ? 0.1 : 1; r.lmat.opacity = ghost ? 0.12 : 1;
     r.mat.depthWrite = !ghost;
     const hv = !sel && bus.hov === r.p.id;
-    r.mat.color.set(sel ? '#b3cde0' : hv ? '#cfe0ec' : (cur && cur.has(r.p.id) ? '#ffd9c0' : '#ffffff'));
-    r.lmat.color.set(sel || hv ? (tok('--sel') || '#185578') : (tok('--ink') || '#231f20'));
+    r.mat.color.set(sel ? '#bfdcd9' : hv ? '#dcebea' : (cur && cur.has(r.p.id) ? '#ffd9c0' : '#ffffff'));
+    r.lmat.color.set(sel || hv ? (tok('--sel') || '#3a7d7e') : (tok('--ink') || '#2b3a42'));
     r.lmat.linewidth = sel ? 2.4 : hv ? 2 : 1.5;
     r.vis = vis && !ghost;
   }
@@ -4014,7 +4315,7 @@ mvBtn.addEventListener('click', () => {
 });
 const vhint = document.querySelector('.vbar .hint');
 if (vhint) vhint.textContent = 'Drag to orbit · Move, shift- or right-drag to slide · pinch or ctrl+scroll to zoom at the pointer';
-const lblBtn = document.getElementById('lbl'); let showLbl = true;
+const lblBtn = document.getElementById('lbl'); let showLbl = false; // off by default: on a big build the balloons crowd the hero view
 lblBtn.addEventListener('click', () => { showLbl = !showLbl; lblBtn.setAttribute('aria-pressed', showLbl); dirty = true; });
 const isoBtn = document.getElementById('iso');
 isoBtn.addEventListener('click', () => {

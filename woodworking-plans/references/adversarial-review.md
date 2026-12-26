@@ -71,6 +71,7 @@ Work through every heading for every touched or mating part. Skip a line only wh
 - Cut list T × W × L matches the derived numbers (the check confirms it matches the model; you confirm the model matches the intent).
 - Overall size and any governing constraint (mattress, opening, appliance) still hold, with stated clearance.
 - Stock: each thickness exists as rough lumber (finished + about 1/4"), and long or wide parts fit available boards or are marked as glue-ups.
+- Lumber yield: no odd thickness forces its own boards without a reason (figure, grain match). A `lumber-yield` warning is a `flag` with the fix named ("plane the 5/8 guides from the 4/4 maple"), never a `fail`.
 
 **Joints and fittings: both halves of every one.** List every joint in `plan.joints` and every
 bore and hardware line, and check each one has its counterpart on the mating part, in the model,
@@ -131,6 +132,9 @@ the drawings, the cut list notes and the steps. Missing halves are a `fail`, nev
 - Anything the user puts in or on it (mattress, saw, books) still fits, and is located where it should be.
 
 **Paperwork**
+- The model check reads every dimension label you typed (`view.dims`, details, shop aids) against the distance it spans: a `dim-label` error is a `fail`. It also reads every size in the steps and cut list notes against the parts the sentence names: a `text-size` warning (a size just off one of those parts and matching nothing in the plan) is a `flag` unless the text says why it differs.
+- `tip-over` and `tip-risk` warnings are a `fail` until the steps or the design answer them (interlocks, a deeper or bottom-heavy case, a base out to the front); an anti-tip strap is required as well, never instead. `shelf-sag` and `wood-movement` warnings are a `flag` unless the plan says why they are fine.
+- The model check builds the plan 200 times with ordinary shop error. A `fragile-fit` warning (a clearance that closes, or a loose part that stops fitting, in 5% of builds) or a `stack-up` warning (two chains of parts more than 1/16" out in 10% of builds) is a `flag` unless the steps already say to cut that part to fit after assembly.
 - Hardware list quantities and sizes (bolt lengths that pass through changed parts).
 - Part layouts and authored details show the new numbers.
 - Steps still describe a buildable order, and their text names the right parts and sizes. Every hole, bore and fastener in the plan has a step that makes it.

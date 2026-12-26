@@ -104,7 +104,7 @@ function review() {
     for (const j of js) checks.push({ check: j.id + ' ' + (j.title || j.type) + ' ' + j.parts.map(id => '{#' + id + '}').join(' ') + ': both halves present and matching, engages, proportions (joinery.md), tools, assembly order, load path', evidence: 'TODO', result: 'TODO' });
     if (bs.length) checks.push({ check: 'Fasteners ' + bs.map(b => b.id).join(', ') + ': can be bored and fitted once assembled, length, nut engagement', evidence: 'TODO', result: 'TODO' });
     const drw = (R.stats.drawers || []).filter((d, i, all) => all.findIndex(x => x.name === d.name) === i && (plan.drawers || []).some(rec => rec.name === d.name && [].concat(rec.box || [], rec.slides || [], rec.front && rec.front.part || []).map(String).some(id => touch.includes(id))));
-    for (const d of drw) checks.push({ check: 'Drawer "' + d.name + '": box re-derived by hand from the opening and the ' + d.slide.name + ' sheet (drawers.md): width, inside width, height, length, slide length against case depth, front reveals, pull screw', evidence: 'TODO', result: 'TODO' });
+    for (const d of drw) checks.push({ check: 'Drawer "' + d.name + '": box re-derived by hand from the opening and the ' + d.slide.name + ' sheet (drawers.md): width, inside width, height, length, slide length against case depth, front reveals, pull screw; slide screws clear of the bottom groove and short enough for the side, pocket-hole heights, part names (box front vs face), marks', evidence: 'TODO', result: 'TODO' });
     const drs = (R.stats.doors || []).filter((d, i, all) => all.findIndex(x => x.name === d.name) === i && (plan.doors || []).some(rec => rec.name === d.name && [].concat(rec.leaves || [], rec.hinges || []).map(String).some(id => touch.includes(id))));
     for (const d of drs) checks.push({ check: 'Doors "' + d.name + '": sizes re-derived by hand from the opening, the ' + d.style + ' reveals and the ' + d.hinge.name + ' sheet (doors.md): door width and height, overlay = k + cup distance − plate, minimum reveal at the hinge edge, hinge count for height and weight, hinge positions, cup bore, pull screw', evidence: 'TODO', result: 'TODO' });
     if (mates.size) checks.push({ check: 'Mates ' + [...mates.keys()].map(id => '{#' + id + '}').join(' ') + ': still fit, clearances to anything that moves', evidence: 'TODO', result: 'TODO' });
@@ -136,7 +136,7 @@ function review() {
     P.push('Mates: ' + (r.mates.length ? r.mates.map(m => nm(m.id) + ' (' + m.via.join(', ') + ')').join(', ') : 'none'));
     P.push('Joints in scope: ' + (r.joints.join(', ') || 'none') + (r.bores.length ? '. Bores: ' + r.bores.join(', ') : ''));
     if (r.halves.length) { P.push('Joints and fittings, both halves (verify each against the drawings, steps and hardware list):'); for (const h of r.halves) P.push('  - ' + h); }
-    for (const d of r.drawers || []) { const b = d.box || {}, c = d.clear || {}; P.push('Drawer "' + d.name + '" (' + d.count + '): opening ' + F(d.opening.w) + ' x ' + F(d.opening.h) + ' x ' + F(d.opening.d) + ', ' + d.slide.name + (d.length ? ' ' + F(d.length) : '') + (d.slide.kind === 'side' ? ' (clearance ' + F(d.slide.clear[0]) + '-' + F(d.slide.clear[1]) + ' a side)' : d.slide.kind === 'under' ? ' (inside width = opening - ' + F(d.slide.k) + ', sides ' + F(d.slide.side[0]) + '-' + F(d.slide.side[1]) + ', recess ' + F(d.slide.recess) + ')' : '') + '; box ' + (b.w ? F(b.w) + ' x ' + F(b.h) + ' x ' + F(b.d) + (b.side ? ', ' + F(b.side) + ' sides' : '') + '; gaps ' + F(c.left) + ' / ' + F(c.right) + ', ' + F(c.below) + ' below, ' + F(c.above) + ' above' : 'not found') + (d.front ? '; front ' + F(d.front.w) + ' x ' + F(d.front.h) : '') + '.'); }
+    for (const d of r.drawers || []) { const b = d.box || {}, c = d.clear || {}; P.push('Drawer "' + d.name + '" (' + d.count + '): opening ' + F(d.opening.w) + ' x ' + F(d.opening.h) + ' x ' + F(d.opening.d) + ', ' + d.slide.name + (d.length ? ' ' + F(d.length) : '') + (d.slide.kind === 'side' ? ' (clearance ' + F(d.slide.clear[0]) + '-' + F(d.slide.clear[1]) + ' a side)' : d.slide.kind === 'under' ? ' (inside width = opening - ' + F(d.slide.k) + ', sides ' + F(d.slide.side[0]) + '-' + F(d.slide.side[1]) + ', recess ' + F(d.slide.recess) + ')' : '') + '; box ' + (b.w ? F(b.w) + ' x ' + F(b.h) + ' x ' + F(b.d) + (b.side ? ', ' + F(b.side) + ' sides' : '') + '; gaps ' + F(c.left) + ' / ' + F(c.right) + ', ' + F(c.below) + ' below, ' + F(c.above) + ' above' : 'not found') + (d.front ? '; front ' + F(d.front.w) + ' x ' + F(d.front.h) : '') + (d.screwLine ? '; slide screw line ' + F(d.screwLine.line) + ' up the side, lowest reach ' + F(d.screwLine.low) + (b.groove ? ', groove top ' + F(b.groove.top) : '') : '') + (d.slideScrew ? '; slide screw ' + F(d.slideScrew.len) + (d.slideScrew.assumed ? ' (assumed)' : '') + ' into ' + F(b.side) + ' sides' : '') + (d.pockets ? '; pocket holes ' + d.pockets.map(v => F(v)).join(', ') + ' up' : '') + (d.estimated ? '; ESTIMATED ' + d.estimated.join(', ') : '') + '.'); }
     for (const d of r.doors || []) for (const L of d.leaves) P.push('Doors "' + d.name + '" (' + d.count + ', ' + L.side + ' leaf): opening ' + F(d.opening.w) + ' x ' + F(d.opening.h) + ', ' + d.style + ', ' + d.hinge.name + '; door ' + F(L.w) + ' x ' + F(L.h) + ' x ' + F(L.t) + ', edges L ' + F(L.edges.left) + ' R ' + F(L.edges.right) + ' T ' + F(L.edges.top) + ' B ' + F(L.edges.bottom) + ' (+ overlay, - reveal)' + (d.gap != null ? ', gap ' + F(d.gap) : '') + (L.cup != null ? '; cup ' + L.cup + ' mm, plate ' + L.plate + ' mm' + (L.hingeOverlay != null ? ' -> hinge gives ' + L.hingeOverlay + ' mm' : '') : '') + (L.minReveal != null ? '; min reveal ' + L.minReveal + ' mm' : '') + (L.hinges ? '; ' + L.hinges.length + ' hinges (needs ' + L.need + ', ~' + Math.round(L.weight) + ' lb)' : '') + '.');
     P.push('Mechanical checks on these parts: ' + (r.mech.length ? '' : 'all pass (interference, seating, contact, walls, bores, tools)'));
     for (const m of r.mech) P.push('  - ' + m.code + ': ' + m.msg);
@@ -177,12 +177,16 @@ function jointHalves(M, j, bores, F) {
 function baseDiff() {
   const b = opt('--base'); if (!b) return null;
   const B = load(b), F = v => core.fmt(v);
+  // The base only needs its model, not a model check: a big plan's check takes seconds and most of
+  // the 512 MB the runner allows, and checking both plans twice ran large plans (300 slats) out of memory.
   const MB = core.normalize(B), MA = R.model;
+  const worldOf = M => { const w = { min: [Infinity, Infinity, Infinity], max: [-Infinity, -Infinity, -Infinity] }; for (const p of M.parts) for (const I of p.instances) if (I.bbox) for (let a = 0; a < 3; a++) { w.min[a] = Math.min(w.min[a], I.bbox.min[a]); w.max[a] = Math.max(w.max[a], I.bbox.max[a]); } return w; };
+  const wb = worldOf(MB);
   const parts = [], other = [];
   // compare positions about the model's center (x, y) and floor (z), so growing the piece from one
   // end does not report every part as moved
-  const ref = x => { const w = core.check(x).stats.world; return [(w.min[0] + w.max[0]) / 2, (w.min[1] + w.max[1]) / 2, w.min[2]]; };
-  const ra = ref(plan), rb = ref(B);
+  const ref = w => [(w.min[0] + w.max[0]) / 2, (w.min[1] + w.max[1]) / 2, w.min[2]];
+  const ra = ref(R.stats.world), rb = ref(wb);
   const box = (I, o) => I.bbox ? I.bbox.min.concat(I.bbox.max).map((v, i) => (v - o[i % 3]).toFixed(4)).join(',') : '';
   for (const p of MA.parts) {
     const q = MB.byId[p.id];
@@ -204,7 +208,7 @@ function baseDiff() {
     if (what.length) parts.push({ id: p.id, what });
   }
   for (const q of MB.parts) if (!MA.byId[q.id]) parts.push({ id: q.id, what: ['removed'] });
-  const ov = R.stats.overall, ob = core.check(B).stats.overall;
+  const ov = R.stats.overall, ob = [0, 1, 2].map(a => wb.max[a] - wb.min[a]);
   if (ov && ob && ov.some((v, i) => Math.abs(v - ob[i]) > 1e-4)) other.push('Overall ' + ob.map(F).join(' × ') + ' → ' + ov.map(F).join(' × '));
   const hw = x => (x.hardware || []).map(h => h.qty + ' ' + h.item);
   const ha = hw(plan), hb = hw(B);

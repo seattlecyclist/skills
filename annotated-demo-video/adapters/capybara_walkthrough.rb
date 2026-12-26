@@ -1,6 +1,6 @@
 # Records a walkthrough from inside a Rails/Capybara system test, for apps whose flows need test fixtures,
 # sign-in helpers or background jobs that a plain browser script can't reach. Writes the same
-# frames/ + manifest.json that record.cjs does, so finish.py builds the MP4 and player from it.
+# frames/ + manifest.json that record.cjs does, so finish.py builds the MP4 from it.
 #
 #   require Rails.root.join("tmp/walkthrough_skill/adapters/capybara_walkthrough")   # wherever you copied the skill
 #

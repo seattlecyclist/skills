@@ -11,6 +11,28 @@ maker's sheet it came from. Retailer listings often misstate clearances: when a 
 slide that is not in the catalogue, find the maker's spec sheet and pass its numbers as a custom
 slide (see "Custom slides").
 
+## 0. Measure first
+
+Never size a drawer from an estimate when a measurement is possible. When the drawers go into a
+cabinet that already exists, a first draft from photos or rough numbers is fine, but mark each
+estimated opening in the record (`opening.estimated: ['w', 'd']`, or `true` for all three). The
+check warns (`drawer-estimated`) and the Drawer Breakout flags it until the builder measures, and
+your reply asks for exactly these readings:
+
+- the face opening width and height of every bay;
+- the **inside width at each planned slide height, front and back** (side-mount slides tolerate about
+  1/32" of error in box width, so this is the reading that matters most);
+- the depth to the back wall or first obstruction, at the bottom and the top;
+- the setback of the box behind the face, any top rail or stretcher, and anything that intrudes
+  (pipes, hinges, rails);
+- the cabinet floor height (for the story pole);
+- a calipered reading of every sheet good: nominal thickness is never the real thickness.
+
+Cross-check readings that should add up (bay widths to an overall length, depths either side of a
+divider to the body depth, the same dimension taken twice) and ask for a re-measure of only those
+that don't, with the math. Record oddities (an out-of-square opening, a divider at an odd depth) as
+facts to design around, not errors to correct.
+
 ## 1. Terms
 
 | Symbol | Meaning |
@@ -46,6 +68,22 @@ and back length then depends on the joint:
 Pocket screws go in the outside faces of the box front and back, where the applied front and the
 cabinet back hide them: 4 per front/back, no more than 6"–8" apart on wide boxes; 1-1/4" screws
 in 1/2" stock, 1-1/2" in 3/4" ([Tom Builds Stuff][tbs]).
+
+**Pocket-hole heights** up the end of a box front or back of height `h` (the check prints them on the
+Drawer Breakout when the record says `joinery: 'pocket'` or a box joint's fasteners name pocket
+screws; `drawerPockets(h)` in plan-core gives them):
+
+| Box height | Holes, up from the bottom edge |
+|---|---|
+| under 3" | one, at 1-1/2" (half the height under 2") |
+| 3" to under 8" | 1-1/4" and `h − 1"` |
+| 8" and over | 1-1/4", about `0.68·h`, and `h − 1"` |
+
+Pockets go on the outside face of the front and back only, never the sides, about 1" from each end,
+opening toward the end; jig set for the box stock; 1" #8 coarse screws in 1/2" stock. The lowest hole
+stays above the bottom groove, and no hole within 3/16" of the slide screw line (`drawer-pocket`).
+On a slide-in-bottom box the back is shorter, so its holes land at different heights from the
+front's: say so in the steps, or give the back the front's pattern.
 
 **The bottom.** A groove in the sides and front, the back either grooved too (captured bottom) or
 ripped to sit on top of the bottom (slide-in bottom, screwed up into the back).
@@ -241,15 +279,64 @@ Undermount, same opening, Blum Tandem 563H 21", 5/8" (16 mm, 0.630") sides:
 1-3/8" × 1/2", cabinet needs at least 21-15/16" inside depth: this 21-1/2" case is too shallow, so
 use the 18" runner.
 
+## 6a. Fit checks, every revision
+
+The model check runs these on every drawer; the Foreman confirms them by hand on the smallest box.
+
+- **Slide screws vs the bottom groove** (`drawer-groove-screw`, an error). The drawer member's screws
+  run along the slide centreline. With the slide adjusted all the way down (about 1/16" on the
+  vertical slots) the lowest screw must still be above the top of the groove. Small boxes (2"–3")
+  are where this bites: raise the slide line or drop the groove, and show a dimensioned section.
+- **Slide screw length vs the box side** (`drawer-slide-screw`, a warning). A #6 × 1/2" pan-head
+  goes about 7/16" into the side past the slide's steel and can dimple through a 0.47" (12 mm) side.
+  Name the screw in the record (`slide_screw: '#6 x 3/8" pan-head'`) or model it as a slide bore;
+  with 1/2" Baltic birch use 3/8". Put an **Important** note in the hardware list and the hanging
+  step: test-drive one into scrap of the box stock first.
+- **Pocket holes vs the groove and the slide's front screw** (`drawer-pocket`).
+- **Room behind the box** on side-mount slides: at least 1/4" (`drawer-rear`).
+- **Each face covers its box** and clears its neighbours and anything on the case (hinges, legs).
+- **Undermount**: depth at least the slide's minimum, sides inside the slide's thickness range.
+- Every drawer warning is fixed, or accepted in `waive` with the reason it does not apply.
+
+Minimum box height: the maker's minimum is in the slide table (1-7/8"–2" for 1/2" slides). Below
+about 2-3/4" a box still works but is tight: check the screws against the groove and use one pocket
+hole a corner.
+
+## 6b. Names, marks and shop paperwork
+
+- **Use the builder's names** for drawers and bays. Name a one-off drawer by where it is, not by a
+  nearby tool ("saw drawer" reads as the saw itself).
+- **Part names say what the part is**: box side, box front, box back, bottom, and **face** for the
+  show front applied to a box. Never call two different parts "front".
+- **Marks**: bay and position counting up from the bottom (A·1, A·2 … B·1). The check gives every
+  drawer a mark (one bay: just the number); give your own in `marks: ['F1·1', …]`, one per opening
+  in `opening.at` order. Use the marks in steps, labels and the story pole.
+- **Identical drawers** across bays share part numbers, and one box depth across bays when the fit
+  allows: build every box to the shallower bay rather than two depths.
+- The **Drawer Breakout** prints, from the model: slide screws against the groove, screw length,
+  pocket-hole heights, the liner size (box inside less 1/16" each way), a **story pole** per bay
+  (box edges, slide centrelines, spacer-block heights and face edges from the opening floor), and a
+  **label** per drawer (mark, box, face, liner, part numbers) to stick on the box and the liner.
+- **Hanging steps**: cabinet members on their horizontal slots and drawer members on their vertical
+  slots first; adjust, then lock with the round holes. Hang from the bottom drawer up, on a spacer
+  block cut to each slide height.
+- **Fitting applied faces**: separate faces on complete boxes (they can be shimmed after the box is
+  hung). Fit the bottom face first and work up, on reveal shims (playing cards are about 1/32"),
+  double-sided tape, then screw from inside the box.
+- **Face thinner than the setback** (for example a 0.70" face where the box sits 3/4" back): move the
+  slides' drawer members back by the difference so the face lands flush, and put that number in the
+  hanging step.
+
 ## 7. Putting it in a plan
 
 Declare every drawer opening in `drawers` (see `plan-schema.md`). The model check finds the box,
 slide and front parts inside each opening and fails anything off spec: side clearance outside the
 slide's window, an undermount box whose inside width is not `W_o − k`, sides too thick, a box too
 tall or too long, a slide longer than the case allows, missing slides. The page prints a
-**Drawer Breakout** sheet from the same numbers: each opening with its slide (maker, model,
-length, clearances, mounting line and setback), box outside and inside sizes, each box part,
-bottom groove and panel, front size with its reveals or overlay, and the pull with its screw.
+**Drawer Breakout** sheet from the same numbers: each opening with its mark and slide (maker,
+model, length, clearances, mounting line and setback), box outside and inside sizes, each box part,
+slide screws against the groove, screw length, pocket holes, liner, front size with its reveals or
+overlay, the pull with its screw, a story pole per bay and a label per drawer.
 
 [acc3832]: https://d1ffabcce73sv0.cloudfront.net/113/55/documents/ac_tech+sheet_3832ec_next-gen_v5_0523+2+2.pdf
 [kv8400]: https://www.knapeandvogt.com/sites/default/files/OL2806_8400_Specs-1119.pdf
