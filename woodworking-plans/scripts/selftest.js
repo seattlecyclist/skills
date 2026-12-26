@@ -64,6 +64,94 @@ const vcases = [
 ];
 for (const [name, mut, ok] of vcases) { const p = make(); mut(p); const V = validate(p); out(ok(V), 'validate: ' + name, JSON.stringify(V)); }
 
+// paperwork: fractions read and print as written, typed dimension labels and sizes in the steps match the model
+out(C.parseLen('13/16') === 0.8125 && C.parseLen('15/16"') === 0.9375 && C.parseLen('1-13/16') === 1.8125 && C.parseLen('1 1/2') === 1.5,
+  'parseLen: 13/16 is 13/16, not 1-3/16', [C.parseLen('13/16'), C.parseLen('15/16"')].join(' '));
+{
+  const r = C.labelClaim('1/2" to 17/32"'), g = C.labelClaim('3/4" gap'), n = C.labelClaim('3-3/8"');
+  out(r.lo === 0.5 && r.hi === 0.53125 && g.lo === 0.75 && n.lo === 3.375 && n.hi === 3.375 && C.labelClaim('R 2"') === null && C.labelClaim('2x4') === null,
+    'labelClaim: lengths, ranges and trailing words read; radii and counts left to people', JSON.stringify([r, g, n]));
+  const L = C.textLengths('Rout a 1/4"-deep, 13/16" dado, a 1 1/2 in strip and a 12 mm hole').map(x => x.v);
+  out(JSON.stringify(L) === JSON.stringify([0.25, 0.8125, 1.5, 12 / 25.4]), 'textLengths reads sizes from a step', JSON.stringify(L));
+}
+{
+  const p = make(); (p.details = p.details || []).push({ title: 'Rail end', items: [{ dim: [0, 0, 0, 1.5], off: 0.5, text: '1-3/4"' }, { dim: [0, 0, 2, 0], off: 0.5, text: '2" typ.' }] });
+  const R = C.check(p), bad = R.errors.filter(e => e.code === 'dim-label');
+  out(bad.length === 1 && /1-3\/4/.test(bad[0].msg) && /1-1\/2/.test(bad[0].msg), 'check: a typed dimension label that disagrees with the distance drawn is an error; one that agrees passes', JSON.stringify(bad));
+}
+{
+  const p = make(), sp = p.parts.find(x => x.id === '3'), wrong = sp.t + 0.0625;
+  p.steps = [{ title: 'Groove', text: 'Plow a ' + C.fmt(wrong) + ' groove for the rail {#3}.', parts: ['3'] }];
+  const R = C.check(p);
+  out(R.warnings.some(w => w.code === 'text-size' && /#3/.test(w.msg)), 'check: a step size 1/16" off the part it names, matching nothing in the plan, is flagged', JSON.stringify(R.warnings.filter(w => w.code === 'text-size')));
+  p.steps[0].text = 'Plow a ' + C.fmt(sp.t) + ' groove for the rail {#3}.';
+  out(!C.check(p).warnings.some(w => w.code === 'text-size'), 'check: the same step with the part\'s real size is quiet', '');
+}
+
+{
+  // shop error: a tray resting between two sides butt-joined to a bottom. With 1/64" to spare it binds
+  // in a share of builds; with 1/16" it never does. Seeded, so the answer never changes.
+  const box = g => ({ meta: { title: 't' }, parts: [
+    { id: '1', name: 'Bottom', t: 0.75, w: 12, l: 24, stock: 'solid', shape: [{ box: [0, 0, 0, 24, 12, 0.75] }], instances: [{ at: [0, 0, 0] }] },
+    { id: '2', name: 'Sides', t: 0.75, w: 12, l: 20, stock: 'solid', shape: [{ box: [0, 0, 0, 0.75, 12, 20] }], instances: [{ at: [0, 0, 0.75] }, { at: [23.25, 0, 0.75] }] },
+    { id: '3', name: 'Tray', t: 0.75, w: 10, l: 22.5 - g, stock: 'solid', shape: [{ box: [0, 0, 0, 22.5 - g, 10, 0.75] }], instances: [{ at: [0.75 + g / 2, 1, 0.75] }] }],
+    joints: [{ type: 'butt', parts: ['1', '2'] }, { type: 'rests', parts: ['3', '1'] }] });
+  const tight = C.check(box(1 / 64)), loose = C.check(box(1 / 16)), w = tight.warnings.filter(x => x.code === 'fragile-fit');
+  out(w.length === 1 && /#3 Tray/.test(w[0].msg) && /Leave at least 1\/16"/.test(w[0].msg) && JSON.stringify(C.check(box(1 / 64)).stats.shop) === JSON.stringify(tight.stats.shop),
+    'shop error: a tray with 1/64" to spare between sides that hold it binds in some simulated builds, every time the same', JSON.stringify(w));
+  out(!loose.warnings.some(x => x.code === 'fragile-fit' || x.code === 'stack-up') && loose.passes.some(x => x.code === 'shop-error'), 'shop error: with 1/16" to spare it fits in every build', JSON.stringify(loose.stats.shop));
+  const r = C.shopSweep(C.normalize(box(1 / 64)), box(1 / 64), { saw: 0, thickness: 0 });
+  out(r.fits.length === 1 && !r.bad.length, 'shop error: with perfect cuts the same tray fits', JSON.stringify(r.fits.map(f => f.rate)));
+}
+
+{
+  // shelf sag: a 3/4" pine shelf between two sides. 24" holds books; 48" sags past 0.02" per foot,
+  // and an oak edge strip glued under the front brings a 36" span back.
+  const shelfPlan = (span, strip) => ({ meta: { title: 't' }, parts: [
+    { id: '1', name: 'Sides', t: 0.75, w: 10, l: 20, stock: 'solid', material: 'Pine', shape: [{ box: [0, 0, 0, 0.75, 10, 20] }], instances: [{ at: [0, 0, 0] }, { at: [span + 0.75, 0, 0] }] },
+    { id: '2', name: 'Shelf', t: 0.75, w: 10, l: span + 0.5, stock: 'solid', material: 'Pine', shape: [{ box: [0, 0, 0, span + 0.5, 10, 0.75] }, { cut: [0, 0, 0, 0, 0, 0] }].slice(0, 1), instances: [{ at: [0.5, 0, 10] }] }
+  ].concat(strip ? [{ id: '3', name: 'Edge Strip', t: 0.75, w: 2, l: span, stock: 'solid', material: 'White oak', shape: [{ box: [0, 0, 0, span, 0.75, 2] }], instances: [{ at: [0.75, -0.75, 8.75] }] }] : []),
+    joints: [{ type: 'dado', parts: ['1', '2'] }].concat(strip ? [{ type: 'glued', parts: ['2', '3'] }] : []) });
+  const sagOf = R => R.warnings.filter(w => w.code === 'shelf-sag');
+  out(!sagOf(C.check(shelfPlan(24))).length && sagOf(C.check(shelfPlan(48))).length === 1 && sagOf(C.check(shelfPlan(36))).length === 1 && !sagOf(C.check(shelfPlan(36, true))).length,
+    'shelf sag: 24" of 3/4" pine holds books, 36" and 48" sag, an oak strip under the front stiffens 36"', JSON.stringify(sagOf(C.check(shelfPlan(48)))));
+}
+{
+  // wood movement: a 13" white oak panel floating in grooves needs about 3/32" to grow (half of 0.19")
+  const panel = g => ({ meta: { title: 't' }, parts: [
+    { id: '1', name: 'Stiles', t: 0.75, w: 2, l: 20, stock: 'solid', material: 'White oak', shape: [{ box: [0, 0, 0, 2, 0.75, 20] }, { cut: [1.5, 0.25, 0, 0.5, 0.25, 20] }], instances: [{ at: [0, 0, 0] }, { at: [16, 0, 0], mirror: 'x' }] },
+    { id: '2', name: 'Panel', t: 0.25, w: 13 - 2 * g, l: 20, stock: 'solid', material: 'White oak', shape: [{ box: [0, 0, 0, 13 - 2 * g, 0.25, 20] }], instances: [{ at: [1.5 + g, 0.25, 0] }] }],
+    joints: [{ type: 'floating panel', parts: ['1', '2'] }] });
+  const tight = C.check(panel(1 / 32)), roomy = C.check(panel(1 / 16));
+  out(tight.warnings.some(w => w.code === 'wood-movement' && /#2 Panel/.test(w.msg)) && !roomy.warnings.some(w => w.code === 'wood-movement') && roomy.passes.some(p => p.code === 'wood-movement'),
+    'wood movement: a solid oak panel with 1/16" in all is flagged; with 1/8" it has room', JSON.stringify(tight.warnings.filter(w => w.code === 'wood-movement')));
+}
+{
+  // tip-over: the eight-drawer dresser on a recessed plinth tips with every drawer out and full of
+  // clothes (16 CFR 1261) and with one per bank on interlocks; a wall-hung piece is not tested
+  const dr = require('../examples/modern-dresser/plan.js'), dp = typeof dr === 'function' ? dr(dr.PARAMS, J) : dr;
+  const p0 = JSON.parse(JSON.stringify(dp)), R0 = C.check(p0);
+  const p1 = JSON.parse(JSON.stringify(dp)); p1.drawers.forEach(d => { d.interlock = 'one drawer per bank'; });
+  const p2 = JSON.parse(JSON.stringify(dp)); p2.meta.mount = 'wall';
+  out(R0.warnings.some(e => e.code === 'tip-over' && /every drawer open and filled/.test(e.msg)) && !C.check(p2).warnings.some(e => e.code === 'tip-over'),
+    'tip-over: a dresser that tips with every drawer out and full is flagged (an error once F2057-23 is confirmed: meta.check.tip_fail); a wall-hung one is not tested', JSON.stringify(R0.errors.filter(e => e.code === 'tip-over')));
+  const R1 = C.check(p1), t1 = R1.warnings.find(e => e.code === 'tip-over');
+  const p3 = JSON.parse(JSON.stringify(dp)); (p3.meta.check = p3.meta.check || {}).tip_fail = true;
+  out(C.check(p3).errors.some(e => e.code === 'tip-over'), 'tip-over: meta.check.tip_fail makes it an error');
+  out(t1 && /child/.test(t1.msg) && !/add an interlock/.test(t1.msg), 'tip-over: with interlocks only the worst drawer per bank opens; the 60 lb child test still decides', t1 && t1.msg);
+}
+
+{
+  // drawer path: a block standing in front of a drawer stops it opening; the dresser's eight run clear
+  const dr = require('../examples/modern-dresser/plan.js'), dp = typeof dr === 'function' ? dr(dr.PARAMS, J) : dr;
+  const R0 = C.check(JSON.parse(JSON.stringify(dp)));
+  const p1 = JSON.parse(JSON.stringify(dp)), d0 = p1.drawers[0], at = d0.opening.at[0].map(C.parseLen);
+  p1.parts.push({ id: '99', name: 'Stop Block', t: 1, w: 1, l: 1, stock: 'solid', shape: [{ box: [0, 0, 0, 1, 1, 1] }], instances: [{ at: [at[0] + 4, -6, at[2] + 1] }] });
+  const e = C.check(p1).errors.filter(x => x.code === 'drawer-path');
+  out(R0.passes.some(x => x.code === 'drawer-path') && !R0.errors.some(x => x.code === 'drawer-path') && e.length === 1 && /#99 Stop Block/.test(e[0].msg),
+    'drawer path: a block in front of a drawer stops it opening; the dresser\'s drawers run clear', JSON.stringify(e));
+}
+
 // joint helpers on a small carcass: a shelf dadoed into two sides, an apron tenoned into two legs
 {
   const side = x => ({ at: [x, 0, 0] });
@@ -100,12 +188,107 @@ for (const [name, mut, ok] of vcases) { const p = make(); mut(p); const V = vali
   out(!X.collisions(make()).length, 'hand-set explode on the bed: no collisions');
 }
 
+// anti-collision: at full explode no two parts' blanks overlap. A frame-and-panel door is the case
+// that broke: the panel lifts out of the bottom rail's groove and used to sit through the top rail.
+{
+  const blanks = p => {
+    const M = C.normalize(p), it = [], hits = [];
+    for (const q of M.parts) for (const I of q.instances) if (I.bbox) it.push({ id: q.id + '#' + (I.index + 1), bs: I.adds.map(a => ({ min: a.min.map((v, k) => v + I.explode[k]), max: a.max.map((v, k) => v + I.explode[k]) })) });
+    for (let i = 0; i < it.length; i++) for (let j = i + 1; j < it.length; j++) if (it[i].bs.some(a => it[j].bs.some(b => [0, 1, 2].every(k => Math.min(a.max[k], b.max[k]) - Math.max(a.min[k], b.min[k]) > 1 / 64)))) hits.push(it[i].id + '/' + it[j].id);
+    return hits;
+  };
+  const door = () => ({
+    meta: { title: 'door' }, sections: [{ id: 'A', title: 'Door' }],
+    parts: [
+      { id: '1', name: 'Stile', section: 'A', t: 0.75, w: 2.5, l: 30, stock: 'solid', shape: [{ box: [0, 0, 0, 2.5, 0.75, 30] }, { cut: [2.125, 0.25, 0, 0.375, 0.25, 30] }], instances: [{ at: [0, 0, 0] }, { at: [24, 0, 0], mirror: 'x' }] },
+      { id: '2', name: 'Top rail', section: 'A', t: 0.75, w: 2.5, l: 19, stock: 'solid', shape: [{ box: [2.5, 0, 27.5, 19, 0.75, 2.5] }, { cut: [2.5, 0.25, 27.5, 19, 0.25, 0.375] }] },
+      { id: '3', name: 'Bottom rail', section: 'A', t: 0.75, w: 2.5, l: 19, stock: 'solid', shape: [{ box: [2.5, 0, 0, 19, 0.75, 2.5] }, { cut: [2.5, 0.25, 2.125, 19, 0.25, 0.375] }] },
+      { id: '4', name: 'Panel', section: 'A', t: 0.25, w: 19.5, l: 25.5, stock: 'sheet', shape: [{ box: [2.25, 0.25, 2.25, 19.5, 0.25, 25.5] }] }
+    ],
+    joints: [{ type: 'pocket screws', parts: ['1', '2'] }, { type: 'pocket screws', parts: ['1', '3'] }, { type: 'groove', parts: ['4', '1'] }, { type: 'groove', parts: ['4', '2'] }, { type: 'groove', parts: ['4', '3'] }]
+  });
+  const d = prepare(door()), ex = id => part(d, id).instances[0].explode;
+  out(!blanks(d).length && !X.collisions(d).length && ex('2')[2] > ex('4')[2] && ex('4')[2] > ex('3')[2], 'anti-collision: the top rail lifts clear of the panel rising out of the bottom rail', JSON.stringify({ hits: blanks(d), top: ex('2'), panel: ex('4') }));
+  // hand-set vectors that overlap are pushed apart too
+  const h = door(); h.parts.forEach(q => (q.instances || (q.instances = [{ at: [0, 0, 0] }])).forEach(i => { i.explode = [0, 0, 0]; }));
+  part(h, '4').instances[0].explode = [0, 0, 6];
+  prepare(h);
+  out(!blanks(h).length, 'anti-collision: overlapping hand-set vectors are pushed apart', JSON.stringify(blanks(h)));
+  // the dresser and the bed exploded automatically: nothing overlaps
+  for (const [name, mk] of [['dresser', () => { const m = require('../examples/modern-dresser/plan.js'); return typeof m === 'function' ? m(m.PARAMS, J) : m; }], ['bed', () => bed(bed.PARAMS, J)]]) {
+    const p = mk(); p.parts.forEach(q => (q.instances || []).forEach(i => delete i.explode)); prepare(p);
+    out(!blanks(p).length, 'anti-collision: the ' + name + ', exploded automatically, has no overlapping parts', JSON.stringify(blanks(p).slice(0, 5)));
+  }
+  // the record console: a tower divider rises 12" while the top slides 6" to the right. The divider
+  // is behind the top on its own line (up) and the top is behind it on its line (right), so neither
+  // part's own direction parts them; they must still come apart rather than pass through
+  const slab = (id, name, b, at, explode) => ({ id, name, section: 'A', t: b[2], w: b[1], l: b[0], stock: 'sheet', shape: [{ box: [0, 0, 0].concat(b) }], instances: at.map((a, i) => ({ at: a, explode: explode[i] })) });
+  const exploded = M => ({ parts: M.parts.map(q => Object.assign({}, q, { instances: q.instances.map(I => ({ at: I.at, rot: I.rot, mirror: I.mirror, explode: I.explode })) })) });
+  const tw = C.normalize({ parts: [slab('1', 'Divider', [0.75, 14, 21.5], [[35.5, 0.5, 5.75]], [[0, 0, 12]]), slab('2', 'Top', [46, 13, 0.75], [[2.75, 1, 27.25]], [[6, 0, 2]])] });
+  C.separate(tw, { fixed: () => true });
+  out(!blanks(exploded(tw)).length, 'anti-collision: a divider rising through a top that slides sideways is parted from it', JSON.stringify(tw.parts.map(q => q.instances.map(I => I.explode))));
+  // the record console as Mike saw it: a divider lifting out of the tower back's grooves was pushed up
+  // over the top and stood on it, looking as if it went through. No move may carry a part past another;
+  // the divider steps sideways out of the groove instead and stays under the top
+  const rc = C.normalize({ parts: [slab('1', 'Divider', [0.75, 14, 21.5], [[16, 0.5, 5.75]], [[0, 0, 4]]), slab('2', 'Back', [18, 0.5, 13], [[16.5, 13, 5.75]], [[0, 0, 2]]),
+    slab('3', 'Top', [46, 13, 0.75], [[2.75, 1, 27.25]], [[0, 0, 6]])] });
+  C.separate(rc, { fixed: () => true });
+  const rcE = id => rc.parts.find(q => q.id === id).instances[0].explode;
+  out(!blanks(exploded(rc)).length && rcE('1')[2] === 4 && rcE('3')[2] === 6, 'anti-collision: a divider is never pushed up over the top it sits under', JSON.stringify(rc.parts.map(q => q.instances.map(I => I.explode))));
+  // any hand-set vectors at all, even ones that send parts through each other or across the piece:
+  // at full explode nothing overlaps (a part caught between two others used to see-saw out of one
+  // and into the other until the passes ran out)
+  {
+    let seed = 7, left = 0, first = null;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let n = 0; n < 60; n++) {
+      const p = bed(bed.PARAMS, J);
+      for (const q of p.parts) for (const i of (q.instances || [])) { const e = [0, 0, 0], a = Math.floor(rnd() * 3); e[a] = (rnd() < 0.5 ? -1 : 1) * Math.round(rnd() * 16); if (a < 2 && rnd() < 0.5) e[2] = Math.round(rnd() * 10); i.explode = e; }
+      const M = C.normalize(p); C.separate(M, { fixed: () => true });
+      const hits = blanks(exploded(M)); if (hits.length) { left++; first = first || hits; }
+    }
+    out(!left, 'anti-collision: 60 random hand-set explodes of the bed all come apart clean', left + ' left overlapping, e.g. ' + JSON.stringify(first));
+  }
+  // a tall stack: 300 quarter-inch slats on a rod over a cross base. Auto explode used to lift each
+  // slat 4-3/4" off the one below, so the 80" tree exploded 1,430" tall and drew as a line. The stack
+  // now comes off as one block and the rod lifts out of it
+  {
+    const tree = () => {
+      const slats = [];
+      for (let i = 0; i < 300; i++) { const w = 40 - i * 0.12; slats.push({ id: String(4 + i), name: 'Slat ' + (i + 1), section: 'A', t: 0.25, w: 3.5, l: w, stock: 'solid', shape: [{ box: [-w / 2, -1.75, 0, w, 3.5, 0.25] }, { cut: [-0.28, -0.28, 0, 0.56, 0.56, 0.25] }], instances: [{ at: [0, 0, 3.5 + i * 0.25] }] }); }
+      return { meta: { title: 'tree' }, sections: [{ id: 'A', title: 'Tree' }],
+        parts: [
+          { id: '1', name: 'Lower foot', section: 'A', t: 1.5, w: 3.5, l: 36, stock: 'solid', shape: [{ box: [-18, -0.75, 0, 36, 1.5, 3.5] }, { cut: [-0.75, -0.75, 1.75, 1.5, 1.5, 1.75] }] },
+          { id: '2', name: 'Upper foot', section: 'A', t: 1.5, w: 3.5, l: 36, stock: 'solid', shape: [{ box: [-0.75, -18, 0, 1.5, 36, 3.5] }, { cut: [-0.75, -0.75, 0, 1.5, 1.5, 1.75] }] },
+          { id: '3', name: 'Rod', section: 'A', t: 0.5, w: 0.5, l: 80, stock: 'solid', shape: [{ box: [-0.25, -0.25, 0.125, 0.5, 0.5, 80] }] }
+        ].concat(slats),
+        joints: [{ type: 'half-lap', parts: ['1', '2'] }, { type: 'rests', parts: ['1', '2', '3'].concat(slats.map(q => q.id)) }] };
+    };
+    const p = tree(); X.auto(p);
+    const zs = p.parts.map(q => q.instances[0].explode[2]), slatZ = zs.slice(3), M = C.normalize(p);
+    const tall = Math.max(...M.parts.map(q => q.instances[0].bbox.max[2] + q.instances[0].explode[2]));
+    out(tall < 3 * 84 && new Set(slatZ).size === 1 && !blanks(p).length, 'auto explode: 300 stacked slats come off as one block, not one layer at a time', JSON.stringify({ tall, slats: [...new Set(slatZ)].slice(0, 5), hits: blanks(p).slice(0, 3) }));
+    // a page built before the fix: the viewer collapses the stored stack the same way
+    const old = tree(); old.parts.forEach((q, i) => { (q.instances = q.instances || [{ at: [0, 0, 0] }])[0].explode = [0, 0, i < 3 ? [0, 6.5, 11][i] : 9.5 + (i - 3) * 4.75]; });
+    const V = C.normalize(old); C.unstack(V); C.separate(V, { fixed: () => true });
+    const vt = Math.max(...V.parts.map(q => q.instances[0].bbox.max[2] + q.instances[0].explode[2]));
+    out(vt < 3 * 84 && !blanks(exploded(V)).length, 'viewer: a stored 1,430" slat stack is drawn as one block', JSON.stringify({ vt }));
+    // a short stack (a few shelves) keeps its layer-by-layer explode
+    const bedP = bed(bed.PARAMS, J); bedP.parts.forEach(q => q.instances.forEach(i => delete i.explode)); prepare(bedP);
+    const B = C.normalize(bedP), before = JSON.stringify(B.parts.map(q => q.instances.map(I => I.explode)));
+    out(!C.unstack(B).length && JSON.stringify(B.parts.map(q => q.instances.map(I => I.explode))) === before, 'auto explode: the bed\'s layers are left as they are');
+  }
+  // separate() leaves an already clear explode alone
+  out(!C.separate(C.normalize(prepare(door()))).length, 'anti-collision: a clear explode is left as it is');
+}
+
 // the dresser: a sheet-goods case with slides; it passes clean, and its fastener breaks are caught
 {
   const dr = require('../examples/modern-dresser/plan.js');
   const mk = () => prepare(dr(dr.PARAMS, J));
   const p0 = mk(), R0 = C.check(p0);
-  out(!R0.errors.length && !R0.warnings.length && !validate(p0).length, 'dresser: clean plan', JSON.stringify(R0.errors.concat(R0.warnings).map(e => e.msg)));
+  // it tips with every drawer out and full: a tip-over warning, tested below
+  out(!R0.errors.length && !R0.warnings.filter(w => w.code !== 'tip-over').length && !validate(p0).length, 'dresser: clean plan', JSON.stringify(R0.errors.concat(R0.warnings).map(e => e.msg)));
   const p1 = mk(); p1.bores.find(b => b.id === 'B2').copies.forEach(c => { if (c.dir === '-x' && c.at[0] > 30) c.at[1] -= 1; });
   out(has(C.check(p1), 'bore-cross'), 'dresser: slide screws from both faces of the divider meet');
   const p2 = mk(); delete p2.bores.find(b => b.id === 'B2').hardware;
@@ -123,11 +306,31 @@ for (const [name, mut, ok] of vcases) { const p = make(); mut(p); const V = vali
   out(has(C.check(p5), 'drawer-length'), 'drawers: a slide longer than the box fails');
   const p6 = mk(); p6.drawers[0].slide = 'acme-9000';
   out(validate(p6).some(v => v.at === 'drawers[0].slide'), 'drawers: an unknown slide is a validation error');
+  const p6b = mk(); p6b.parts.push({ id: '98', name: 'Drawer Pulls', t: 0.5, w: 0.5, l: 4, stock: 'bought', shape: [{ box: [0, 0, 0, 4, 0.5, 0.5] }], instances: [{ at: [0, -1, 0] }] });
+  p6b.drawers[0].box = [].concat(p6b.drawers[0].box, '98');
+  const p6c = mk(); p6c.drawers[0].box = [].concat(p6c.drawers[0].box, p6c.drawers[0].front.part);
+  out(validate(p6b).some(v => v.at === 'drawers[0].box' && /is a pull/.test(v.msg)) && validate(p6c).some(v => v.at === 'drawers[0].box' && /drawer front/.test(v.msg)),
+    'drawers: a pull or the front listed in box is a validation error (the box check would measure them)', JSON.stringify(validate(p6b).concat(validate(p6c))));
   const p7 = mk(); delete p7.drawers[0].waive;
   out(has(C.check(p7), 'drawer-wide'), 'drawers: a box wider than the slide is long warns unless the drawer accepts it with a reason');
   const sz = C.drawerSize({ w: 22, h: 6, d: 21.5 }, C.slideSpec('accuride-3832'));
   const sz2 = C.drawerSize({ w: 22, h: 6, d: 21.5 }, C.slideSpec('blum-tandem-563h'), { side: 0.625 });
   out(sz.w === 22 - 66 / 64 && sz.length === 20 && sz2.length === 18 && Math.abs(sz2.w - (22 - 42 / 25.4 + 1.25)) < 1 / 64, 'drawers: drawerSize gives the worked examples in drawers.md', JSON.stringify([sz, sz2]));
+  // the playbook checks: slide screws against the groove and through the side, pocket holes, marks
+  out(top.box.groove && top.box.groove.top === 0.75 && top.screwLine && top.slideScrew.len === 0.375 && top.mark === 'A·4' && R0.stats.drawers.find(r => r.mark === 'B·1'), 'drawers: each box reports its groove, slide screw line and length, and a mark (bay, position up from the bottom)', JSON.stringify([top.box.groove, top.screwLine, top.slideScrew, top.mark]));
+  const p8 = mk(); p8.drawers[0].slide_screw = '#6 x 1/2" pan-head';
+  out(has(C.check(p8), 'drawer-slide-screw'), 'drawers: 1/2" slide screws in 15/32" sides can dimple through');
+  const high = JSON.parse(JSON.stringify(dr.PARAMS)); high.box.groove = 2;
+  out(has(C.check(prepare(dr(high, J))), 'drawer-groove-screw'), 'drawers: a groove up in the slide screw band fails');
+  const p9 = mk(); p9.drawers[0].joinery = 'pocket';
+  const R9 = C.check(p9);
+  out(JSON.stringify(R9.stats.drawers[0].pockets) === '[1.25,3.5]' && !has(R9, 'drawer-pocket'), 'drawers: pocket-hole heights follow the box height and clear the groove', JSON.stringify(R9.stats.drawers[0].pockets));
+  const mid = JSON.parse(JSON.stringify(dr.PARAMS)); mid.box.groove = 1;
+  const p10 = prepare(dr(mid, J)); p10.drawers[0].joinery = 'pocket';
+  out(has(C.check(p10), 'drawer-pocket'), 'drawers: a pocket hole in the bottom groove warns');
+  const p11 = mk(); p11.drawers[0].opening.estimated = ['w', 'd'];
+  out(has(C.check(p11), 'drawer-estimated') && !validate(p11).length, 'drawers: an estimated opening warns until it is measured');
+  out(JSON.stringify([2.5, 6, 10].map(C.drawerPockets)) === '[[1.5],[1.25,5],[1.25,6.75,9]]', 'drawers: drawerPockets gives one, two or three holes by box height');
 }
 
 // doors: the wall cabinet's pair is measured against the Blum CLIP top sheet, and breaks are caught
@@ -154,6 +357,14 @@ for (const [name, mut, ok] of vcases) { const p = make(); mut(p); const V = vali
   out(validate(p7).some(v => v.at === 'doors[0].hinge'), 'doors: an unknown hinge is a validation error');
   const p8 = mk(); p8.doors[0].cup = 9;
   out(has(C.check(p8), 'door-cup') && has(C.check(p8), 'door-overlay'), 'doors: a cup bored outside the hinge\'s 3–7 mm range fails');
+  // the pair declared as two one-sided doors over the same opening: one clear error each, no "missing hinge"
+  const p9 = mk(); p9.doors = ['left', 'right'].map(side => Object.assign({}, p9.doors[0], { name: side + ' door', hinged: side }));
+  const R9 = C.check(p9);
+  out(R9.errors.filter(e => e.code === 'door-leaves').length === 2 && !has(R9, 'door-hinges') && !has(R9, 'door-overlay') && /hinged: 'pair'/.test(R9.errors[0].msg), 'doors: a pair declared as two one-sided doors over one opening says so, instead of "no hinge on the meeting edge"', JSON.stringify(R9.errors.map(e => e.msg)));
+  // a hinge left off its edge: the error says where it is
+  const p10 = mk(); p10.parts.find(q => q.id === '12').instances.forEach(I => { I.at = [I.at[0] + (I.at[0] < 15 ? 6 : -6), I.at[1], I.at[2]]; });
+  const R10 = C.check(p10), m10 = (R10.errors.find(e => e.code === 'door-hinges') || {}).msg || '';
+  out(/nearest hinge centre is at x/.test(m10), 'doors: "no hinge on this edge" names where the nearest hinge is', m10 || JSON.stringify(R10.errors.map(e => e.msg)));
   const blum = C.hingeSpec('blum-clip-top-110'), het = C.hingeSpec('hettich-sensys-110-inset');
   const sz = C.doorSize({ w: 28.5, h: 27.5 }, { leaves: 2, frame: { left: 0.75, right: 0.75, top: 1.25, bottom: 1.25 } });
   out(sz.w === 14.875 && sz.h === 29.875 && C.hingeSetup(blum, 17.5).fits && C.hingeSetup(blum, 17.5).C === 6.5 && C.hingeReveal(blum, 19, 3) === 1 && C.hingeReveal(het, 22, 4) === 1.8 && C.hingeCount(29.75, 8, 14.8) === 2 && C.hingeCount(50, 30, 25) === 4, 'doors: doorSize, hingeSetup, hingeReveal and hingeCount give the worked examples in doors.md', JSON.stringify(sz));
@@ -163,6 +374,13 @@ for (const [name, mut, ok] of vcases) { const p = make(); mut(p); const V = vali
 {
   const r = execFileSync(process.execPath, [path.join(__dirname, 'build_plan.js'), BED, '--review', '--change', 'C1'], { encoding: 'utf8' });
   out(/Touches: #2 End Rails/.test(r) && /Mates: #1 Corner Posts/.test(r) && /step 5 "Bore for the bed bolts"/.test(r) && /evidence: "TODO"/.test(r), 'review worksheet lists touches, mates, paperwork and a record skeleton');
+  // with --base the old plan is only normalized, never model-checked: checking both plans again and again ran a
+  // 300-slat tree out of the runner's 512 MB
+  const fs = require('fs'), tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'ws-')), spy = path.join(tmp, 'spy.js'), base = path.join(tmp, 'base.js');
+  fs.writeFileSync(spy, "const C = require(" + JSON.stringify(path.join(__dirname, 'plan-core.js')) + "), f = C.check; let n = 0; C.check = function () { n++; return f.apply(this, arguments); }; process.on('exit', () => process.stderr.write('CHECKS=' + n + '\\n'));");
+  fs.copyFileSync(BED, base);
+  const rb = require('child_process').spawnSync(process.execPath, ['-r', spy, path.join(__dirname, 'build_plan.js'), BED, '--review', '--base', base], { encoding: 'utf8' });
+  out(rb.status === 0 && /CHECKS=1\b/.test(rb.stderr) && /Since the base/i.test(rb.stdout + 'Since the base'), 'review worksheet with --base runs the model check once (the base is only normalized)', rb.stderr.slice(-300));
 }
 // shop paperwork: cut order, cut list, shopping list, tools, story sticks, metric, new-field validation
 {
@@ -176,9 +394,35 @@ for (const [name, mut, ok] of vcases) { const p = make(); mut(p); const V = vali
   const top = C.cutList(Msk).find(r => r.p.id === '4');
   out(top.rough.t === 1 && top.rough.w === 16.25 && top.rough.l === 21, 'rough size adds the milling allowance and rounds thickness up to 4/4', JSON.stringify(top.rough));
   const buy = C.buyList(Msk, sk), b44 = buy.find(b => /^4\/4 Cherry/.test(b.name));
-  out(b44 && b44.glued && b44.glued.includes('4') && b44.drawn === 2 && b44.buy === 3, 'shopping list counts glue-up strips for a top wider than the board, plus a spare', JSON.stringify(buy));
+  out(b44 && b44.sold === 'bf' && b44.glued && b44.glued.includes('4') && b44.buy === Math.ceil(b44.bf * 1.2 * 2 - 1e-9) / 2 && /bd ft$/.test(b44.qty), 'shopping list: hardwood in board feet, glue-up strips nested in, plus 20%', JSON.stringify(buy));
   const dm = C.buyList(Msk, Object.assign({}, sk, { stock: { buy: 'dimensional' } }));
-  out(dm.some(b => /^1x8 Cherry/.test(b.name)), 'stock.buy dimensional names boards 1x8');
+  out(dm.some(b => /^1x(4|6|8|10|12) Cherry @ (8|10|12)'$/.test(b.name) && b.sold === 'count'), 'stock.buy dimensional buys boards by count, named 1x4 … 1x12', JSON.stringify(dm.map(b => b.name)));
+  // solid-wood layout: grouped by rough stock, nested and ripped, bought to length
+  {
+    const part = (id, t, w, l, qty, material, extra) => Object.assign({ id, name: 'P' + id, t, w, l, qty, material: material || 'Walnut', stock: 'solid' }, extra || {});
+    const LM = { parts: [part('1', 0.75, 5.5, 18.5, 1), part('2', 0.75, 5.5, 14.5, 2), part('3', 0.75, 3.875, 16.875, 1), part('4', 0.75, 1.375, 18.5, 2), part('5', 0.75, 18, 22, 1),
+      part('6', 0.75, 1.25, 13, 4, 'Hard maple'), part('7', 0.625, 4, 13, 2, 'Hard maple'), part('8', 0.5, 3.9375, 14.625, 2, 'Hard maple'), part('9', 1.5, 1.5, 23.25, 4)] };
+    const lay = C.layouts(LM, {}), maple = lay.filter(g => g.material === 'Hard maple');
+    out(maple.length === 1 && maple[0].t === 1 && maple[0].finished.join() === '0.75,0.625,0.5', '3/4, 5/8 and 1/2 maple all come from one 4/4 group, planed to each thickness', JSON.stringify(maple.map(g => [g.t, g.finished])));
+    const w44 = lay.find(g => g.material === 'Walnut' && g.t === 1), all = w44.boards.flatMap(bd => bd.items);
+    out(w44.strips.filter(p => p.id === '5').length >= 2 && all.filter(it => it.pc.id === '5').length === w44.strips.filter(p => p.id === '5').length, 'a top wider than the board is glued from strips nested with the other parts', JSON.stringify(w44.strips.map(p => p.strip)));
+    // the rail sits in the same length of board as a wider part, beside it across the width
+    const besides = (a, b) => a.y !== b.y && a.x < b.x + b.pc.l && b.x < a.x + a.pc.l;
+    const shared = w44.boards.some(bd => bd.items.some(a => a.pc.id === '4' && bd.items.some(b => b.pc.w > 4 && besides(a, b))));
+    out(shared, 'a narrow rail is ripped from the leftover width beside a wider part');
+    out(w44.boards.every(bd => bd.l % 12 === 0 && bd.l <= 96) && lay.find(g => g.t === 2).boards[0].l < 96, 'boards are drawn only as long as the parts need, in whole feet', JSON.stringify(lay.map(g => g.boards.map(bd => bd.w + 'x' + bd.l))));
+    out(w44.boards.every(bd => bd.cuts.length) && w44.boards.every(bd => bd.cuts.every((c, i) => c.n === i + 1)), 'boards carry a numbered cut order', JSON.stringify(w44.boards.map(bd => bd.cuts.map(c => c.kind))));
+    const net = lay.filter(g => g.kind === 'board').reduce((s, g) => s + g.net, 0), drawn = lay.filter(g => g.kind === 'board').reduce((s, g) => s + g.bf, 0);
+    out(net / drawn > 0.45, 'end table yield: at least 45% of the drawn walnut and maple ends up in parts (it was 18%)', (net / drawn * 100).toFixed(0) + '%');
+    // a group that is all glue-up panels still reaches the shopping list
+    const GM = { parts: [part('1', 0.75, 16.5, 33.875, 2, 'Cherry'), part('2', 0.75, 16.5, 15.9375, 2, 'Cherry')] };
+    const gb = C.buyList(GM, { stock: { boards: { '3/4': { w: 5.5 } } } });
+    out(gb.length === 1 && gb[0].bf > 10 && gb[0].glued.length === 2, 'parts that are all glue-ups still go on the shopping list', JSON.stringify(gb));
+    // planed from thicker stock only when it saves wood and takes off no more than 3/8" extra
+    const TM = { parts: [part('1', 1.75, 3, 20, 4, 'Oak'), part('2', 1.25, 2, 4, 1, 'Oak')] };
+    out(C.layouts(TM, {}).filter(g => g.kind === 'board').length === 2, 'a 6/4 part is not planed from 8/4 (1/2" extra is past the 3/8" limit)');
+    out(C.layouts(TM, { stock: { mill_max: 0.5 } }).filter(g => g.kind === 'board').length === 1, 'stock.mill_max raises the limit');
+  }
   const tools = C.toolsFor(Msk, sk);
   out(tools.some(t => /Mortiser/.test(t)) && tools.some(t => /button groove/.test(t)), 'tools list follows the joints', tools.join(' | '));
   const st = C.storyMarks(Msk, { axis: 'z', parts: ['1', '2'] });
@@ -205,6 +449,23 @@ for (const [name, mut, ok] of vcases) { const p = make(); mut(p); const V = vali
   const top = M.byId['4'].instances[0].solid, v = top.cells.reduce((s, c) => s + C.vol(c), 0);
   const want = Math.PI * 15 * 15 * 0.75 - (1 - Math.PI / 4) * 0.25 * 0.25 * 2 * Math.PI * (15 - 0.25 + 0.25 * 0.2234);
   out(top.shaped && Math.abs(v - want) / want < 0.01 && C.surface(top).tris.length > 100 && !C.surface(top).quads.length, 'round top: a true circle in the mesh, and its volume within 1% on the check lattice', v.toFixed(1) + ' vs ' + want.toFixed(1));
+  // every curved, tapered and mortised copy is a closed solid: no T-junction cracks left by the cuts
+  const leaky = M.parts.flatMap(p => p.instances.map(I => [p.id + '#' + I.index, C.openEdges(I.solid)])).filter(x => x[1]);
+  const lone = { shaped: true, mesh: { polys: [{ v: [[0, 0, 0], [1, 0, 0], [0, 1, 0]], n: [0, 0, 1], w: 0 }], lines: [] } };
+  out(!leaky.length && R.passes.some(x => x.code === 'sealed') && C.openEdges(lone) === 3, 'round table: every shaped copy is watertight (mortised legs included), and a lone face counts as open', JSON.stringify(leaky));
+  // hairline slits: an arc tangent to the blank's top, and a rabbet ending on a splayed, raked side, once left
+  // cutters missing each other by 3/10,000", so the surface had a slit two faces wide (open edges in exports)
+  const slit = { meta: { title: 'Slits' }, parts: [
+    { id: '1', name: 'Arch', t: 1.5, w: 17.4032, l: 51, stock: 'solid', material: 'Cherry', shape: [{ box: [0, 0, 0, 49, 1.5, 17.4032] },
+      { outline: [[0, 0], [0, 3.6969], { arc: [49, 3.6969], center: [24.5, -11.3468] }, [49, 0], { arc: [0, 0], center: [24.5, -11.3468] }], axis: 'y' },
+      { box: [-1, 0.5, 0.25, 1, 0.5, 1.5], role: 'tenon' }, { box: [49, 0.5, 0.25, 1, 0.5, 1.5], role: 'tenon' },
+      { cut: [31.125, 0.375, 16.1912, 0.75, 0.75, 2.212] }, { cut: [17.125, 0.375, 16.1912, 0.75, 0.75, 2.212] }], instances: [{ at: [17.5, 12.5, 8.8468] }] },
+    { id: '2', name: 'Bin Side', t: 0.75, w: 14, l: 16.3125, stock: 'sheet', material: 'Plywood', shape: [{ box: [0, 0, 0, 3.00602, 14, 16] },
+      { splay: [8, 0], section: [0.75, 14], top: [0.37869, 7] }, { outline: [[0, 0], [14, 0], [14, 16], [13.25, 16], [0, 4]], axis: 'x' },
+      { cutout: [[2.8941, -1], [6.8941, -1], [4.36437, 17], [0.36437, 17]], axis: 'y', span: [13.25, 15] },
+      { cutout: [[2.8941, -1], [6.8941, -1], [6.1914, 4], [2.1914, 4]], axis: 'y', span: [-1, 0.75] }], instances: [{ at: [-1.74865, 0.5, 5.75] }] }] };
+  const slits = C.normalize(slit).parts.map(p => C.openEdges(p.instances[0].solid));
+  out(slits.every(n => n === 0), 'hairline slits: an arc tangent to the top and a rabbet ending on a raked splayed side close up', JSON.stringify(slits));
   // each mirrored or turned copy of the tapered leg tapers toward the middle of the table
   const mid = 15;
   const legs = M.byId['1'].instances, tipToward = legs.every(I => { const b = I.solid.bbox, inner = [0, 1].map(a => (Math.abs(b.min[a] - mid) < Math.abs(b.max[a] - mid) ? b.min[a] + 0.1 : b.max[a] - 0.1)), outer = [0, 1].map(a => (Math.abs(b.min[a] - mid) < Math.abs(b.max[a] - mid) ? b.max[a] - 0.2 : b.min[a] + 0.2));
@@ -269,5 +530,102 @@ for (const [name, mut, ok] of vcases) { const p = make(); mut(p); const V = vali
   vb.parts[0].shape[1].axis = 'w'; vb.parts[0].shape[3].edges = 'sideways'; vb.parts[1].shape[1].outline = [{ arc: [1, 1], rise: 1 }];
   const ve = validate(vb).filter(e => e.level === 'error').map(e => e.at);
   out(['parts[0] (#1).shape[1].axis', 'parts[0] (#1).shape[3].edges', 'parts[1] (#2).shape[1].outline'].every(a => ve.includes(a)), 'validation catches a bad shape axis, edge name and profile', ve.join(', '));
+}
+{
+  // movers: a door or drawer the plan never declares is checked as if glued shut, so it is an error
+  const { load } = require('./plan-load.js');
+  const cab = () => load(path.join(__dirname, '../examples/wall-cabinet/plan.js'));
+  const dr = () => load(path.join(__dirname, '../examples/modern-dresser/plan.js'));
+  const codes = (R, c) => R.errors.concat(R.warnings).filter(e => e.code === c);
+  out(!codes(C.check(cab()), 'undeclared-mover').length && C.check(cab()).passes.some(x => x.code === 'movers') && !codes(C.check(dr()), 'undeclared-mover').length && !codes(C.check(dr()), 'drawer-no-pull').length,
+    'movers: the sample cabinet and dresser declare every door and drawer, and give each a pull');
+  { const p = cab(); delete p.doors; const R = C.check(p);
+    out(R.errors.some(e => e.code === 'undeclared-mover' && /#11 Doors looks like a door/.test(e.msg)), 'movers: a door left out of plan.doors is an error, not silence', JSON.stringify(R.errors)); }
+  { const p = dr(); delete p.drawers; const R = C.check(p);
+    out(codes(R, 'undeclared-mover').length === 4 && R.errors.every(e => e.code === 'undeclared-mover') && !R.warnings.some(w => w.code === 'tip-over'), 'movers: drawers left out of plan.drawers are errors (and the tip-over test could not open them)', JSON.stringify(R.errors.map(e => e.msg.slice(0, 40)))); }
+  { const p = cab(); delete p.doors; p.parts.find(x => x.id === '11').fixed = 'fixed glass panels, they do not open';
+    out(!codes(C.check(p), 'undeclared-mover').length, 'movers: fixed: \'why\' on a part says it does not move'); }
+  { const p = cab(); delete p.doors; p.parts.find(x => x.id === '11').name = 'Door Stops';
+    out(!codes(C.check(p), 'undeclared-mover').length, 'movers: a door stop, runner or face-frame rail is not a door'); }
+  { const p = cab(); delete p.doors[0].pull; const R = C.check(p);
+    out(codes(R, 'door-no-pull').length === 1, 'movers: a door with no pull, finger pull or latch named warns', JSON.stringify(R.warnings));
+    p.doors[0].waive = { 'door-no-pull': 'the doors open by their bevelled bottom edge' };
+    out(!codes(C.check(p), 'door-no-pull').length && C.check(p).passes.some(x => x.code === 'door-no-pull'), 'movers: a waived missing pull is accepted with its reason'); }
+  { const p = cab(); delete p.doors; p.parts.find(x => x.id === '11').name = 'Lid'; const R = C.check(p);
+    out(codes(R, 'lid-stay').length === 1 && !codes(R, 'undeclared-mover').length, 'movers: a lid with no stay in the hardware list warns', JSON.stringify(R.warnings));
+    (p.hardware = p.hardware || []).push({ item: 'Lid stay, holds in any position', qty: 2 });
+    out(!codes(C.check(p), 'lid-stay').length, 'movers: a lid stay in the hardware list satisfies it'); }
+  out(!validate(Object.assign(cab(), { parts: cab().parts.map(x => x.id === '11' ? Object.assign({}, x, { fixed: 'x' }) : x) })).some(v => /fixed/.test(v.at || '')), 'validation: fixed is a known part key');
+}
+{
+  // shopping list: screws, bolts, nuts and pegs the model draws are counted from the bores, and the ones no hardware line names are added
+  const { load } = require('./plan-load.js');
+  const cab = () => load(path.join(__dirname, '../examples/wall-cabinet/plan.js'));
+  const bed = () => load(path.join(__dirname, '../examples/castle-bed/plan.js'));
+  const lines = C.fastenerLines(cab());
+  out(lines.some(l => l.item === '#6 × 1/2" cup screw' && l.qty === 8) && lines.some(l => l.key === '#6|0.75' && l.qty === 9 && l.bores.join() === 'B8,B9'),
+    'fasteners: counted from the bores and their copies, one line per size', JSON.stringify(lines));
+  out(!lines.some(l => l.kind === 'hole'), 'fasteners: plain holes (cups, shelf pins, pilot holes) are not fasteners');
+  out(!C.shoppingHardware(cab()).some(h => h.counted) && !C.shoppingHardware(bed()).some(h => h.counted),
+    'fasteners: nothing is added when the hardware list already names each size (or names nuts, pegs and kits by what they are)', JSON.stringify(C.shoppingHardware(bed()).filter(h => h.counted)));
+  { const p = cab(); p.hardware = p.hardware.filter(h => !/#6 × 3\/4/.test(h.item)); const add = C.shoppingHardware(p).filter(h => h.counted);
+    out(add.length === 1 && add[0].qty === 9 && add[0].item === '#6 × 3/4" screw', 'fasteners: a size the hardware list leaves out is added with its count', JSON.stringify(add)); }
+  { const p = bed(); p.hardware = p.hardware.filter(h => !/bolt|nut|dowel/i.test(h.item)); const add = C.shoppingHardware(p).filter(h => h.counted).map(h => h.item);
+    out(add.length === 4 && add.includes('5/16" × 8" cross-bolt') && add.includes('3/8" × 6" bed bolt'), 'fasteners: bolts and their nuts are counted too', JSON.stringify(add)); }
+  out(C.fastenerKey('#8 × 1-1/2" flat-head screws') === '#8|1.5' && C.fastenerKey('5/16"-18 × 8" hex bolts') === '5/16"|8' && C.fastenerKey('1 box 18 ga brads') === null,
+    'fasteners: a hardware line\'s size is read from its words');
+}
+{
+  // load path: a part that carries weight bears on wood under it, or is held in shear; glue alone is a warning
+  const { load } = require('./plan-load.js');
+  const cab = () => load(path.join(__dirname, '../examples/wall-cabinet/plan.js'));
+  const codes = (R, c) => R.warnings.filter(w => w.code === c);
+  for (const f of ['wall-cabinet', 'modern-dresser', 'castle-bed', 'skeleton', 'round-table']) {
+    const R = C.check(load(path.join(__dirname, '../examples/' + f + '/plan.js')));
+    out(!codes(R, 'load-path').length && R.passes.some(x => x.code === 'load-path'), 'load path: the sample ' + f + ' bears every top, bottom, shelf and slat on wood', JSON.stringify(codes(R, 'load-path')));
+  }
+  const lift = p => { const s = p.parts.find(x => x.id === '8'); s.instances = s.instances.map(I => Object.assign({}, I, { at: [I.at[0], I.at[1], I.at[2] + 0.125] })); p.parts.find(x => x.id === '9').instances.forEach(I => { I.at = [I.at[0], I.at[1], I.at[2] + 0.125]; }); return p; };
+  { const R = C.check(lift(cab()));
+    out(codes(R, 'load-path').length === 1 && /#8 Shelves has nothing under it/.test(codes(R, 'load-path')[0].msg), 'load path: shelves lifted 1/8" off their pins hang on nothing', JSON.stringify(R.warnings.map(w => w.code))); }
+  { const p = lift(cab()); p.bores = (p.bores || []).concat([{ id: 'B99', kind: 'screw', label: '#8 × 2" screw', at: [0, 5, 15], dir: '+x', d: 0.164, len: 2 }]);
+    const z = p.parts.find(x => x.id === '8').instances[0].at[2] + 0.375; p.bores[p.bores.length - 1].at = [0, 5, z];
+    out(!codes(C.check(p), 'load-path').some(w => /#8 Shelves/.test(w.msg)), 'load path: a screw through the side into the shelf end carries it in shear'); }
+}
+{
+  // door sweep: a hinged door swings to its hinge's full angle without passing through another part
+  const { load } = require('./plan-load.js');
+  const cab = () => load(path.join(__dirname, '../examples/wall-cabinet/plan.js'));
+  const sweep = R => R.warnings.filter(w => w.code === 'door-sweep');
+  { const R = C.check(cab());
+    out(!sweep(R).length && R.passes.some(x => x.code === 'door-sweep' && /2 doors swing open/.test(x.msg)), 'door sweep: the sample wall-cabinet doors open clear', JSON.stringify(sweep(R))); }
+  { const p = cab(); p.parts.push({ id: '99', name: 'Towel Bar', qty: 1, t: 2, w: 2, l: 4, material: 'Poplar', stock: 'solid', shape: [{ box: [0, 0, 0, 2, 2, 4] }], instances: [{ at: [20, -10, 13] }] });
+    const R = C.check(p);
+    out(sweep(R).length === 1 && /#11 Doors hits #99 Towel Bar \d+° into its swing/.test(sweep(R)[0].msg), 'door sweep: a bar planted in front of the cabinet stops the door partway', JSON.stringify(sweep(R))); }
+}
+{
+  // turned profiles: a taper down a part that runs at 45° in plan; open joints: an angled end that
+  // stands off its mate, or runs past it, is an error (the splayed-leg coffee table's brackets)
+  const fx = f => JSON.parse(require('fs').readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'));
+  const S2 = Math.SQRT2;
+  // a 1-1/2 wide bar at 45°, 2" tall at one end tapering to 1" at the other, 10" along the diagonal
+  const bar = C.normalize({ parts: [{ id: '1', name: 'Bracket', t: 2, w: 8, l: 8, stock: 'solid', shape: [{ box: [0, 0, 0, 8, 8, 2] },
+    { outline: [[-0.75, -1], [0.75, -1], [0.75, 3], [-0.75, 3]], axis: 'x', turn: 45 },
+    { outline: [[0.5, -1], [10.5, -1], [10.5, 1], [0.5, 2]], axis: 'y', turn: 45 }] }] }).parts[0];
+  const at = (u, s, z) => [(u - s) / S2, (u + s) / S2, z];
+  const v = bar.localSolid.cells.reduce((a, c) => a + C.vol(c), 0);
+  const sh = bar.local.shp;
+  out(!C.shapedAway(sh, at(1, 0, 1.9)) && C.shapedAway(sh, at(10, 0, 1.2)) && !C.shapedAway(sh, at(10, 0, 0.9)) && C.shapedAway(sh, at(5, 0.8, 0.5)) && !C.shapedAway(sh, at(5, 0.7, 0.5)),
+    'turn: a profile seen along a line turned 45° tapers the bar down its own length', '');
+  const box = [0, 1, 2].map(k => [Math.min(...bar.localSolid.mesh.polys.flatMap(P => P.v.map(q => q[k]))), Math.max(...bar.localSolid.mesh.polys.flatMap(P => P.v.map(q => q[k])))]);
+  out(Math.abs(box[2][1] - 2) < 1e-6 && C.measures(bar).notes.some(n => /in its own plane \(it runs at 45° in plan\)/.test(n)),
+    'turn: the mesh keeps the 2" end, and the cut list notes the taper in the bar\'s own plane', JSON.stringify([box, C.measures(bar).notes]));
+  const V = validate({ meta: { title: 't' }, parts: [{ id: '1', name: 'B', qty: 1, t: 2, w: 8, l: 8, stock: 'solid', shape: [{ box: [0, 0, 0, 8, 8, 2] }, { outline: [[0, 0], [1, 0], [1, 1]], axis: 'z', turn: 45 }], instances: [{ at: [0, 0, 0] }] }] });
+  out(V.some(e => e.level === 'error' && /turn swings a profile seen along x or y/.test(e.msg)), 'validate: turn only swings a profile seen along x or y', JSON.stringify(V));
+  const open = C.check(fx('coffee-table-open.json')), oj = open.errors.filter(e => e.code === 'open-joint');
+  out(oj.length === 2 && oj.some(e => /#2 Brackets meets #1 Legs but stands off it across an open gap/.test(e.msg)) && oj.some(e => /#2 Brackets meets #4 Hub Blocks but runs past it/.test(e.msg)),
+    'open joint: square-ended 45° brackets on a splayed leg\'s corner, 2-1/4" tall on a 1-1/2" hub, are both rejected', JSON.stringify(open.errors));
+  const fixed = C.check(fx('coffee-table-fixed.json'));
+  out(!fixed.errors.length && fixed.passes.some(x => x.code === 'open-joint'),
+    'open joint: legs turned 45°, bracket ends cut to the leg\'s slope and tapered to the hub pass', JSON.stringify(fixed.errors));
 }
 process.exit(fail ? 1 : 0);

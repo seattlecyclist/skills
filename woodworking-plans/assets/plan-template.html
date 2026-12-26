@@ -2,55 +2,62 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,300;0,400;0,700;0,800;1,300;1,400;1,700&family=Roboto:wght@400;700;900&family=Gelasio:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
 <style>
-/* The look of a classic woodworking-magazine drawings supplement: white letter pages,
-   condensed sans for every label, a Century-style serif for running text, peach-filled line
-   drawings, a green-ruled material list box, a blue hardware box, red only for the title and for
-   identifying letters. Pages stay white in both themes (they are the drawing); only the ground darkens. */
+/* The look of an engineering design review: a small-caps teal breadcrumb over a large dark-slate
+   title, a grey deck and a hairline rule; one humanist sans throughout; drawings in muted cream and
+   tan with ochre outlines, hatched sections in deeper tan, leader-line labels in slate, and rust only
+   for the numbers that matter (part letters, cut lines, provisional and photo-estimated sizes).
+   Pages stay near-white in both themes (they are the drawing); only the ground darkens. */
 :root{
-  --desk:#e7e5e0; --desk-fg:#3a3c3e;
-  --paper:#ffffff; --ink:#231f20; --ink-2:#5c5959; --rule:#231f20; --hair:#b1b0b0;
-  --part:#feecda;                     /* flat fill for parts in 2D drawings */
-  --steel:#c5c2be;                    /* hardware, steel */
-  --red:#9b282d; --red-2:#c42d3b;     /* title; part letters and "All 4" notes */
-  --green:#00553c; --green-soft:#e9f2ec;  /* material list box */
-  --hw:#185578;                       /* hard-to-find hardware box */
-  --sel:#185578; --sel-soft:#d6e4ee;  /* current selection */
-  --bad:#b3261e; --bad-soft:#f6dcd8; --warn:#8a5a00; --warn-soft:#f6e7c8; --ok:#00553c; --ok-soft:#e9f2ec;
-  --f-sans:"Roboto Condensed","Univers Condensed","Helvetica Neue Condensed","Arial Narrow",Arial,sans-serif;
-  --f-title:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --f-num:"Helvetica Neue",Helvetica,Arial,sans-serif;
-  --f-body:"Century Old Style Std","Century Schoolbook","Gelasio",Georgia,serif;
+  --desk:#eceeed; --desk-fg:#3d4a52;
+  --paper:#ffffff; --ink:#2b3a42; --ink-2:#66737b; --rule:#d3d8dc; --hair:#dde1e4;
+  --teal:#3a7d7e; --teal-soft:#e6f0ef;   /* breadcrumbs, section heads, selection, the proposed outline */
+  --part:#f6e6c4;                     /* flat fill for parts in 2D drawings: cream */
+  --part-2:#e9cda2;                   /* tan: second tone, case edges */
+  --part-cut:#d6aa63; --hatch:#8c6a33; /* hatched section faces */
+  --part-edge:#bf8e3f;                /* ochre outline around parts */
+  --steel:#e2e6e8; --steel-edge:#86939a;  /* hardware, steel: cool grey */
+  --red:#a8603b; --red-2:#a8603b;     /* rust: part letters, "All 4" notes, cut lines, provisional notes */
+  --green:#3a7d7e; --green-soft:#f5f2e9;  /* material list panel */
+  --hw:#3a7d7e;                       /* hard-to-find hardware panel */
+  --sel:#3a7d7e; --sel-soft:#dcebea;  /* current selection */
+  --bad:#a8432f; --bad-soft:#f6e1da; --warn:#a8603b; --warn-soft:#f8ead9; --ok:#3a7d7e; --ok-soft:#e6f0ef;
+  --f-sans:"Noto Sans","DejaVu Sans",Verdana,"Segoe UI",system-ui,sans-serif;
+  --f-title:var(--f-sans);
+  --f-num:var(--f-sans);
+  --f-body:var(--f-sans);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--desk:#1b1c1e;--desk-fg:#c9c4b8;color-scheme:dark}}
 :root[data-theme="dark"]{--desk:#1b1c1e;--desk-fg:#c9c4b8;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--desk);color:var(--ink);font:16px/1.45 var(--f-body);margin:0;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body{background:var(--desk);color:var(--ink);font:15px/1.5 var(--f-body);margin:0;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .stack{max-width:960px;margin:0 auto;display:grid;gap:28px}
-.sheet{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12),0 12px 32px -20px rgba(0,0,0,.5);padding:44px 52px 22px;min-width:0;display:flex;flex-direction:column}
+.sheet{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(30,40,46,.08),0 10px 28px -22px rgba(30,40,46,.45);border:1px solid var(--hair);padding:40px 48px 22px;min-width:0;display:flex;flex-direction:column}
 .inner{display:grid;gap:22px;min-width:0;flex:1}
-.sheet>h2{font:700 1.65rem/1 var(--f-sans);text-transform:uppercase;margin:0 0 18px;letter-spacing:0}
-.foot{margin-top:34px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:baseline;font:italic 400 .8rem/1.2 var(--f-sans);color:var(--ink)}
-.foot .l{font-style:italic}.foot .c{font-style:normal;font-size:.72rem}.foot .r{text-align:right;font-style:normal}
+.hd{margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--hair)}
+.hd.only{padding-bottom:10px}
+.crumb{font:700 .78rem/1.3 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--teal)}
+.crumb i{font-style:normal;padding:0 .45em;font-weight:400}
+.hd h2,.sheet>h2{font:700 clamp(1.6rem,3.4vw,2.15rem)/1.15 var(--f-sans);color:var(--ink);margin:8px 0 0;letter-spacing:-.005em;text-wrap:balance}
+.foot{margin-top:34px;padding-top:10px;border-top:1px solid var(--hair);display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:baseline;font:400 .74rem/1.2 var(--f-sans);color:var(--ink-2)}
+.foot .l{text-transform:uppercase;letter-spacing:.05em;font-weight:700;color:var(--teal)}.foot .c{font-style:normal;font-size:.72rem}.foot .r{text-align:right;font-style:normal}
 .sheet.even .foot .l{order:3;text-align:right}.sheet.even .foot .r{order:1;text-align:left}.sheet.even .foot .c{order:2}
-h3{font:700 1.05rem/1.15 var(--f-sans);margin:0;text-wrap:balance}
-h3 small{font-weight:300;font-style:italic;font-size:.85em;margin-left:.3em}
+h3{font:700 1.02rem/1.2 var(--f-sans);margin:0;text-wrap:balance;color:var(--ink)}
+h3 small{font-weight:400;font-size:.85em;margin-left:.3em;color:var(--ink-2)}
 p{margin:0}
 .fr{font-size:.62em;white-space:nowrap;letter-spacing:0}
 .fr sup{vertical-align:.55em;font-size:1em}.fr sub{vertical-align:0;font-size:1em}
 
 /* masthead */
-.mast .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start}
-.mark{font:800 2.5rem/.86 var(--f-sans);text-transform:uppercase;letter-spacing:-.01em;border-bottom:0}
-.mark span{display:block}
-.mark small{display:block;font:italic 400 .62rem/1.2 var(--f-sans);text-transform:none;letter-spacing:0;margin-top:5px}
-.mast .tt{text-align:right}
-.mast h1{font:700 clamp(1.9rem,4.6vw,2.6rem)/1.05 var(--f-title);color:var(--red);margin:0;text-wrap:balance}
-.mast .issue{font:700 1.05rem/1.3 var(--f-title);margin-top:4px}
-.pdfl{display:inline-block;margin-top:8px;font:italic 700 .95rem/1.2 var(--f-sans);color:var(--hw);text-underline-offset:3px}
-.pdfs{display:block;font:italic 300 .8rem/1.3 var(--f-sans);min-height:1.3em}
+.mast .top{padding-bottom:20px;border-bottom:1px solid var(--hair)}
+.mast h1{font:800 clamp(2rem,4.8vw,2.85rem)/1.1 var(--f-title);color:var(--ink);margin:10px 0 0;letter-spacing:-.01em;text-wrap:balance}
+.mast .stats{font:700 .95rem/1.4 var(--f-sans);color:var(--ink);margin-top:14px}
+.mast .stats i{font-style:normal;font-weight:400;color:var(--ink-2);padding:0 .55em}
+.mast .tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:12px}
+.pdfl{display:inline-block;font:600 .88rem/1.2 var(--f-sans);color:var(--teal);text-underline-offset:3px}
+.pdfs{display:block;font:400 .8rem/1.3 var(--f-sans);color:var(--ink-2);min-height:1.3em}
 /* while the PDF is being made, and when printing: letter-width pages, no screen controls */
 html.printing .stack{width:880px;max-width:none}
 html.printing .vbar,html.printing .stepbox,html.printing .hint,html.printing figcaption .zb,html.printing .pdfl,html.printing .pdfs,html.printing button.lk,html.printing [data-joint],html.printing .units{display:none!important}
@@ -62,23 +69,37 @@ html.printing .sheet{box-shadow:none}
   .vbar,.stepbox,.hint,figcaption .zb,.pdfl,.pdfs,button.lk,[data-joint],.units{display:none!important}
   figure,.ml,.hwbox,.callbox,tr{break-inside:avoid}
 }
-.mast .sub{font:italic 400 .95rem/1.35 var(--f-title);margin-top:4px;text-wrap:balance}
-.cols{columns:2 300px;column-gap:28px;font-size:.98rem;line-height:1.42}
-.cols p{margin:0 0 .5em;text-indent:1em;hyphens:auto}
-.cols p:first-child{text-indent:0}
-.cols p.lead .dc{float:left;font:400 4.1em/.8 var(--f-body);color:var(--red);padding:.06em .08em 0 0}
-.need{break-inside:avoid;margin:2px 0 12px;border:6px solid var(--green);background:var(--green-soft);padding:10px 14px 12px;font:400 .95rem/1.35 var(--f-sans)}
-.need h3{font:700 1.15rem/1 var(--f-sans);text-transform:uppercase;padding-bottom:6px;border-bottom:2px solid var(--green);margin-bottom:6px}
+.mast .sub{font:400 1rem/1.45 var(--f-title);color:var(--ink-2);margin-top:8px;text-wrap:pretty}
+/* a photo of the finished piece beside the title, when there is one; click to enlarge */
+.mast .top.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40%);gap:18px 36px;align-items:start}
+.mast .tt{min-width:0}
+.mast .photo{margin:4px 0 0}
+.mast .photo button{display:block;width:100%;padding:0;border:1px solid var(--hair);background:var(--paper);cursor:zoom-in}
+.mast .photo img,.mast .photo canvas{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.mast .photo [hidden]{display:none}
+.mast .photo figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px;font:700 .7rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.08em;color:var(--ink)}
+.mast .photo .phz{font-weight:400;text-transform:none;letter-spacing:0;font-size:.78rem;color:var(--ink-2)}
+.phbox{padding:0;border:0;background:transparent;max-width:96vw;max-height:94vh;cursor:zoom-out}
+.phbox::backdrop{background:rgba(20,26,30,.85)}
+.phbox img{display:block;max-width:96vw;max-height:94vh;object-fit:contain}
+@media (max-width:720px){.mast .top.ph{grid-template-columns:minmax(0,1fr)}}
+html.printing .mast .top.ph{grid-template-columns:minmax(0,1fr) minmax(0,40%)}html.printing .mast .photo .phz{display:none}
+@media print{.mast .top.ph{grid-template-columns:minmax(0,1fr) minmax(0,40%)}.mast .photo .phz{display:none}}
+.cols{columns:2 300px;column-gap:36px;font-size:.95rem;line-height:1.55}
+.cols p{margin:0 0 .75em;hyphens:auto}
+.cols p.lead{font-size:1.02rem}
+.need{break-inside:avoid;margin:2px 0 14px;border:1px solid var(--hair);border-top:2px solid var(--teal);background:var(--green-soft);padding:12px 16px 14px;font:400 .9rem/1.45 var(--f-sans)}
+.need h3{font:700 .8rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--teal);padding-bottom:8px;border-bottom:1px solid var(--hair);margin-bottom:8px}
 .need dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 10px;margin:0 0 6px}
 .need dt{font-weight:700}.need dd{margin:0}
 .need ul{margin:0;padding-left:1.05em}
-.basis{break-inside:avoid;margin:2px 0 12px;border:2px solid var(--ink);padding:10px 14px 12px;font:400 .95rem/1.35 var(--f-sans)}
-.basis h3{font:700 1.15rem/1 var(--f-sans);text-transform:uppercase;padding-bottom:6px;border-bottom:2px solid var(--ink);margin-bottom:6px}
-.basis h4{font:700 .8rem/1 var(--f-sans);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 4px}
+.basis{break-inside:avoid;margin:2px 0 14px;border:1px solid var(--hair);border-top:2px solid var(--teal);padding:12px 16px 14px;font:400 .9rem/1.45 var(--f-sans)}
+.basis h3{font:700 .8rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--teal);padding-bottom:8px;border-bottom:1px solid var(--hair);margin-bottom:8px}
+.basis h4{font:700 .74rem/1 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin:10px 0 5px}
 .basis ul{margin:0;padding:0;list-style:none}
 .basis li{margin:0 0 4px}
 .basis .src{display:inline-block;font:700 .68rem/1.5 var(--f-sans);text-transform:uppercase;letter-spacing:.04em;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-right:2px;vertical-align:1px;white-space:nowrap}
-.basis .src.photo{color:var(--red)}
+.basis .src{color:var(--teal)}.basis .src.photo,.basis .src.estimate{color:var(--red-2)}.basis li:has(.src.photo),.basis li:has(.src.estimate){color:var(--red-2)}
 .basis .note{color:var(--ink-2)}
 
 /* 3D viewer: the hero illustration */
@@ -86,13 +107,13 @@ html.printing .sheet{box-shadow:none}
 .viewer canvas{display:block;width:100%;height:clamp(340px,64vh,660px);touch-action:none;cursor:grab}
 .viewer canvas:active{cursor:grabbing}
 .viewer svg.ov{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
-.ov .co circle{fill:#fff;stroke:var(--ink);stroke-width:1.1}
+.ov .co circle{fill:#fff;stroke:var(--ink);stroke-width:.9}
 .ov .co text{font:400 13px var(--f-num);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
 .ov .co line{stroke:var(--ink);stroke-width:.8}
 .ov .co.hi circle{fill:var(--sel);stroke:var(--sel)}.ov .co.hi text{fill:#fff}
 .ov .co.dim{opacity:.18}
 .ov .co circle.ltr{fill:#fff;stroke:var(--red-2)}.ov .co text.ltr{fill:var(--red-2);font-weight:700}
-.vcap{position:absolute;right:10px;bottom:8px;font:italic 700 1rem/1 var(--f-sans);pointer-events:none}
+.vcap{position:absolute;right:10px;bottom:8px;font:700 .78rem/1 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);pointer-events:none}
 figure.mlx{position:relative;margin:0 0 -14px;z-index:0}
 figure.mlx img{display:block;width:100%;height:auto}
 figure.mlx svg.ov{position:absolute;inset:0;width:100%;height:100%}
@@ -100,16 +121,16 @@ figure.mlx .vcap{bottom:26px;right:4px;padding:0}
 figure.mlx .co{cursor:pointer;pointer-events:auto}
 figure.mlx .co.hi circle:last-of-type,figure.mlx .co.hv circle:last-of-type{fill:var(--sel);stroke:var(--sel)}figure.mlx .co.hi text,figure.mlx .co.hv text{fill:#fff}
 .ml{position:relative;z-index:1}
-.vbar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:8px 8px 0;border-top:1px solid var(--hair);font:400 .85rem/1 var(--f-sans)}
+.vbar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 8px 0;border-top:1px solid var(--hair);font:400 .82rem/1 var(--f-sans)}
 .vbar .grp{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.vbar label{font-weight:700;font-style:italic;color:var(--ink)}
-button.b{font:400 .82rem/1 var(--f-sans);color:var(--ink);background:#fff;border:1px solid var(--ink);padding:5px 8px;cursor:pointer;border-radius:0}
+.vbar label{font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--teal)}
+button.b{font:400 .8rem/1 var(--f-sans);color:var(--ink);background:#fff;border:1px solid #c3cacf;padding:6px 9px;cursor:pointer;border-radius:3px}
 button.b:hover{background:var(--sel-soft)}
-button.b[aria-pressed="true"]{background:var(--ink);color:#fff}
+button.b[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
 button.b:focus-visible,input:focus-visible,tr:focus-visible,.svgw:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
 input[type=range]{accent-color:var(--ink);width:150px}
-.hint{position:absolute;left:10px;top:8px;font:italic 300 .8rem/1.2 var(--f-sans);color:var(--ink-2);pointer-events:none}
-.tip{position:absolute;pointer-events:none;background:var(--hw);color:#fff;font:400 .85rem/1.3 var(--f-sans);padding:5px 8px;max-width:260px;transform:translate(12px,12px)}
+.hint{position:absolute;left:10px;top:8px;font:400 .76rem/1.2 var(--f-sans);color:var(--ink-2);pointer-events:none}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:3px;font:400 .85rem/1.3 var(--f-sans);padding:5px 8px;max-width:260px;transform:translate(12px,12px)}
 .tip b{font-weight:700}
 .stepbox{display:none;padding:10px 8px 0;font:400 .95rem/1.35 var(--f-sans)}
 .stepbox.on{display:block}
@@ -117,141 +138,187 @@ input[type=range]{accent-color:var(--ink);width:150px}
 .nogl{padding:40px 16px;text-align:center;font-family:var(--f-sans);color:var(--ink-2)}
 
 /* material list: the green box */
-.ml{border:6px solid var(--green);background:var(--green-soft);padding:12px 18px 14px;min-width:0}
-.ml>h2{font:700 1.65rem/1 var(--f-sans);text-transform:uppercase;margin:0;padding-bottom:7px;border-bottom:2px solid var(--green)}
+.ml{border:1px solid var(--hair);border-top:2px solid var(--teal);background:var(--green-soft);padding:14px 18px 16px;min-width:0}
+.ml>h2{font:700 .82rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin:0;padding-bottom:8px;border-bottom:1px solid var(--hair)}
 .ml .mcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:6px}
 .tw{overflow-x:auto;min-width:0}
-.dbk{break-inside:avoid;margin:6px 0 22px}.dbk h3{font:700 1.05rem/1.2 var(--f-sans);border-bottom:2px solid var(--ink);padding-bottom:4px;margin:0 0 8px}.dbg{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px;align-items:start}.dbg figure{margin:0}.dbx{width:100%;height:auto;display:block}.dbg th{text-align:left;white-space:nowrap;vertical-align:top;padding-right:10px}@media (max-width:700px){.dbg{grid-template-columns:1fr}}
-table{border-collapse:collapse;width:100%;font:400 .95rem/1.25 var(--f-sans);font-variant-numeric:tabular-nums}
-th{font-weight:700;text-align:left;padding:5px 4px 2px;white-space:nowrap;vertical-align:bottom}
-td{padding:3px 4px 2px;border-bottom:1px solid var(--rule);vertical-align:top}
+.dbk{break-inside:avoid;margin:6px 0 26px}.dbk h3{font:700 .82rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);border-bottom:1px solid var(--hair);padding-bottom:6px;margin:0 0 10px}.dbx text{font-family:var(--f-sans)}.dbg{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px;align-items:start}.dbg figure{margin:0}.dbx{width:100%;height:auto;display:block}.dbg th{text-align:left;white-space:nowrap;vertical-align:top;padding-right:10px}@media (max-width:700px){.dbg{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font:400 .88rem/1.35 var(--f-sans);font-variant-numeric:tabular-nums}
+th{font-weight:700;text-align:left;padding:6px 4px 3px;white-space:nowrap;vertical-align:bottom}
+td{padding:4px 4px 3px;border-bottom:1px solid var(--rule);vertical-align:top}
 .ml th.d,.ml td.d{text-align:left;padding-left:10px}
 td.d{white-space:nowrap}
 td .n{font-weight:700;margin-right:.3em}
-.note{font:italic 300 .85rem/1.3 var(--f-sans);color:var(--ink)}
+.note{font:400 .8rem/1.4 var(--f-sans);color:var(--ink-2)}
 tbody tr[data-part]{cursor:pointer}
 tbody tr[data-part]:hover,tbody tr.hi{background:var(--sel-soft)}
-.chip{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;font:400 .78rem/1 var(--f-num);border:1px solid var(--ink);border-radius:999px;padding:0 4px;margin:1px 2px;cursor:pointer;background:#fff;color:var(--ink);vertical-align:.08em}
+.chip{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;font:400 .74rem/1 var(--f-num);border:1px solid var(--steel-edge);border-radius:999px;padding:0 4px;margin:1px 2px;cursor:pointer;background:#fff;color:var(--ink);vertical-align:.08em}
 .chip:hover{background:var(--sel-soft)}
 .mlnote{margin-top:6px}
 
 /* hard-to-find hardware: the blue box */
-.hwbox{background:var(--hw);color:#fff;padding:14px 18px 12px;font:italic 700 .98rem/1.32 var(--f-sans);min-width:0}
-.hwbox h3{font:italic 700 1.45rem/1.1 var(--f-sans);margin:0 0 6px}
+.hwbox{background:var(--teal-soft);color:var(--ink);border-top:2px solid var(--teal);padding:14px 18px 12px;font:400 .9rem/1.45 var(--f-sans);min-width:0}
+.hwbox h3{font:700 .82rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin:0 0 8px}
 .hwbox ul{list-style:none;margin:0;padding:0}
 .hwbox li .row{display:flex;align-items:baseline;gap:4px}
 .hwbox li .it{flex:0 1 auto;min-width:0}
-.hwbox li .ld{flex:1 1 0;min-width:12px;border-bottom:2px dotted rgba(255,255,255,.85);transform:translateY(-.25em)}
+.hwbox li .ld{flex:1 1 0;min-width:12px;border-bottom:1px dotted var(--steel-edge);transform:translateY(-.25em)}
+.hwbox li .src{font-weight:700}
 .hwbox li .src{flex:0 0 auto;white-space:nowrap}
-.hwbox .hn{display:block;font-weight:300;font-size:.85rem;margin:-1px 0 3px}
-.hwbox .foot2{margin-top:8px;text-align:center;font-weight:300}
+.hwbox .hn{display:block;font-size:.8rem;color:var(--ink-2);margin:-1px 0 4px}
+.hwbox .foot2{margin-top:8px;text-align:center;color:var(--ink-2)}
 .hwbox [data-part]{cursor:pointer}
-.hwbox li.hi{outline:1px solid #fff}
+.hwbox li.hi{outline:1px solid var(--teal)}
 
-/* drawings: titled in bold italic, view name in light italic, no frames */
+/* drawings: titled in bold caps, a slash, then the view in grey; no frames */
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px 34px;align-items:start}
 figure{margin:0;display:flex;flex-direction:column;min-width:0;background:var(--paper);position:relative}
 figure.wide{grid-column:1/-1}
 figure .svgw{position:relative;overflow:hidden;touch-action:none;cursor:grab;aspect-ratio:var(--ar,4/3);max-width:100%}
 figure svg.dw{display:block;width:100%;height:100%}
 figcaption{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:0 0 4px}
-figcaption .ft{font:italic 700 1rem/1.1 var(--f-sans)}
-figcaption .ft small{display:block;font-weight:300;font-size:.8rem;margin-top:1px}
+figcaption .ft{font:700 .8rem/1.35 var(--f-sans);text-transform:uppercase;letter-spacing:.05em;color:var(--ink)}
+figcaption .ft small{display:inline;font-weight:400;font-size:.95em;text-transform:none;letter-spacing:0;color:var(--ink-2)}
+figcaption .ft small::before{content:"/";padding:0 .45em;color:var(--ink-2)}
 figcaption .zb{display:flex;gap:2px;opacity:.35;transition:opacity .15s}
 figure:hover figcaption .zb,figure:focus-within figcaption .zb{opacity:1}
-figcaption .zb button{font:400 .8rem/1 var(--f-sans);width:22px;height:20px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;padding:0}
+figcaption .zb button{font:400 .8rem/1 var(--f-sans);width:22px;height:20px;border:1px solid #c3cacf;border-radius:3px;background:#fff;color:var(--ink);cursor:pointer;padding:0}
 figcaption .zb button:hover{background:var(--sel-soft)}
 figure:fullscreen{background:#fff;padding:16px}figure:fullscreen .svgw{aspect-ratio:auto;flex:1}
 svg.dw .face{fill:var(--part);stroke:none}
 svg.dw .face.hw{fill:var(--steel)}
-svg.dw .edge{stroke:var(--ink);stroke-width:1;fill:none;vector-effect:non-scaling-stroke;stroke-linecap:square}
+svg.dw .edge{stroke:var(--part-edge);stroke-width:1.1;fill:none;vector-effect:non-scaling-stroke;stroke-linecap:square}
 svg.dw g.hi .face{fill:var(--sel-soft)} svg.dw g.hi .edge{stroke:var(--sel);stroke-width:1.6}
-svg.dw .dim line,svg.dw .dim path{stroke:var(--ink);stroke-width:.6;vector-effect:non-scaling-stroke;fill:none}
+svg.dw .dim line,svg.dw .dim path{stroke:var(--ink);stroke-width:.55;vector-effect:non-scaling-stroke;fill:none}
 svg.dw .dim polygon{fill:var(--ink)}
 svg.dw .dim text{font-family:var(--f-sans);font-weight:400;fill:var(--ink)}
 svg.dw .dim rect{fill:var(--paper)}
-svg.dw .lbl{font-family:var(--f-sans);font-weight:300;font-style:italic;fill:var(--ink)}
+svg.dw .lbl{font-family:var(--f-sans);font-weight:400;fill:var(--ink)}
 svg.dw .dtx{font-family:var(--f-sans);font-weight:400;fill:var(--ink)}
 svg.dw .red{font-family:var(--f-sans);font-weight:700;fill:var(--red-2)}
-svg.dw .callout circle{fill:#fff;stroke:var(--ink);vector-effect:non-scaling-stroke;stroke-width:.9}
+svg.dw .callout circle{fill:#fff;stroke:var(--ink);vector-effect:non-scaling-stroke;stroke-width:.75}
 svg.dw .callout text{font-family:var(--f-num);font-weight:400;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
-svg.dw .callout line{stroke:var(--ink);stroke-width:.7;vector-effect:non-scaling-stroke}
+svg.dw .callout line{stroke:var(--ink);stroke-width:.6;vector-effect:non-scaling-stroke}
 svg.dw g.hi .callout circle,svg.dw g.hi>.callout circle{fill:var(--sel)}svg.dw g.hi .callout text{fill:#fff}
-svg.dw .det-wood{fill:var(--part);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
-svg.dw .det-end{fill:#f6d3b0;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+svg.dw .det-wood{fill:var(--part);stroke:var(--part-edge);stroke-width:1;vector-effect:non-scaling-stroke}
+svg.dw .det-end{fill:var(--part-2);stroke:var(--part-edge);stroke-width:1;vector-effect:non-scaling-stroke}
 svg.dw .det-none{fill:#fff;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
-svg.dw .det-steel{fill:var(--steel);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+svg.dw .det-steel{fill:var(--steel);stroke:var(--steel-edge);stroke-width:1;vector-effect:non-scaling-stroke}
 svg.dw .thin{stroke:var(--ink);stroke-width:.6;vector-effect:non-scaling-stroke;fill:none}
 svg.dw .dash{stroke-dasharray:5 3}
-svg.dw .board{fill:#fff;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
-svg.dw .piece{fill:var(--part);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+svg.dw .board{fill:#fff;stroke:var(--steel-edge);stroke-width:1;vector-effect:non-scaling-stroke}
+svg.dw .piece{fill:var(--part);stroke:var(--part-edge);stroke-width:1;vector-effect:non-scaling-stroke}
 svg.dw g.hi .piece{fill:var(--sel-soft);stroke:var(--sel)}
 
 /* joinery, steps and review */
-.plain th{border-bottom:2px solid var(--ink)}
+.plain th{border-bottom:1px solid var(--rule)}.plain thead th{border-bottom-color:var(--ink)}
 .plain td.n{font-weight:700;width:2.6em}
-.steps{columns:2 300px;column-gap:28px;font-size:.98rem;line-height:1.42}
+.steps{columns:2 300px;column-gap:36px;font-size:.93rem;line-height:1.55}
 .steps p{margin:0 0 .65em;hyphens:auto}
-.steps p b{font:700 1rem/1 var(--f-sans)}
-.steps button.lk{font:italic 400 .85rem/1 var(--f-sans);background:none;border:0;padding:0 0 0 .25em;color:var(--hw);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
-.callbox{border:1px solid var(--ink);padding:10px 14px;break-inside:avoid}
+.steps p b{font:700 .95rem/1 var(--f-sans);color:var(--ink)}
+.steps button.lk{font:600 .8rem/1 var(--f-sans);background:none;border:0;padding:0 0 0 .25em;color:var(--teal);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.callbox{border:1px solid var(--hair);border-top:2px solid var(--teal);padding:12px 16px;break-inside:avoid}
 .callbox h3{margin-bottom:4px}
-.verdict{display:inline-block;font:700 .72rem/1 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;padding:3px 6px;border:1px solid currentColor;vertical-align:.1em}
+.verdict{display:inline-block;font:700 .68rem/1 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;padding:3px 6px;border:1px solid currentColor;border-radius:3px;vertical-align:.1em}
 .v-pass{color:var(--ok);background:var(--ok-soft)}.v-fixed{color:var(--hw);background:var(--sel-soft)}.v-flag,.v-warn{color:var(--warn);background:var(--warn-soft)}.v-fail,.v-error{color:var(--bad);background:var(--bad-soft)}
-.checks{display:grid;gap:5px;margin:0;padding:0;list-style:none;font:400 .95rem/1.3 var(--f-sans)}
+.checks{display:grid;gap:6px;margin:0;padding:0;list-style:none;font:400 .88rem/1.4 var(--f-sans)}
 .checks li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;align-items:start}
 .rev{display:grid;gap:12px}
-.rev+.rev{border-top:2px solid var(--ink);padding-top:16px}
+.rev+.rev{border-top:1px solid var(--hair);padding-top:18px}
 .rev table td:first-child{min-width:9em}
 .inner>*,.rev>*,.callbox>*{min-width:0}
 @media (max-width:720px){
   .sheet{padding:22px 16px 14px}
   .mast .top{grid-template-columns:minmax(0,1fr)}.mast .tt{text-align:left}
-  .mark{font-size:2rem}
   .ml{padding:10px 10px 12px;border-width:4px}.ml .mcols{grid-template-columns:minmax(0,1fr)}
   .foot{grid-template-columns:1fr auto;}.foot .c{display:none}
   .viewer{margin:16px 0 0}
 }
+/* phones: the sheet runs nearly edge to edge, and a review's check table reads as one card per check */
+@media (max-width:520px){
+  body{padding-block:10px 40px;padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px))}
+  .stack{gap:14px}
+  .sheet{padding:18px 12px 12px}
+  .rev .tw{overflow:visible}
+  .rev table.plain,.rev table.plain tbody{display:block}
+  .rev table.plain thead{display:none}
+  .rev table.plain tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--hair)}
+  .rev table.plain td{display:block;padding:0;border:0;min-width:0!important}
+  .rev table.plain td:first-child{font-weight:600}
+  .rev table.plain td:nth-child(2){grid-column:1/-1;grid-row:2}
+  .rev table.plain td:nth-child(3){grid-column:2;grid-row:1;justify-self:end}
+  /* joinery and finishing: number, name and button on one line, the rest under the name */
+  .jtab,.jtab tbody,.ftab,.ftab tbody{display:block}.jtab thead,.ftab thead{display:none}
+  .jtab tr,.ftab tr{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:3px 8px;padding:8px 0;border-bottom:1px solid var(--hair)}
+  .jtab td,.ftab td{display:block;padding:0;border:0;width:auto}
+  .jtab td:nth-child(3),.jtab td:nth-child(4),.ftab td:nth-child(3),.ftab td:nth-child(4){grid-column:2/-1}
+  .jtab td:nth-child(5){grid-column:3;grid-row:1}.ftab td:nth-child(5){grid-column:2/-1}
+  .ftab td:nth-child(3):not(:empty)::before{content:"Product: ";color:var(--ink-2)}
+  .ftab td:nth-child(5):not(:empty)::before{content:"Dry ";color:var(--ink-2)}
+  /* shop cut list: ticks, part and count on one line, rough and finished sizes under the part */
+  .cl,.cl tbody{display:block}.cl thead{display:none}
+  .cl tr{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:2px 8px;align-items:start;padding:7px 0;border-bottom:1px solid var(--hair)}
+  .cl tr.grp{display:block;border-bottom:0;padding:0}.cl tr.grp th{display:block}
+  .cl td{display:block;padding:0;border:0;white-space:normal}.cl td.nm{min-width:0}
+  .cl td:nth-child(4)::before{content:"× ";color:var(--ink-2)}
+  .cl td.d{grid-column:3/-1}
+  .cl td.rough::before{content:"Rough ";color:var(--ink-2)}.cl td.rough.na{display:none}
+  .cl td.d:not(.rough)::before{content:"Finished ";color:var(--ink-2)}
+}
 /* shop cut list, shopping list, patterns, shop aids, finishing, "don't" panels */
 .ck{width:1.05em;height:1.05em;accent-color:var(--green);margin:0;vertical-align:-.15em}
 .cl td,.cl th{white-space:nowrap}.cl td.nm{white-space:normal;min-width:10em}
-.cl tr.grp th{padding-top:12px;border-bottom:2px solid var(--ink);font-size:.9rem}
+.cl tr.grp th{padding-top:14px;border-bottom:1px solid var(--ink);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--teal)}
 .cl tr.done td{color:var(--ink-2)}.cl tr.done td.nm{text-decoration:line-through;text-decoration-thickness:1px}
 .cl .rough{color:var(--ink-2)}
-.shop{border:6px solid var(--green);background:var(--green-soft);padding:10px 16px 12px;font:400 .98rem/1.4 var(--f-sans)}
-.shop h3{font:700 1.15rem/1 var(--f-sans);text-transform:uppercase;padding-bottom:6px;border-bottom:2px solid var(--green);margin-bottom:6px}
+.shop{border:1px solid var(--hair);border-top:2px solid var(--teal);background:var(--green-soft);padding:12px 16px 14px;font:400 .9rem/1.45 var(--f-sans)}
+.shop h3{font:700 .8rem/1.2 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--teal);padding-bottom:8px;border-bottom:1px solid var(--hair);margin-bottom:8px}
 .shop ul{margin:0;padding-left:1.1em;columns:2 260px;column-gap:24px}.shop li{break-inside:avoid}
-.shop .drawn{font-weight:300;font-style:italic}
-.lgd{display:flex;flex-wrap:wrap;gap:4px 18px;font:italic 300 .85rem/1.3 var(--f-sans)}
+.shop .drawn{color:var(--ink-2)}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 18px;font:400 .8rem/1.4 var(--f-sans);color:var(--ink-2)}
 .lgd .r{color:var(--red-2);font-style:normal;font-weight:700}
 svg.dw .cutl{stroke:var(--red-2);stroke-width:1.4;stroke-dasharray:7 3;vector-effect:non-scaling-stroke;fill:none}
 svg.dw .cutl.first{stroke-width:2.2;stroke-dasharray:none}
 svg.dw .cutn{font-family:var(--f-sans);font-weight:700;fill:var(--red-2)}
-svg.dw .gr{stroke:var(--ink-2);stroke-width:.7;vector-effect:non-scaling-stroke;fill:none}
-svg.dw .grh{fill:var(--ink-2)}
+svg.dw .pdim{font-family:var(--f-num);font-weight:600;fill:var(--ink)}svg.dw .pdim--name{font-weight:700}
+svg.dw .gr{stroke:var(--steel-edge);stroke-width:.7;vector-effect:non-scaling-stroke;fill:none}
+svg.dw .grh{fill:var(--steel-edge)}
 svg.dw .face.sec{fill:url(#sechatch)}
 /* joint details: shaded faces by direction, cut faces darker, a missing mortise in red */
 svg.dw .jdf{stroke-width:.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-svg.dw .jdf2{fill:#fbe3cb;stroke:#fbe3cb} svg.dw .jdf0{fill:#f2d3bc;stroke:#f2d3bc} svg.dw .jdf1{fill:#e6bf9f;stroke:#e6bf9f}
-svg.dw .jdf.in{fill:#a9764f;stroke:#a9764f}
+svg.dw .jdf2{fill:#f8ebcf;stroke:#f8ebcf} svg.dw .jdf0{fill:#efd8ae;stroke:#efd8ae} svg.dw .jdf1{fill:#e1c08b;stroke:#e1c08b}
+svg.dw .jdf.in{fill:#b98b48;stroke:#b98b48}
 svg.dw .hw .jdf{fill:var(--steel);stroke:var(--steel)}
-svg.dw .jde{stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linecap:round}
+svg.dw .jde{stroke:var(--part-edge);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linecap:round}
+svg.dw .jdbrk{fill:none;stroke-linejoin:miter}
+svg.dw .jdpl{font-family:var(--f-sans);font-weight:400;fill:var(--ink);font-style:italic}
+figure.jd .jdt.hasloc{display:grid;grid-template-columns:minmax(0,1fr) min(30%,140px);column-gap:12px;align-items:start}
+figure.jd .jdt.hasloc>*{grid-column:1}
+figure.jd .jdloc{grid-column:2!important;grid-row:1/span 4;border:1px solid var(--rule,#ccc);border-radius:3px;padding:3px;background:#fff;font:400 .7rem/1.2 var(--f-sans);color:var(--ink-2);text-align:center}
+figure.jd .jdbn{font-size:.78rem;color:var(--ink-2)}
+figure.jd .jdloc svg{display:block;width:100%;height:auto}
+figure.jd .jdloc .lf{stroke:var(--part-edge);stroke-width:.4;vector-effect:non-scaling-stroke;stroke-linejoin:round} figure.jd .jdloc .lf2{fill:#f8ebcf} figure.jd .jdloc .lf0{fill:#efd8ae} figure.jd .jdloc .lf1{fill:#e1c08b}
+figure.jd .jdloc .lw{fill:none;stroke:var(--sel,#2c5f8f);stroke-width:1.6;vector-effect:non-scaling-stroke}
 svg.dw .jdm{stroke:var(--red-2);stroke-width:1.8;stroke-dasharray:6 3;vector-effect:non-scaling-stroke;fill:none}
 svg.dw .jdb{fill:#fff;stroke:var(--ink);stroke-width:.8;vector-effect:non-scaling-stroke}
-svg.dw .jdl line{stroke:var(--ink);stroke-width:.6;vector-effect:non-scaling-stroke}
+svg.dw .jdl line{stroke:var(--ink);stroke-width:.55;vector-effect:non-scaling-stroke}
 svg.dw .jdl circle{fill:var(--ink)}
 svg.dw .jdl text{font-family:var(--f-sans);font-weight:400;fill:var(--ink)}
 svg.dw .jdl.bad line{stroke:var(--red-2)} svg.dw .jdl.bad circle,svg.dw .jdl.bad text{fill:var(--red-2);font-weight:700}
-figure.jd .jdt{font:400 .86rem/1.35 var(--f-sans);margin-top:6px}
+figure.jd .jdt{font:400 .84rem/1.4 var(--f-sans);margin-top:8px}
 figure.jd .jdt th{text-align:left;font-weight:700;padding-right:10px;white-space:nowrap;vertical-align:top}
 figure.jd .jdt p.note{margin:.4em 0 0}
+figure.jd.jd-twin{break-inside:avoid}figure.jd.jd-twin .twin{margin:.2em 0 .5em;font-style:italic}
+details.fold{margin:.5em 0}details.fold>summary{cursor:pointer;font-weight:600;padding:.25em 0}details.fold>summary small{font-weight:400;opacity:.75}
+.revsum{font-size:1.05rem;margin:.2em 0 .8em}
+.more-like{font-weight:400;opacity:.8}
 .jdx{color:var(--red-2);font-weight:700}
 figure.jd-bad figcaption .ft{color:var(--red-2)}
-svg.dw .cpl{stroke:var(--ink);stroke-width:2;stroke-dasharray:14 3 3 3;vector-effect:non-scaling-stroke;fill:none}
-svg.dw .cpa{fill:var(--ink)}
-svg.dw .stick{fill:var(--part);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+svg.dw .cpl{stroke:var(--teal);stroke-width:1.6;stroke-dasharray:14 3 3 3;vector-effect:non-scaling-stroke;fill:none}
+svg.dw .cpa{fill:var(--teal)}
+svg.dw .stick{fill:var(--part);stroke:var(--part-edge);stroke-width:1;vector-effect:non-scaling-stroke}
 svg.dw .tick{stroke:var(--ink);stroke-width:.9;vector-effect:non-scaling-stroke}
-svg.dw .hwk{fill:var(--steel);stroke:var(--ink);stroke-width:.8;vector-effect:non-scaling-stroke}
+svg.dw .hwk{fill:var(--steel);stroke:var(--steel-edge);stroke-width:.8;vector-effect:non-scaling-stroke}
 svg.dw .hwk.wood{fill:var(--part)}
 svg.dw .thr{stroke:var(--ink);stroke-width:.5;vector-effect:non-scaling-stroke;fill:none}
 svg.dw .chk{fill:none;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
@@ -259,18 +326,19 @@ svg.dw .nox{stroke:var(--red-2);stroke-width:3;vector-effect:non-scaling-stroke;
 figure[data-fullsize] .svgw{max-width:min(100%,calc(var(--win) * 1in))}
 figure.actual{overflow-x:auto}figure.actual .svgw{aspect-ratio:auto;max-width:none;width:calc(var(--win) * 1in);height:calc(var(--hin) * 1in)}
 figcaption .zb button.one{width:auto;padding:0 4px}
-.fsnote{font:italic 300 .85rem/1.3 var(--f-sans);margin-top:4px}
+.fsnote{font:400 .8rem/1.4 var(--f-sans);color:var(--ink-2);margin-top:4px}
 .jig{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px 28px;align-items:start}
-.jig+.jig{border-top:2px solid var(--ink);padding-top:20px}
+.jig+.jig{border-top:1px solid var(--hair);padding-top:20px}
 .jig .jt{display:grid;gap:8px;font-size:.98rem}
 @media (max-width:720px){.jig{grid-template-columns:minmax(0,1fr)}}
-.dont{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;border:2px solid var(--red-2);padding:8px 10px;margin:4px 0 .8em;break-inside:avoid;font:400 .92rem/1.35 var(--f-sans)}
+.dont{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;border:1px solid var(--red-2);border-left-width:3px;padding:8px 10px;margin:4px 0 .8em;break-inside:avoid;font:400 .92rem/1.35 var(--f-sans)}
 .dont .x{font:800 1.5rem/1 var(--f-sans);color:var(--red-2)}
 .dont b{color:var(--red-2);text-transform:uppercase;letter-spacing:.04em}
 .dont figure{grid-column:1/-1}
-.units{display:inline-flex;gap:0;margin-left:10px;vertical-align:.1em}
-.units button{font:400 .78rem/1 var(--f-sans);border:1px solid var(--ink);background:#fff;color:var(--ink);padding:3px 6px;cursor:pointer}
-.units button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.units{display:inline-flex;gap:0;vertical-align:.1em}
+.units button{font:400 .76rem/1 var(--f-sans);border:1px solid #c3cacf;background:#fff;color:var(--ink);padding:4px 7px;cursor:pointer}
+.units button:first-child{border-radius:3px 0 0 3px}.units button:last-child{border-radius:0 3px 3px 0}
+.units button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
 .mmu{font-size:.8em}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -303,49 +371,80 @@ figcaption .zb button.one{width:auto;padding:0 4px}
 
   // running footer, as on every page of the magazine supplement: publication left, line centre, folio right
   const foot = () => '<div class="foot"><span class="l">' + esc(meta.series || 'Shop Plan') + (meta.date ? '&ensp;' + esc(meta.date) : '') + '</span><span class="c">' + esc(meta.title || '') + (meta.rev ? ' · Rev ' + esc(meta.rev) : '') + '</span><span class="r pg"></span></div>';
+  // every sheet opens the way a design review does: a teal breadcrumb (plan / revision), the sheet's
+  // name as a large slate title and a hairline rule; sheets that title their own box keep the breadcrumb only
+  const crumb = tail => '<div class="crumb">' + esc(meta.title || 'Shop Plan') + (tail ? '<i>/</i>' + esc(tail) : '') + '</div>';
   function sheet(title, html, head) {
-    const el = T('<section class="sheet">' + (title && head !== false ? '<h2>' + esc(title) + '</h2>' : '') + '<div class="inner">' + html + '</div>' + foot() + '</section>');
+    const hd = title && head !== false ? '<header class="hd">' + crumb(meta.rev ? 'Rev ' + meta.rev : '') + '<h2>' + esc(title) + '</h2></header>' : '<header class="hd only">' + crumb(title) + '</header>';
+    const el = T('<section class="sheet">' + hd + '<div class="inner">' + html + '</div>' + foot() + '</section>');
     el.setAttribute('aria-label', title);
     sheets.push(el); app.appendChild(el); return el;
   }
 
   // what to buy, in store units, worked out from the cutting diagrams so it never drifts from the parts
   const BUY = C.buyList(M, P).sort((a, b) => (a.kind > b.kind ? 1 : -1) || ((a.material || '') > (b.material || '') ? 1 : -1) || b.t - a.t);
-  const buyLine = b => '<b>' + b.buy + ' –</b> ' + esc(b.name);
+  const buyLine = b => '<b>' + esc(b.qty || b.buy) + ' –</b> ' + esc(b.name);
   const TOOLS = meta.toolkit === false ? [] : C.toolsFor(M, P).concat(Array.isArray(meta.toolkit) ? meta.toolkit : []);
   // ---- masthead + overview: wordmark, red title, the exploded view as the lead illustration, two-column intro ----
   const ov = meta.overall || {};
-  const words = String(meta.series || 'Shop Plan').split(' ');
-  const mark = '<div class="mark" aria-hidden="true"><span>' + esc(words[0]) + '</span>' + (words.length > 1 ? '<span>' + esc(words.slice(1).join(' ')) + '</span>' : '') + '<small>' + (meta.plan_no ? 'Plan No. ' + esc(meta.plan_no) : '') + (meta.rev ? (meta.plan_no ? ' · ' : '') + 'Rev ' + esc(meta.rev) : '') + '</small></div>';
+  const mastCrumb = '<div class="crumb">' + [esc(meta.series || 'Shop Plan'), meta.plan_no ? 'Plan No. ' + esc(meta.plan_no) : '', meta.rev ? 'Rev ' + esc(meta.rev) : ''].filter(Boolean).join('<i>/</i>') + '</div>';
   const glance = [['Overall', ov.w ? F(C.parseLen(ov.w)) + ' W x ' + F(C.parseLen(ov.d)) + ' D x ' + F(C.parseLen(ov.h)) + ' H' : ''], ['Wood', esc(meta.wood || '')], ['Skill', esc(meta.skill || '')], ['Shop time', esc(meta.time || '')]].filter(r => r[1]);
-  const need = '<div class="need"><h3>What You’ll Need</h3><dl>' + glance.map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join('') + '</dl><ul>' + BUY.map(buyLine).concat((meta.needs || []).map(rich)).map(n => '<li>' + n + '</li>').join('') + '</ul>' + (TOOLS.length ? '<p style="margin-top:6px;text-indent:0"><b>Tools:</b> ' + TOOLS.map(esc).join('; ') + '.</p>' : '') + '</div>';
+  const need = '<div class="need"><h3>What You’ll Need</h3><dl>' + glance.map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join('') + '</dl><ul>' + (meta.needs || []).map(rich).map(n => '<li>' + n + '</li>').join('') + '<li class="tolist">Lumber and hardware to buy are in the Shopping List on the Shop Cut List sheet.</li></ul>' + (TOOLS.length && !(meta.needs || []).length ? '<p style="margin-top:6px;text-indent:0"><b>Tools:</b> ' + TOOLS.map(esc).join('; ') + '.</p>' : '') + '</div>';
   // where the governing sizes came from (meta.basis) and what changed from the builder's reference (meta.changed)
-  const FROM = { you: 'Your words', reference: 'Your reference', photo: 'Estimated from photo', choice: 'Our choice' };
+  const FROM = { you: 'Your words', reference: 'Your reference', photo: 'Estimated from photo', choice: 'Our choice', estimate: 'Guessed: please measure' };
   const basisLine = b => '<li><span class="src ' + esc(b.from) + '">' + (FROM[b.from] || esc(b.from)) + '</span> ' + rich(b.what) + (b.note ? ' <span class="note">' + rich(b.note) + '</span>' : '') + '</li>';
   const changedLine = c => '<li>' + rich(c.what) + (c.why ? ' <span class="note">' + rich(c.why) + '</span>' : '') + '</li>';
   const basis = (meta.basis || []).length || (meta.changed || []).length ? '<div class="basis"><h3>Where the Sizes Come From</h3>' +
     ((meta.basis || []).length ? '<ul>' + meta.basis.map(basisLine).join('') + '</ul>' : '') +
     ((meta.changed || []).length ? '<h4>Changed From Your Reference</h4><ul>' + meta.changed.map(changedLine).join('') + '</ul>' : '') + '</div>' : '';
-  const intro = (meta.intro || []).map((p, i) => i === 0 ? '<p class="lead"><span class="dc">' + esc(p.charAt(0)) + '</span>' + rich(p.slice(1)) + '</p>' : '<p>' + rich(p) + '</p>');
+  const intro = (meta.intro || []).map((p, i) => '<p' + (i === 0 ? ' class="lead"' : '') + '>' + rich(p) + '</p>');
+  // a photo of the finished piece (a render, or meta.photo: a URL or { src, caption, alt }) sits beside the title
+  const photo = window.CUTSHEET_PHOTO || (typeof meta.photo === 'string' ? { src: meta.photo } : meta.photo);
+  const photoFig = photo && photo.src ? '<figure class="photo"><button type="button" class="phopen" aria-label="Open the photo full size"><img src="' + esc(photo.src) + '" alt="' + esc(photo.alt || 'Photo of the finished ' + (meta.title || 'piece')) + '"></button>' +
+    '<figcaption><span>' + esc(photo.caption || 'Photo') + '</span><span class="phz">Click to enlarge</span></figcaption></figure>' : '';
   const mast = T('<section class="sheet mast" aria-label="Overview">' +
-    '<div class="top">' + mark + '<div class="tt"><h1>' + esc(meta.title || 'Project Plan') + '</h1>' + (meta.date ? '<div class="issue">' + esc(meta.date) + '</div>' : '') + (meta.subtitle ? '<div class="sub">' + esc(meta.subtitle) + '</div>' : '') + '<a href="#" class="pdfl" id="pdf">Printable PDF of these plans</a><span class="units" role="group" aria-label="Units"><button type="button" data-u="in" aria-pressed="' + (units !== 'mm') + '">in</button><button type="button" data-u="mm" aria-pressed="' + (units === 'mm') + '">mm</button></span><span class="pdfs" id="pdfs" role="status"></span></div></div>' +
+    '<div class="top' + (photoFig ? ' ph' : '') + '"><div class="tt">' + mastCrumb + '<h1>' + esc(meta.title || 'Project Plan') + '</h1>' + (meta.subtitle || meta.date ? '<div class="sub">' + esc(meta.subtitle || '') + (meta.subtitle && meta.date ? ' · ' : '') + esc(meta.date || '') + '</div>' : '') + (glance.length ? '<div class="stats">' + glance.map(r => r[1]).join('<i>|</i>') + '</div>' : '') + '<div class="tools"><a href="#" class="pdfl" id="pdf">Printable PDF of these plans</a><span class="units" role="group" aria-label="Units"><button type="button" data-u="in" aria-pressed="' + (units !== 'mm') + '">in</button><button type="button" data-u="mm" aria-pressed="' + (units === 'mm') + '">mm</button></span></div><span class="pdfs" id="pdfs" role="status"></span></div>' + photoFig + '</div>' +
     '<div class="viewer" id="viewer"><canvas id="gl" aria-label="Interactive 3D exploded view of the project"></canvas><svg class="ov" id="ov"></svg><div class="hint" id="hint"></div><div class="vcap">Exploded View</div><div class="tip" id="tip" hidden></div></div>' +
       '<div class="vbar">' +
         '<div class="grp"><label for="ex">Explode</label><input type="range" id="ex" min="0" max="100" value="' + (P.view && P.view.explode != null ? P.view.explode : 100) + '"><button class="b" id="play" type="button">Play</button></div>' +
         '<div class="grp" id="views"><label>View</label></div>' +
-        '<div class="grp"><button class="b" id="lbl" type="button" aria-pressed="true">Callouts</button><button class="b" id="iso" type="button" aria-pressed="false">Isolate</button><button class="b" id="asm" type="button" aria-pressed="false">Assembly steps</button></div>' +
+        '<div class="grp"><button class="b" id="lbl" type="button" aria-pressed="false">Callouts</button><button class="b" id="iso" type="button" aria-pressed="false">Isolate</button><button class="b" id="asm" type="button" aria-pressed="false">Assembly steps</button></div>' +
         '<span class="hint" style="position:static">Drag to orbit · right-drag to pan · ctrl+scroll or pinch to zoom</span>' +
       '</div><div class="stepbox" id="stepbox"></div>' +
     '<div class="cols" style="margin-top:22px">' + intro.slice(0, 1).join('') + need + basis + intro.slice(1).join('') + '</div>' +
     foot() + '</section>');
   sheets.push(mast); app.appendChild(mast);
+  const phopen = mast.querySelector('.phopen');
+  if (phopen) phopen.addEventListener('click', () => {
+    let box = document.getElementById('phbox');
+    if (!box) {
+      box = document.createElement('dialog'); box.id = 'phbox'; box.className = 'phbox';
+      box.innerHTML = '<img alt="">'; box.addEventListener('click', () => box.close());
+      document.body.appendChild(box);
+    }
+    // a canvas the host app develops the photo into, when it has one showing, is the picture of record
+    const live = phopen.querySelector('canvas:not([hidden])');
+    const img = box.querySelector('img'); img.src = live ? live.toDataURL('image/jpeg', 0.92) : photo.src; img.alt = phopen.querySelector('img').alt;
+    box.showModal();
+  });
 
   // ---- material lists: one sheet per section, as in the magazine: the section's exploded view,
   //      then its MATERIAL LIST box (green, two columns); hard-to-find hardware (blue box) after the last ----
+  // identical parts listed one per row (300 slats in a tree) fold into one row: same size, wood and note,
+  // and names that differ only in their numbers. Three or more alike fold; pairs stay as they are.
+  const likeKey = p => [String(p.name).replace(/\d+(?:[-\/. ]\d+)*°?/g, '#'), p.t, p.w, p.l, p.size || '', p.material || '', p.note || ''].join('|');
+  function foldLike(items, pOf, extra) {
+    let seg = 0; const keys = items.map(it => { const p = pOf(it); if (!p) { seg++; return null; } return seg + '|' + likeKey(p) + '|' + (extra ? extra(it) : ''); });
+    const n = new Map(); keys.forEach(k => { if (k) n.set(k, (n.get(k) || 0) + 1); });
+    const out = [], first = new Map();
+    items.forEach((it, i) => { const k = keys[i]; if (k && n.get(k) >= 3) { const f = first.get(k); if (f) { f.more.push(it); return; } const e = { item: it, more: [] }; first.set(k, e); out.push(e); } else out.push({ item: it, more: [] }); });
+    return out;
+  }
+  const moreLike = (more, pOf) => more.length ? ' <span class="more-like">and ' + more.length + ' more like it: ' + more.map(m => '#' + esc(pOf(m).id)).join(', ') + '</span>' : '';
   const secs = P.sections && P.sections.length ? P.sections : [{ id: undefined, title: 'Parts' }];
   const rowHTML = r => r.grp != null ? '<tr class="grp"><th>' + esc(r.grp) + '</th><th class="d">T x W x L</th></tr>'
-    : '<tr data-part="' + esc(r.p.id) + '" tabindex="0"><td><span class="n">' + esc(r.p.id) + '</span>' + esc(r.p.name) + ' (' + r.p.qty + ')' + ((r.p.material || r.p.note) ? '<div class="note">' + [esc(r.p.material || ''), r.p.note ? rich(r.p.note) : ''].filter(Boolean).join(' · ') + '</div>' : '') + '</td><td class="d">' + dimsHTML(r.p) + '</td></tr>';
-  const mtable = rows => '<div class="tw"><table><tbody>' + rows.map(rowHTML).join('') + '</tbody></table></div>';
+    : '<tr data-part="' + esc(r.p.id) + '" tabindex="0"><td><span class="n">' + esc(r.p.id) + '</span>' + esc(r.p.name) + ' (' + (r.p.qty + (r.more || []).reduce((a, m) => a + m.p.qty, 0)) + ')' + moreLike(r.more || [], m => m.p) + (r.p.material ? '<div class="note">' + esc(r.p.material) + '</div>' : '') + '</td><td class="d">' + dimsHTML(r.p) + '</td></tr>';
+  const mtable = rows => '<div class="tw"><table><tbody>' + foldLike(rows, r => r.grp != null ? null : r.p).map(f => rowHTML(f.more.length ? Object.assign({}, f.item, { more: f.more }) : f.item)).join('') + '</tbody></table></div>';
   const hw = P.hardware || [];
   const hwHTML = hw.length ? '<div class="hwbox"><h3>' + esc(meta.title ? meta.title + ' ' : '') + 'Hard-to-Find Hardware</h3><ul>' + hw.map(h => '<li' + (h.part ? ' data-part="' + esc(h.part) + '"' : '') + '><div class="row"><span class="it">' + esc(h.item) + (h.qty != null && h.qty !== '' ? ' (' + esc(h.qty) + ')' : '') + '</span><span class="ld"></span><span class="src">' + esc(h.source || '') + '</span></div>' + (h.note ? '<span class="hn">' + rich(h.note) + '</span>' : '') + '</li>').join('') + '</ul>' + (P.hardware_note ? '<div class="foot2">' + rich(P.hardware_note) + '</div>' : '') + '</div>' : '';
   const mlSecs = secs.filter(s => M.parts.some(p => s.id === undefined || p.section === s.id));
@@ -372,14 +471,14 @@ figcaption .zb button.one{width:auto;padding:0 4px}
     return s;
   }
   let hatchN = 0;
-  // section hatching: thin ink lines at 45° over the part fill, spaced for this drawing's type size
+  // section hatching: thin brown lines at 45° over a deeper tan, spaced for this drawing's type size
   function secHatch(svg, fs) {
     const id = 'sh' + (++hatchN), w = fs * 0.55;
     const pat = svgEl('pattern', { id, width: w, height: w, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, svg.querySelector('defs'));
     // literal colours, not var(): the PDF draws full-size sheets from a copy of the svg with no stylesheet
     const cs = getComputedStyle(document.documentElement), tk = (k, d) => cs.getPropertyValue(k).trim() || d;
-    svgEl('rect', { width: w, height: w, fill: tk('--part', '#feecda') }, pat);
-    svgEl('line', { x1: 0, y1: 0, x2: 0, y2: w, stroke: tk('--ink', '#231f20'), 'stroke-width': fs * 0.06 }, pat);
+    svgEl('rect', { width: w, height: w, fill: tk('--part-cut', '#d6aa63') }, pat);
+    svgEl('line', { x1: 0, y1: 0, x2: 0, y2: w, stroke: tk('--hatch', '#8c6a33'), 'stroke-width': fs * 0.07 }, pat);
     return id;
   }
   // world/local plane coords (u,v) with v up -> svg y down
@@ -408,9 +507,11 @@ figcaption .zb button.one{width:auto;padding:0 4px}
     arrow(g, pb[0], pb[1], ang, fs); arrow(g, pa[0], pa[1], ang + Math.PI, fs);
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const label = text != null ? text : FT(len);
+    // what the dimension spans and says, so the render check can re-measure every one it draws
+    g.setAttribute('data-len', len.toFixed(5)); g.setAttribute('data-label', label);
     // short segments in a chain: lift the label clear of its neighbours
     // labels read horizontally, as on the magazine drawings, in a gap in the dimension line
-    const fm = /^(\d+)?-?(\d+)\/(\d+)(.*)$/.exec(label);
+    const fm = /^(?:(\d+)-)?(\d+)\/(\d+)(.*)$/.exec(label);   // 13/16 is 13/16, not 1-3/16
     const tw = (fm ? ((fm[1] || '').length * 0.5 + 0.75 + fm[4].length * 0.35) : label.length * 0.5) * fs + fs * 0.5;
     const vertical = Math.abs(Math.cos(ang)) < 0.5;
     const sh = stagger ? (vertical ? tw * 1.05 : fs * 1.15) * stagger * Math.sign(o || 1) : 0;
@@ -421,8 +522,8 @@ figcaption .zb button.one{width:auto;padding:0 4px}
     if (fm) {
       // stacked fraction: whole number, small raised numerator, fraction slash, small denominator
       if (fm[1]) t.appendChild(document.createTextNode(fm[1]));
-      svgEl('tspan', { 'font-size': '62%', dy: '-0.4em' }, t).textContent = fm[2];
-      svgEl('tspan', { 'font-size': '62%', dy: '0.4em' }, t).textContent = '⁄' + fm[3];
+      svgEl('tspan', { class: 'fn', 'font-size': '62%', dy: '-0.4em' }, t).textContent = fm[2];
+      svgEl('tspan', { class: 'fd', 'font-size': '62%', dy: '0.4em' }, t).textContent = '⁄' + fm[3];
       svgEl('tspan', {}, t).textContent = fm[4];
     } else t.textContent = label;
     return g;
@@ -512,7 +613,7 @@ figcaption .zb button.one{width:auto;padding:0 4px}
   }
   function figure(svg, title, sub, wide, maxAr, full) {
     const vb = fitSVG(svg, full ? 4 : null);   // full size: a 0.4" margin, not the 1.4" the scaled drawings get
-    const fig = T('<figure' + (wide ? ' class="wide"' : '') + '><figcaption><span class="ft">' + esc(title) + (sub ? ' <small>(' + esc(sub) + ')</small>' : '') + '</span><span class="zb">' + (full ? '<button type="button" class="one" data-z="one" aria-pressed="false" aria-label="Show at actual size">1:1</button>' : '') + '<button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit" aria-label="Fit drawing">⤢</button><button type="button" data-z="fs" aria-label="Full screen">□</button></span></figcaption><div class="svgw"></div></figure>');
+    const fig = T('<figure' + (wide ? ' class="wide"' : '') + '><figcaption><span class="ft">' + esc(title) + (sub ? ' <small>' + esc(sub) + '</small>' : '') + '</span><span class="zb">' + (full ? '<button type="button" class="one" data-z="one" aria-pressed="false" aria-label="Show at actual size">1:1</button>' : '') + '<button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit" aria-label="Fit drawing">⤢</button><button type="button" data-z="fs" aria-label="Full screen">□</button></span></figcaption><div class="svgw"></div></figure>');
     const w = fig.querySelector('.svgw');
     w.style.setProperty('--ar', Math.max(0.6, Math.min(maxAr || 3.2, vb[2] / vb[3])).toFixed(3));
     w.appendChild(svg);
@@ -724,6 +825,10 @@ figcaption .zb button.one{width:auto;padding:0 4px}
       t.textContent = txt;
       if (A.a && A.b && !A.fillet) for (const q of [A.a, A.b]) { const r3 = lift(A.axis, q); if (onPart(r3, [U, V])) pts3.push(r3); }
     }
+    // every corner in this view, so a figure can tell when it has strayed nearer another corner than its own
+    const corners = MS.angles.filter(G => G.axis === drop).map(G => sx(lift(G.axis, G.at))), boxes = [];
+    const tw = (s, f) => s.length * f * 0.56;
+    const clash = (x0, y0, x1, y1) => boxes.some(q => x0 < q[2] && x1 > q[0] && y0 < q[3] && y1 > q[1]);
     for (const G of MS.angles) {
       if (G.axis !== drop) continue;
       const v3 = lift(G.axis, G.at);
@@ -739,8 +844,29 @@ figcaption .zb button.one{width:auto;padding:0 4px}
       // past a bend the wedge is a sliver: the figure goes beside it, off the carried-on edge
       let tx = vx + Math.cos(bi) * tr, ty = vy + Math.sin(bi) * tr, cb = Math.cos(bi);
       if (G.bend) { const de = G.ext === 1 ? d1 : d2, dc = G.ext === 1 ? d2 : d1, w = [de[0] - dc[0], de[1] - dc[1]], wl = Math.hypot(w[0], w[1]) || 1; tx += w[0] / wl * fs * 0.7; ty += w[1] / wl * fs * 0.7; cb = w[0] / wl; }
-      const t = svgEl('text', { class: 'dtx', x: tx, y: ty + fs * 0.3, 'font-size': fs * 0.8, 'text-anchor': cb > 0.4 ? 'start' : cb < -0.4 ? 'end' : 'middle' }, marks);
-      t.textContent = (Math.round(G.deg * 10) / 10) + '°';
+      const txt = (Math.round(G.deg * 10) / 10) + '°', tf = fs * 0.8, wd = tw(txt, tf);
+      let anchor = cb > 0.4 ? 'start' : cb < -0.4 ? 'end' : 'middle';
+      const box = () => { const x0 = anchor === 'start' ? tx : anchor === 'end' ? tx - wd : tx - wd / 2; return [x0, ty - tf * 0.5, x0 + wd, ty + tf * 0.5]; };
+      // on a narrow part the bisector carries the figure across to the next corner, where it reads as
+      // that corner's angle. Then it goes just past its own arc, along the edge that leads away from
+      // that other corner, and steps on along it until it clears the figures already set.
+      const mid = b0 => [(b0[0] + b0[2]) / 2, (b0[1] + b0[3]) / 2], own = Math.hypot(...mid(box()).map((c, i) => c - [vx, vy][i]));
+      const rival = corners.filter(q => Math.hypot(q[0] - vx, q[1] - vy) > 1e-6).sort((p, q) => Math.hypot(p[0] - vx, p[1] - vy) - Math.hypot(q[0] - vx, q[1] - vy))[0];
+      const strayed = rival && Math.hypot(...mid(box()).map((c, i) => c - rival[i])) < own;
+      if (!G.bend && (strayed || clash(...box()))) {
+        const away = rival ? [rival[0] - vx, rival[1] - vy] : [-Math.cos(bi), -Math.sin(bi)];
+        const de = d1[0] * away[0] + d1[1] * away[1] <= d2[0] * away[0] + d2[1] * away[1] ? d1 : d2;
+        const sg = Math.abs(cb) > 0.15 ? Math.sign(cb) : 0;
+        anchor = sg > 0 ? 'start' : sg < 0 ? 'end' : 'middle';
+        for (let k = 0; k < 5; k++) {
+          const r = rr + fs * (0.9 + k * 1.1);
+          tx = vx + de[0] * r + sg * fs * 0.4; ty = vy + de[1] * r;
+          if (!clash(...box())) break;
+        }
+      }
+      boxes.push(box());
+      const t = svgEl('text', { class: 'dtx', x: tx, y: ty + fs * 0.3, 'font-size': tf, 'text-anchor': anchor, 'data-corner': vx.toFixed(2) + ',' + vy.toFixed(2) }, marks);
+      t.textContent = txt;
       pts3.push(v3);
     }
     for (const T of MS.turned) {
@@ -960,7 +1086,7 @@ figcaption .zb button.one{width:auto;padding:0 4px}
     checkSquare(svg, 0, H * K + fs * 2.4, fs);
     const sf = figure(svg, st.title || 'Story Stick', 'Full Size, ' + FT(R.len) + ' long', true, null, true);
     // the marks as a list too, since a long stick drawn to fit the screen has small type
-    sf.insertBefore(T('<p class="fsnote">' + R.marks.map(m => '<b>' + FT(m.d) + '</b> ' + esc(m.label || m.ids.map(i => '#' + i + ' ' + partName(i)).join(', '))).join(' · ') + '</p>'), sf.querySelector('.fsnote'));
+    sf.insertBefore(T('<details class="fold"><summary>The ' + R.marks.length + ' marks as a list</summary><p class="fsnote">' + R.marks.map(m => '<b>' + FT(m.d) + '</b> ' + esc(m.label || m.ids.map(i => '#' + i + ' ' + partName(i)).join(', '))).join(' · ') + '</p></details>'), sf.querySelector(':scope > .fsnote'));
     patFigs.push(sf);
   }
 
@@ -1036,8 +1162,8 @@ figcaption .zb button.one{width:auto;padding:0 4px}
   // ---- joinery ----
   const joints = P.joints || [];
   if (joints.length) {
-    const jr = joints.map((j, i) => '<tr><td class="n">' + esc(j.id || 'J' + (i + 1)) + '</td><td><b>' + esc(j.title || j.type) + '</b>' + (j.note ? '<div class="note">' + rich(j.note) + '</div>' : '') + '</td><td>' + (j.parts || []).map(String).map(chip).join('') + '</td><td>' + esc([j.glue ? 'Glue' : 'No glue', j.fasteners].filter(Boolean).join(' · ')) + '</td><td><button class="b" type="button" data-joint="' + i + '">Show</button></td></tr>').join('');
-    sheet('Joinery', '<p>Every connection in the plan, what holds it, and where it is. <b>Show</b> isolates the joint in the exploded view.</p><div class="tw"><table class="plain"><thead><tr><th>No.</th><th>Joint</th><th>Parts</th><th>Held by</th><th></th></tr></thead><tbody>' + jr + '</tbody></table></div>');
+    const jr = joints.map((j, i) => '<tr><td class="n">' + esc(j.id || 'J' + (i + 1)) + '</td><td><b>' + esc(j.title || j.type) + '</b></td><td>' + (j.parts || []).map(String).map(chip).join('') + '</td><td>' + esc([/glue/i.test(j.fasteners || '') ? '' : j.glue ? 'Glue' : 'No glue', j.fasteners].filter(Boolean).join(' · ')) + '</td><td><button class="b" type="button" data-joint="' + i + '">Show</button></td></tr>').join('');
+    sheet('Joinery', '<p>Every connection in the plan and what holds it. <b>Show</b> isolates the joint in the exploded view; its sizes and notes are on the Joint Details sheet.</p><div class="tw"><table class="plain jtab"><thead><tr><th>No.</th><th>Joint</th><th>Parts</th><th>Held by</th><th></th></tr></thead><tbody>' + jr + '</tbody></table></div>');
   }
   // ---- drawer breakout: every drawer opening with its slide, box, front and pull (plan.drawers) ----
   const dRows = (P.drawers || []).length ? C.drawerChecks(M, P, () => {}, () => {}, () => {}) : [];
@@ -1051,16 +1177,16 @@ figcaption .zb button.one{width:auto;padding:0 4px}
       s += '<rect x="' + X(o.at[0]) + '" y="' + Y(o.at[2] + H) + '" width="' + Wd(W) + '" height="' + Wd(H) + '" fill="none" stroke="var(--ink)" stroke-width="1.5"/>';
       if (b) {
         const bx = b.at[0], bz = b.at[2];
-        s += '<rect x="' + X(bx) + '" y="' + Y(bz + b.h) + '" width="' + Wd(b.w) + '" height="' + Wd(b.h) + '" fill="#f4ec9e" stroke="var(--ink)" stroke-width="1"/>';
+        s += '<rect x="' + X(bx) + '" y="' + Y(bz + b.h) + '" width="' + Wd(b.w) + '" height="' + Wd(b.h) + '" fill="var(--part)" stroke="var(--part-edge)" stroke-width="1"/>';
         if (b.side) s += '<rect x="' + X(bx + b.side) + '" y="' + Y(bz + b.h) + '" width="' + Wd(b.w - 2 * b.side) + '" height="' + Wd(b.h - (b.recess || 0)) + '" fill="#fff" stroke="var(--ink)" stroke-width=".6"/>';
         if (r.slideAt) {
           const sz = o.at[2] + r.slideAt.bottom, sh = 2 * (r.slideAt.centre - r.slideAt.bottom);
-          if (r.slide.kind === 'side') for (const sx of [o.at[0], bx + b.w]) s += '<rect x="' + X(sx) + '" y="' + Y(sz + sh) + '" width="' + Wd(sx === o.at[0] ? bx - o.at[0] : o.at[0] + W - sx) + '" height="' + Wd(sh) + '" fill="#c5c2be" stroke="var(--ink)" stroke-width=".6"/>';
-          else s += '<rect x="' + X(bx) + '" y="' + Y(sz + sh) + '" width="' + Wd(b.w) + '" height="' + Wd(sh) + '" fill="#c5c2be" stroke="var(--ink)" stroke-width=".6"/>';
+          if (r.slide.kind === 'side') for (const sx of [o.at[0], bx + b.w]) s += '<rect x="' + X(sx) + '" y="' + Y(sz + sh) + '" width="' + Wd(sx === o.at[0] ? bx - o.at[0] : o.at[0] + W - sx) + '" height="' + Wd(sh) + '" fill="var(--steel)" stroke="var(--steel-edge)" stroke-width=".6"/>';
+          else s += '<rect x="' + X(bx) + '" y="' + Y(sz + sh) + '" width="' + Wd(b.w) + '" height="' + Wd(sh) + '" fill="var(--steel)" stroke="var(--steel-edge)" stroke-width=".6"/>';
         }
         s += '<text x="' + X(bx + b.w / 2) + '" y="' + Y(bz + b.h / 2) + '" font-size="11" text-anchor="middle" dominant-baseline="central" fill="var(--ink)">box ' + esc(FT(b.w)) + ' × ' + esc(FT(b.h)) + '</text>';
       }
-      if (r.front) { const e = r.front.edges; s += '<rect x="' + X(o.at[0] - e.left) + '" y="' + Y(o.at[2] + H + e.top) + '" width="' + Wd(r.front.w) + '" height="' + Wd(r.front.h) + '" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="4 3"/>'; }
+      if (r.front) { const e = r.front.edges; s += '<rect x="' + X(o.at[0] - e.left) + '" y="' + Y(o.at[2] + H + e.top) + '" width="' + Wd(r.front.w) + '" height="' + Wd(r.front.h) + '" fill="none" stroke="var(--hatch)" stroke-width="1.2" stroke-dasharray="4 3"/>'; }
       return s + '</svg>';
     };
     const html = groups.map((g, gi) => {
@@ -1081,15 +1207,37 @@ figcaption .zb button.one{width:auto;padding:0 4px}
       if (b.w) rows.push(tr('Box', '<b>' + F(b.w) + ' wide × ' + F(b.h) + ' high × ' + F(b.d) + ' long</b>' + (b.inside ? ' · ' + F(b.inside) + ' inside' : '') + (b.side ? ' · ' + F(b.side) + ' sides' : '') + (b.recess != null ? ' · bottom ' + F(b.recess) + ' up' : '')));
       if (b.w) rows.push(tr('Box parts', r.parts.map(id => M.byId[id]).filter(Boolean).map(q => chip(q.id) + ' ' + esc(q.name) + ' ' + (q.localSolid && q.localSolid.bbox ? [0, 1, 2].map(k => q.localSolid.bbox.max[k] - q.localSolid.bbox.min[k]).sort((u, v) => u - v).map(v => F(v)).join(' × ') : '')).join('<br>')));
       if (b.w) rows.push(tr('Clearance in the case', F(cl.below) + ' below · ' + F(cl.above) + ' above · ' + F(cl.rear) + ' behind'));
+      if (r.screwLine) rows.push(tr('Slide screws vs groove', 'Screw line ' + F(r.screwLine.line) + ' up the box side; adjusted all the way down a screw reaches ' + F(r.screwLine.low) + (b.groove ? ', ' + (r.screwLine.low >= b.groove.top ? F(r.screwLine.low - b.groove.top) + ' above' : '<b>inside</b>') + ' the groove (top ' + F(b.groove.top) + ')' : '')));
+      if (r.slideScrew) { const sc = r.slideScrew, risky = sc.into > b.side - 1 / 8; rows.push(tr('Slide screw length', F(sc.len) + ' (' + esc(sc.from) + ') goes about ' + F(sc.into) + ' into ' + F(b.side) + ' sides' + (risky || sc.assumed ? '<div class="note"><b>Important:</b> test-drive one into scrap of the box stock first; if the tip dimples the inside face, use 3/8" screws.</div>' : ''))); }
+      if (r.pockets) rows.push(tr('Pocket holes', 'On the outside face of the box front and back only, about 1" from each end, opening toward the end: ' + r.pockets.map(v => F(v)).join(', ') + ' up from the bottom edge' + '<div class="note">On the front the pockets hide behind the face. ' + (r.pockets.length === 1 ? 'One hole a corner on a box this short.' : 'The lowest stays above the groove and every hole off the slide screw line.') + '</div>'));
+      if (b.inside) rows.push(tr('Drawer liner', F(b.inside - 1 / 16) + ' × ' + F(b.d - 2 * b.side - 1 / 16) + ' (the inside less 1/16")'));
+      if (r.estimated) rows.push(tr('<span style="color:var(--warn,#b3261e)">Estimated</span>', 'The opening ' + r.estimated.map(x => ({ w: 'width', h: 'height', d: 'depth' })[x] || x).join(', ') + ' came from an estimate. Measure the inside width at each slide height, front and back (the slides allow about 1/32"), the depth at the bottom and top, and the height between rails, then resize before cutting.'));
       if (r.slideAt) rows.push(tr('Mount the slides', (s.kind === 'side' ? 'Centreline ' + F(r.slideAt.centre) + ' above the opening floor, ' : 'Runner on the opening floor, ') + 'set back ' + F(r.slideAt.setback) + ' from the case front' + (s.screws ? ' · ' + esc(s.screws) + ' screws' : '')));
       if (r.front) { const e = r.front.edges, ed = v => Math.abs(v) < 1 / 128 ? 'flush' : v > 0 ? F(v) + ' over' : F(-v) + ' gap'; rows.push(tr('Front', '<b>' + F(r.front.w) + ' × ' + F(r.front.h) + ' × ' + F(r.front.t) + '</b> ' + esc(r.style) + ' · left ' + ed(e.left) + ', right ' + ed(e.right) + ', top ' + ed(e.top) + ', bottom ' + ed(e.bottom))); }
       const pl = (P.drawers.find(d => (d.name || '') === g.name) || {}).pull;
       if (pl) rows.push(tr('Pull', esc([pl.item, pl.cc ? pl.cc + ' centres' : '', pl.screw ? pl.screw + ' screws' : ''].filter(Boolean).join(' · ')) + (pl.at ? '<div class="note">' + rich(pl.at) + '</div>' : '')));
       const ids = [...new Set(r.parts.concat((P.drawers.find(d => (d.name || '') === g.name) || {}).slides || []).concat(r.front ? [r.front.id] : []).map(String))];
       rows.push(tr('Parts', ids.map(chip).join('')));
-      return '<div class="dbk"><h3>' + esc(g.name) + (n > 1 ? ' · make ' + n : '') + '</h3><div class="dbg"><figure>' + sv(r) + '<figcaption class="note">Front section: opening, box (yellow), slides (grey), front (dashed).</figcaption></figure><div class="tw"><table class="plain">' + rows.join('') + '</table></div></div></div>';
+      const marks = g.rows.map(x => x.mark).filter(Boolean);
+      return '<div class="dbk"><h3>' + esc(g.name) + (n > 1 ? ' · make ' + n : '') + (marks.length ? ' · ' + esc(marks.join(', ')) : '') + '</h3><div class="dbg"><figure>' + sv(r) + '<figcaption class="note">Front section: opening (slate), box (cream), slides (grey), front (dashed).</figcaption></figure><div class="tw"><table class="plain">' + rows.join('') + '</table></div></div></div>';
     }).join('');
-    sheet('Drawer Breakout', '<p>Each drawer opening, the slide it runs on and the box, front and pull sized from the slide maker\'s numbers. Measure every opening before you cut: the box width has only about 1/32" of slack on side-mount slides.</p>' + html);
+    // story poles: one per bay, every height from the bay's floor (drawers.md §5)
+    const bays = [...new Set(dRows.map(r => r.bay))].filter(v => v != null);
+    const poles = bays.map(bi => {
+      const rs = dRows.filter(r => r.bay === bi && r.box).sort((p, q) => p.opening.at[2] - q.opening.at[2]);
+      if (!rs.length) return '';
+      const fl = rs[0].floor, up = v => v - fl < -1 / 128 ? F(fl - v) + ' below' : F(v - fl);
+      const body = rs.map(r => { const z0 = r.opening.at[2], e = r.front && r.front.edges; return '<tr><td><b>' + esc(r.mark || '') + '</b></td><td>' + up(r.box.at[2]) + ' – ' + up(r.box.at[2] + r.box.h) + '</td><td>' + (r.slideAt ? up(z0 + r.slideAt.centre) : '–') + '</td><td>' + (r.slideAt ? up(z0 + r.slideAt.bottom) : '–') + '</td><td>' + (e ? up(z0 - e.bottom) + ' – ' + up(z0 + r.opening.h + e.top) : '–') + '</td></tr>'; }).join('');
+      return '<div class="dbk"><h3>Story pole' + (bays.length > 1 ? ' · bay ' + String.fromCharCode(65 + bi) : '') + '</h3><div class="tw"><table class="plain"><tr><th>Drawer</th><th>Box</th><th>Slide centreline</th><th>Spacer block</th><th>Face</th></tr>' + body + '</table></div><p class="note">Heights from the floor of the opening. Mark them on one stick and transfer to each side; cut a spacer block to each slide\'s height and hang the slides on it, bottom drawer first.</p></div>';
+    }).join('');
+    // one label per drawer: a copy on the box and one on the liner
+    const labels = dRows.filter(r => r.box).sort((p, q) => (p.bay - q.bay) || (p.opening.at[2] - q.opening.at[2])).map(r => {
+      const b = r.box, rec = (P.drawers.find(d => (d.name || '') === r.name) || {});
+      const ids = [...new Set([].concat(rec.box || []).concat(r.front ? [r.front.id] : []).map(String))];
+      return '<div style="border:1px solid var(--hair);border-radius:6px;padding:8px 10px;break-inside:avoid"><div style="font:700 1rem var(--f-sans)">' + esc(r.mark || r.name) + '</div><div class="note">' + esc(r.name) + '</div><div>Box ' + F(b.w) + ' × ' + F(b.h) + ' × ' + F(b.d) + '</div>' + (r.front ? '<div>Face ' + F(r.front.w) + ' × ' + F(r.front.h) + '</div>' : '') + (b.inside ? '<div>Liner ' + F(b.inside - 1 / 16) + ' × ' + F(b.d - 2 * b.side - 1 / 16) + '</div>' : '') + '<div>' + ids.map(chip).join('') + '</div></div>';
+    }).join('');
+    const lab = labels ? '<div class="dbk"><h3>Drawer labels</h3><p class="note">Print one for each drawer: stick one on the box and one on its liner. Marks give the bay and count up from the bottom.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px">' + labels + '</div></div>' : '';
+    sheet('Drawer Breakout', '<p>Each drawer opening, the slide it runs on and the box, front and pull sized from the slide maker\'s numbers. Measure every opening before you cut: the box width has only about 1/32" of slack on side-mount slides.</p>' + html + poles + lab);
   }
 
   // ---- door breakout: every door opening with its leaves, hinges, cups and pulls (plan.doors) ----
@@ -1103,15 +1251,15 @@ figcaption .zb button.one{width:auto;padding:0 4px}
       const sc = Math.min(300 / (W + 2 * pad), 300 / (H + 2 * pad)), x0 = o.at[0] - fr.left - pad, z1 = o.at[2] + o.h + fr.top + pad;
       const X = x => ((x - x0) * sc).toFixed(1), Y = z => ((z1 - z) * sc).toFixed(1), Wd = v => (v * sc).toFixed(1);
       let s = '<svg class="dbx" viewBox="0 0 ' + Wd(W + 2 * pad) + ' ' + Wd(H + 2 * pad) + '" role="img" aria-label="Front view of the ' + esc(r.name) + ' opening">';
-      s += '<rect x="' + X(o.at[0] - fr.left) + '" y="' + Y(o.at[2] + o.h + fr.top) + '" width="' + Wd(W) + '" height="' + Wd(H) + '" fill="#efe7c8" stroke="var(--ink)" stroke-width="1"/>';
+      s += '<rect x="' + X(o.at[0] - fr.left) + '" y="' + Y(o.at[2] + o.h + fr.top) + '" width="' + Wd(W) + '" height="' + Wd(H) + '" fill="var(--part-2)" stroke="var(--part-edge)" stroke-width="1"/>';
       s += '<rect x="' + X(o.at[0]) + '" y="' + Y(o.at[2] + o.h) + '" width="' + Wd(o.w) + '" height="' + Wd(o.h) + '" fill="#fff" stroke="var(--ink)" stroke-width="1.2"/>';
       for (const L of r.leaves) {
         const lx = o.at[0] - L.edges.left, lz = o.at[2] - L.edges.bottom;
-        s += '<rect x="' + X(lx) + '" y="' + Y(lz + L.h) + '" width="' + Wd(L.w) + '" height="' + Wd(L.h) + '" fill="rgba(244,236,158,.55)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="5 3"/>';
+        s += '<rect x="' + X(lx) + '" y="' + Y(lz + L.h) + '" width="' + Wd(L.w) + '" height="' + Wd(L.h) + '" fill="rgba(246,230,196,.35)" stroke="var(--hatch)" stroke-width="1.2" stroke-dasharray="5 3"/>';
         const hx = L.side === 'left' ? lx : lx + L.w;
         for (const z of L.hinges || []) {
           const cx = hx + (L.side === 'left' ? 1 : -1) * ((L.cup || 4) + 17.5) / 25.4;
-          s += '<circle cx="' + X(cx) + '" cy="' + Y(lz + z) + '" r="' + Wd(17.5 / 25.4) + '" fill="#c5c2be" stroke="var(--ink)" stroke-width=".6"/>';
+          s += '<circle cx="' + X(cx) + '" cy="' + Y(lz + z) + '" r="' + Wd(17.5 / 25.4) + '" fill="var(--steel)" stroke="var(--steel-edge)" stroke-width=".6"/>';
         }
         s += '<text x="' + X(lx + L.w / 2) + '" y="' + Y(lz + L.h / 2) + '" font-size="11" text-anchor="middle" dominant-baseline="central" fill="var(--ink)">' + esc(FT(L.w)) + ' × ' + esc(FT(L.h)) + '</text>';
         s += '<text x="' + X(lx + L.w / 2) + '" y="' + Y(lz + L.h / 2) + '" dy="14" font-size="9" text-anchor="middle" dominant-baseline="central" fill="var(--ink)">hinged ' + L.side + '</text>';
@@ -1156,7 +1304,7 @@ figcaption .zb button.one{width:auto;padding:0 4px}
   // and dimensions what was cut for it: tenons and their mortises, dados, grooves, rabbets, laps, slots
   // and bores. Nothing here is authored, so a tenon with no mortise cut for it shows up in red.
   function jointDetails() {
-    const figsOut = [], E = 1e-4;
+    const figsOut = [], E = 1e-4, twins = new Map();
     const box = (min, max) => ({ min: min.slice(), max: max.slice() });
     const ext = a => [0, 1, 2].map(i => a.max[i] - a.min[i]);
     const mid = a => [0, 1, 2].map(i => (a.min[i] + a.max[i]) / 2);
@@ -1175,6 +1323,35 @@ figcaption .zb button.one{width:auto;padding:0 4px}
     }
     const solidVol = (S, a) => { let v = 0; for (const c of S.cells) { const x = C.inter(c, a); if (x) v += C.vol(x); } return v; };
     const bodyOf = (p, I) => union(I.adds.filter((a, k) => !p.local.tenons.includes(p.local.adds[k]))) || I.bbox;
+    // the whole piece, faint, with the detail's window boxed: where on the piece this joint is
+    function locator(W, pr, cv) {
+      const boxes = [];
+      for (const p of M.parts || []) if (!p.isHardware) for (const I of p.instances || []) if (I.bbox) boxes.push(I.bbox);
+      if (!boxes.length) return null;
+      const all = union(boxes), vol = a => ext(a).reduce((t, v) => t * Math.max(v, E), 1), inW = C.inter(all, W);
+      if (inW && vol(inW) > vol(all) * 0.4) return null;
+      const P2 = p => { const q = pr(p); return [q[0] * 10, -q[1] * 10]; };
+      const xs = [], ys = [], out = [];
+      const path = (pts, cls) => { pts.forEach(q => { xs.push(q[0]); ys.push(q[1]); }); return '<polygon class="' + cls + '" points="' + pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ') + '"/>'; };
+      for (const b of boxes.slice().sort((a, c) => dot3(mid(a), cv) - dot3(mid(c), cv))) {
+        for (let a = 0; a < 3; a++) {
+          const v = cv[a] > 0 ? b.max[a] : b.min[a], o = [(a + 1) % 3, (a + 2) % 3];
+          const q = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([i, k]) => { const p = [0, 0, 0]; p[a] = v; p[o[0]] = i ? b.max[o[0]] : b.min[o[0]]; p[o[1]] = k ? b.max[o[1]] : b.min[o[1]]; return P2(p); });
+          out.push(path(q, 'lf lf' + a));
+        }
+      }
+      const C8 = [0, 1, 2, 3, 4, 5, 6, 7].map(n => P2([n & 1 ? W.max[0] : W.min[0], n & 2 ? W.max[1] : W.min[1], n & 4 ? W.max[2] : W.min[2]]));
+      let d = '';
+      for (let n = 0; n < 8; n++) for (const bit of [1, 2, 4]) if (!(n & bit)) d += 'M' + C8[n].map(v => v.toFixed(1)).join(',') + 'L' + C8[n | bit].map(v => v.toFixed(1)).join(',');
+      C8.forEach(q => { xs.push(q[0]); ys.push(q[1]); });
+      const x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0, pad = Math.max(w, h) * 0.06;
+      const div = document.createElement('div');
+      div.className = 'jdloc';
+      div.title = 'Where this detail is on the piece';
+      div.innerHTML = '<svg viewBox="' + [x0 - pad, y0 - pad, w + 2 * pad, h + 2 * pad].map(v => v.toFixed(1)).join(' ') + '" role="img" aria-label="Where this detail is on the piece"><g opacity=".6">' + out.join('') + '</g><path class="lw" d="' + d + '"/></svg>Where it is';
+      return div;
+    }
+    const dot3 = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
     const NAMES = { dado: 'Dado', groove: 'Groove', rabbet: 'Rabbet', 'half-lap': 'Lap', castle: 'Slot', bridle: 'Slot', housed: 'Housing', notch: 'Notch' };
 
     (P.joints || []).forEach((j, ji) => {
@@ -1224,6 +1401,12 @@ figcaption .zb button.one{width:auto;padding:0 4px}
         u.S = C.solid(u.adds, u.I.cuts, u.tenons, u.I.shp);
         u.body = bodyOf(u.p, u.I);
         u.off = [0, 0, 0];
+        // the faces of the window the part was cut off at: drawn with break lines, not as real ends
+        u.crop = [];
+        for (let a = 0; a < 3; a++) {
+          if (u.I.bbox.max[a] > W.max[a] + E) u.crop.push({ a, v: W.max[a] });
+          if (u.I.bbox.min[a] < W.min[a] - E) u.crop.push({ a, v: W.min[a] });
+        }
       }
       // the part that stays put: the one with the most cut away where they meet, else the biggest
       const cutVol = u => u.I.cuts.reduce((s, c) => { const x = C.inter(c, zone); return s + (x ? C.vol(x) : 0); }, 0);
@@ -1309,15 +1492,18 @@ figcaption .zb button.one{width:auto;padding:0 4px}
         if (feats.some(f => f.kind === 'mortise' && f.u === g && C.inter(f.b, c))) continue;
         const mates = used.filter(h => h !== g && C.inter(c, h.I.bbox));
         if (!mates.length) continue;
-        const k = C.inter(C.inter(c, g.I.bbox) || c, W); if (!k) continue;
-        const ops = opening(C.inter(c, g.I.bbox) || c, g.I.bbox), hb = ext(g.I.bbox), ks = ext(k);
+        // sizes come from the whole cut, not the part of it inside the drawing's window
+        const kf = C.inter(c, g.I.bbox) || c, k = C.inter(kf, W); if (!k) continue;
+        const ops = opening(kf, g.I.bbox), hb = ext(g.I.bbox), ks = ext(kf);
         const dep = (ops.find(o => o.a === (g === host ? axis.a : (g.dir || axis).a)) || ops[0] || { a: ks.indexOf(Math.min(...ks)) }).a;
-        const through = a => k.min[a] <= g.I.bbox.min[a] + E && k.max[a] >= g.I.bbox.max[a] - E;
+        const through = a => kf.min[a] <= g.I.bbox.min[a] + E && kf.max[a] >= g.I.bbox.max[a] - E;
         const others = [0, 1, 2].filter(a => a !== dep && !(through(a) && ks[a] > 3));
+        const runs = [0, 1, 2].filter(a => a !== dep && through(a) && ks[a] > 3).sort((a, b) => ks[b] - ks[a]);
         const wd = others.sort((a, b) => ks[a] - ks[b])[0];
         const name = j.type === 'castle' && g !== host ? 'Lap' : kindName;
         feats.push({ kind: 'cut', u: g, b: k, dep, wd, len: others[1], name });
-        spec.push({ k: name, part: g.p.id, text: (wd != null ? F(ks[wd]) + ' wide × ' : '') + F(ks[dep]) + ' deep' + (others[1] != null ? ' × ' + F(ks[others[1]]) + ' long' : '') });
+        const run = others[1] != null ? ' × ' + F(ks[others[1]]) + ' long' : runs.length && runs[0] !== wd ? ' × ' + F(ks[runs[0]]) + ' long, through' : '';
+        spec.push({ k: name, part: g.p.id, text: (wd != null ? F(ks[wd]) + ' wide × ' : '') + F(ks[dep]) + ' deep' + run });
         void hb;
       }
       // two parts in the same wood with no tenon or cut to explain it
@@ -1385,19 +1571,58 @@ figcaption .zb button.one{width:auto;padding:0 4px}
       }
       const cu = allPts.reduce((a, p) => a + p[0], 0) / (allPts.length || 1), cvv = allPts.reduce((a, p) => a + p[1], 0) / (allPts.length || 1);
       const span = [Math.max(...allPts.map(p => p[0])) - Math.min(...allPts.map(p => p[0])), Math.max(...allPts.map(p => p[1])) - Math.min(...allPts.map(p => p[1]))];
+      // joints cut to the same sizes and held the same way share one drawing; each keeps its own card, parts and sizes
+      const tm = spec.filter(r => r.k === 'Tenon' || r.k === 'Mortise');
+      const twinKey = !problems.length && spec.length ? JSON.stringify([j.type || '', (tm.length ? tm : spec).map(r => [r.k, r.text]), [...new Set(spec.map(r => r.k))].sort(), held, typical]) : null;
+      const twin = twinKey && twins.get(twinKey);
+      if (twin) {
+        const card = T('<figure class="jd jd-twin" id="jd-' + esc(jid) + '" data-joint="' + ji + '"><figcaption><span class="ft">' + esc(jid + ' ' + title) + '</span>' + (places > 1 ? ' <span class="fs">' + places + ' places</span>' : '') + '</figcaption><p class="twin">Same joint as <a href="#jd-' + esc(twin) + '">' + esc(twin) + '</a>, cut to the sizes below. See its drawing.</p>' + jdTable(ids, spec, problems, held, j.note) + '</figure>');
+        figsOut.push(card); return;
+      }
+      if (twinKey) twins.set(twinKey, jid);
       const svg = settle(fs => {
         const svg = newSVG();
+        // an edge lying where the window cut the part off is not a real end of the board
+        const cropped = (u, e) => u.crop.some(c => Math.abs(e[0][c.a] - c.v) < 1e-4 && Math.abs(e[1][c.a] - c.v) < 1e-4);
+        // the drafting long-break line: the cut-off edge, joined end to end, with one sharp Z in its middle
+        const breaks = (g, u, list, fs) => {
+          const runs = new Map(), out = [];
+          for (const e of list) {
+            const d = [0, 1, 2].filter(i => Math.abs(e[0][i] - e[1][i]) > E);
+            if (d.length !== 1) { out.push(e); continue; }
+            const ax = d[0], key = ax + ':' + [0, 1, 2].filter(i => i !== ax).map(i => e[0][i].toFixed(4)).join(',');
+            if (!runs.has(key)) runs.set(key, { ax, p: e[0], iv: [] });
+            runs.get(key).iv.push([Math.min(e[0][ax], e[1][ax]), Math.max(e[0][ax], e[1][ax])]);
+          }
+          for (const r of runs.values()) {
+            r.iv.sort((a, b) => a[0] - b[0]);
+            const m = [];
+            for (const iv of r.iv) { const l = m[m.length - 1]; if (l && iv[0] <= l[1] + E) l[1] = Math.max(l[1], iv[1]); else m.push(iv.slice()); }
+            for (const iv of m) { const a = r.p.slice(), b = r.p.slice(); a[r.ax] = iv[0]; b[r.ax] = iv[1]; out.push([a, b]); }
+          }
+          for (const e of out) {
+            const a = at(u, e[0]), b = at(u, e[1]), A = [X(a[0]), Y(a[1])], B = [X(b[0]), Y(b[1])];
+            const L = Math.hypot(B[0] - A[0], B[1] - A[1]);
+            if (L < fs * 2.2) { seg(g, a, b, 'jde jdbrk'); continue; }
+            const d = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], n = [-d[1], d[0]], t = Math.min(fs * 0.7, L * 0.18), h = fs * 0.5;
+            const M2 = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], P2 = (k, j2) => [M2[0] + d[0] * k + n[0] * j2, M2[1] + d[1] * k + n[1] * j2];
+            const pts = [A, P2(-t, 0), P2(-t / 3, h), P2(t / 3, -h), P2(t, 0), B];
+            svgEl('polyline', { class: 'jde jdbrk', points: pts.map(q => q[0].toFixed(2) + ',' + q[1].toFixed(2)).join(' ') }, g);
+          }
+        };
         const poly = (g, pts, cls) => svgEl('polygon', { class: cls, points: pts.map(q => X(q[0]).toFixed(2) + ',' + Y(q[1]).toFixed(2)).join(' ') }, g);
         const seg = (g, a, b, cls) => svgEl('line', { class: cls, x1: X(a[0]).toFixed(2), y1: Y(a[1]).toFixed(2), x2: X(b[0]).toFixed(2), y2: Y(b[1]).toFixed(2) }, g);
         for (const u of order) {
           const g = svgEl('g', { class: 'jdp' + (u.p.isHardware ? ' hw' : '') }, svg);
           if (u.S.shaped) {
             // curves and angles: the exact faces, far to near, shaded by the way they face
+            const brk = [];
             for (const f of C.faces(u.S, cv).sort((a, b) => a.depth - b.depth)) {
               const ax = [0, 1, 2].reduce((m, i) => Math.abs(f.n[i]) > Math.abs(f.n[m]) ? i : m, 0);
               for (const v of f.polys) poly(g, v.map(q => at(u, q)), 'jdf jdf' + ax);
-              for (const e of f.edges) seg(g, at(u, e[0]), at(u, e[1]), 'jde');
+              for (const e of f.edges) if (cropped(u, e)) brk.push(e); else seg(g, at(u, e[0]), at(u, e[1]), 'jde');
             }
+            breaks(g, u, brk, fs);
             continue;
           }
           const S = u.S, G = [S.xs, S.ys, S.zs], N = [S.nx, S.ny, S.nz];
@@ -1405,6 +1630,7 @@ figcaption .zb button.one{width:auto;padding:0 4px}
           const cells = [];
           for (let i = 0; i < S.nx; i++) for (let j2 = 0; j2 < S.ny; j2++) for (let k = 0; k < S.nz; k++) if (full(i, j2, k)) cells.push([i, j2, k]);
           const rank = c => c.reduce((t, v, a) => t + (s[a] > 0 ? v : N[a] - 1 - v), 0);
+          const brk = [];
           cells.sort((a, b) => rank(a) - rank(b));
           for (const c of cells) {
             const faces = [];
@@ -1427,8 +1653,9 @@ figcaption .zb button.one{width:auto;padding:0 4px}
               faces.push({ q, cls: 'jdf jdf' + a + (inCut ? ' in' : ''), ed });
             }
             for (const f of faces) poly(g, f.q.map(p => at(u, p)), f.cls);
-            for (const f of faces) for (const e of f.ed) seg(g, at(u, e[0]), at(u, e[1]), 'jde');
+            for (const f of faces) for (const e of f.ed) if (cropped(u, e)) brk.push(e); else seg(g, at(u, e[0]), at(u, e[1]), 'jde');
           }
+          breaks(g, u, brk, fs);
         }
         const boxEdges = (g, u, b, cls) => {
           const P8 = [0, 1, 2, 3, 4, 5, 6, 7].map(n => [n & 1 ? b.max[0] : b.min[0], n & 2 ? b.max[1] : b.min[1], n & 4 ? b.max[2] : b.min[2]]);
@@ -1457,7 +1684,8 @@ figcaption .zb button.one{width:auto;padding:0 4px}
           if (L < fs * 0.25) return;
           const n = [sy / L, -sx / L], w = outward(c.m2), sgn = n[0] * w[0] + n[1] * w[1] >= 0 ? 1 : -1;
           const off = sgn * fs * 1.9 / K;
-          dim(svg, c.A2, c.B2, off, FT(b.max[a] - b.min[a]), fs * 0.85);
+          // a pictorial view foreshortens: the label gives the true size, not the drawn length
+          dim(svg, c.A2, c.B2, off, FT(b.max[a] - b.min[a]), fs * 0.85).setAttribute('data-pictorial', '');
           placed.push(c.m2);
           if (name) {
             const tx = X(c.m2[0]) + n[0] * sgn * fs * 3.3, ty = Y(c.m2[1]) + n[1] * sgn * fs * 3.3;
@@ -1518,53 +1746,70 @@ figcaption .zb button.one{width:auto;padding:0 4px}
           svgEl('circle', { cx: bx, cy: by, r }, g);
           svgEl('text', { x: bx, y: by, 'font-size': fs * 1.05 }, g).textContent = u.p.id;
         }
+        // a part cut off by the window says so under its balloon (its whole size is in the table)
+        used.forEach((u, i) => {
+          if (!u.crop.length) return;
+          const [bx, by] = balloons[i], r = fs * 0.95;
+          const below = !balloons.some((q, k) => k !== i && Math.abs(q[0] - bx) < r * 3 && q[1] > by && q[1] - by < r * 3.2);
+          svgEl('text', { class: 'jdpl', x: bx, y: below ? by + r * 1.75 : by - r * 1.75, 'font-size': fs * 0.75, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, svg).textContent = 'partial';
+        });
         return svg;
       }, fsFor(span[0] * K * 1.6, span[1] * K * 1.6, false), false);
       const sub = [problems.length ? 'check the model' : 'exploded', places > 1 ? places + ' places' : '', typical ? 'typical section' : ''].filter(Boolean).join(', ');
       const fig = figure(svg, jid + ' ' + title, sub, false, 1.8);
-      fig.classList.add('jd'); if (problems.length) fig.classList.add('jd-bad');
+      fig.classList.add('jd'); if (problems.length) fig.classList.add('jd-bad'); fig.id = 'jd-' + jid;
       fig.dataset.joint = ji;
-      fig.appendChild(T(jdTable(ids, spec, problems, held, j.note)));
+      const cut = used.filter(u => u.crop.length).map(u => u.p);
+      const tbl = T(jdTable(ids, spec, problems, held, j.note, cut));
+      if (cut.length) { const loc = locator(W, pr, cv); if (loc) { tbl.classList.add('hasloc'); tbl.prepend(loc); } }
+      fig.appendChild(tbl);
       figsOut.push(fig);
     });
     return figsOut;
   }
-  function jdTable(ids, spec, problems, held, note) {
+  function jdTable(ids, spec, problems, held, note, cut) {
     problems = [...new Set(problems)];
     const rows = [];
     for (const r of spec) { const same = rows.find(q => q.k === r.k && q.part === r.part && q.text === r.text); if (same) same.n++; else rows.push(Object.assign({ n: 1 }, r)); }
     spec = rows.map(r => Object.assign({}, r, { text: r.text + (r.n > 1 ? ' (' + r.n + ')' : '') }));
     return '<div class="jdt">' + (problems.length ? '<p class="jdx">' + problems.map(esc).join('<br>') + '</p>' : '') +
       '<table class="plain"><tbody>' + spec.map(r => '<tr><th>' + esc(r.k) + '</th><td>' + (r.part ? chip(r.part) + ' ' : '') + r.text + '</td></tr>').join('') +
-      '<tr><th>Parts</th><td>' + ids.map(chip).join('') + '</td></tr>' + (held ? '<tr><th>Held by</th><td>' + esc(held) + '</td></tr>' : '') +
+      '<tr><th>Parts</th><td>' + ids.map(chip).join('') + '</td></tr>' +
+      (held ? '<tr><th>Held by</th><td>' + esc(held) + '</td></tr>' : '') +
       '</tbody></table>' + (note ? '<p class="note">' + rich(note) + '</p>' : '') + '</div>';
   }
   {
     const jd = jointDetails();
     if (jd.length) {
       const bad = jd.filter(f => f.classList.contains('jd-bad')).length;
-      const js = sheet('Joint Details', '<p>Each joint on its own, drawn from the model with the parts pulled apart the way they go together. Sizes are what to cut.' + (bad ? ' <b class="jdx">' + bad + ' joint' + (bad > 1 ? 's' : '') + ' in red need' + (bad > 1 ? '' : 's') + ' a fix in the model before you cut.</b>' : '') + '</p><div class="figs" id="figs-jd"></div>');
+      const js = sheet('Joint Details', '<p>Each joint on its own, drawn from the model with the parts pulled apart the way they go together. Sizes are what to cut. Zigzag lines and the word “partial” mark a part the drawing cuts off; its whole size is in the cut list. Joints cut to the same sizes share one drawing.' + (bad ? ' <b class="jdx">' + bad + ' joint' + (bad > 1 ? 's' : '') + ' in red need' + (bad > 1 ? '' : 's') + ' a fix in the model before you cut.</b>' : '') + '</p><div class="figs" id="figs-jd"></div>');
       const host = js.querySelector('#figs-jd'); jd.forEach(f => host.appendChild(f));
     }
   }
 
   // ---- shopping list and shop cut list: what to buy, then every part sorted the way it is cut,
   //      rough and finished sizes side by side, ticked off in the shop (ticks stay in this browser) ----
-  const CL = C.cutList(M);
+  const CL = C.cutList(M, P);
   if (CL.length) {
-    const hwl = (P.hardware || []).map(h => '<li>' + (h.qty != null && h.qty !== '' ? '<b>' + esc(h.qty) + ' –</b> ' : '') + esc(h.item) + (h.source ? ' <span class="drawn">(' + esc(h.source) + ')</span>' : '') + '</li>');
-    const shop = '<div class="shop"><h3>Shopping List</h3><ul>' + BUY.map(b => '<li>' + buyLine(b) + ' <span class="drawn">' + (b.kind === 'sheet' ? '(as drawn)' : '(' + b.drawn + ' in the diagrams' + (b.glued ? ', counting strips to glue up ' + [...new Set(b.glued)].map(i => '#' + i).join(', ') : '') + ', plus spares)') + '</span></li>').join('') + hwl.join('') + '</ul></div>';
+    // the plan's hardware lines, then the screws, bolts, nuts and pegs the model draws that no line names, counted from the bores
+    const hwl = C.shoppingHardware(P).map(h => '<li' + (h.counted ? ' class="counted"' : '') + '>' + (h.qty != null && h.qty !== '' ? '<b>' + esc(h.qty) + ' –</b> ' : '') + esc(h.item) + (h.counted ? ' <span class="drawn">(counted from the model: ' + h.bores.map(esc).join(', ') + ')</span>' : h.source ? ' <span class="drawn">(' + esc(h.source) + ')</span>' : '') + '</li>');
+    const shop = '<div class="shop"><h3>Shopping List</h3><ul>' + BUY.map(b => '<li>' + buyLine(b) + ' <span class="drawn">' + (b.kind === 'sheet' ? '(as drawn)' : b.sold === 'bf' ? '(' + b.bf.toFixed(1) + ' bd ft in the diagrams, ' + Math.round(b.yield * 100) + '% ends up in parts' + (b.glued ? ', strips to glue up ' + b.glued.map(i => '#' + i).join(', ') : '') + ', plus spare)' : '(' + b.drawn + ' in the diagrams' + (b.glued ? ', counting strips to glue up ' + b.glued.map(i => '#' + i).join(', ') : '') + ', plus spares)') + '</span></li>').join('') + hwl.join('') + '</ul></div>';
     let last = null, body = '';
-    for (const r of CL) {
-      const k = r.stock + '|' + r.t + '|' + (r.p.material || '');
-      if (k !== last) { last = k; body += '<tr class="grp"><th colspan="7">' + (r.stock === 'sheet' ? F(r.t) + ' ' + esc(r.p.material || 'sheet') + ' (sheet)' : esc(C.nominal(r.t)) + ' ' + esc(r.p.material || '') + ' · mill to ' + F(r.t)) + '</th></tr>'; }
-      const id = esc(r.p.id), q = r.p.qty * r.layers;
+    for (const fr of foldLike(CL, r => r.p, r => [r.stock, r.t, r.layers, r.rough ? r.rough.t + 'x' + r.rough.w + 'x' + r.rough.l : ''].join('x'))) {
+      const r = fr.item;
+      const k = r.stock + '|' + (r.stock === 'sheet' ? r.t : r.rough.t) + '|' + (r.p.material || '');
+      if (k !== last) {
+        last = k;
+        const mill = [...new Set(CL.filter(x => x.stock === 'solid' && x.rough.t === r.rough.t && (x.p.material || '') === (r.p.material || '')).map(x => x.t))].sort((a, b) => b - a);
+        body += '<tr class="grp"><th colspan="7">' + (r.stock === 'sheet' ? F(r.t) + ' ' + esc(r.p.material || 'sheet') + ' (sheet)' : esc(C.quarterName(r.rough.t)) + ' ' + esc(r.p.material || '') + ' · mill to ' + mill.map(F).join(', ')) + '</th></tr>';
+      }
+      const id = esc(r.p.id), q = [r].concat(fr.more).reduce((a, x) => a + x.p.qty * x.layers, 0);
       const shaped = r.p.local ? C.measures(r.p).notes.map(esc).join(', ') : '';
       const notes = [r.layers > 1 ? 'Glue up from ' + r.layers + ' layers' : '', r.stock === 'sheet' && r.grain ? 'Face grain along the length' : '', shaped ? 'Shaped: ' + shaped + ' (see its layout)' : '', r.p.note ? rich(r.p.note) : ''].filter(Boolean).join(' · ');
-      body += '<tr data-part="' + id + '"><td><input type="checkbox" class="ck" data-ck="' + id + ':r" aria-label="Rough cut #' + id + '"></td><td><input type="checkbox" class="ck" data-ck="' + id + ':f" aria-label="Final size #' + id + '"></td><td class="nm"><span class="n">' + id + '</span>' + esc(r.p.name) + (notes ? '<div class="note">' + notes + '</div>' : '') + '</td><td>' + q + '</td>' +
-        '<td class="d rough">' + (r.stock === 'sheet' ? '—' : F(r.rough.t) + ' x ' + F(r.rough.w) + ' x ' + F(r.rough.l)) + '</td><td class="d">' + F(r.t) + ' x ' + F(r.p.w) + ' x ' + F(r.p.l) + '</td></tr>';
+      body += '<tr data-part="' + id + '"><td><input type="checkbox" class="ck" data-ck="' + id + ':r" aria-label="Rough cut #' + id + '"></td><td><input type="checkbox" class="ck" data-ck="' + id + ':f" aria-label="Final size #' + id + '"></td><td class="nm"><span class="n">' + id + '</span>' + esc(r.p.name) + moreLike(fr.more, x => x.p) + (notes ? '<div class="note">' + notes + '</div>' : '') + '</td><td>' + q + '</td>' +
+        '<td class="d rough' + (r.stock === 'sheet' ? ' na' : '') + '">' + (r.stock === 'sheet' ? '—' : F(r.rough.t) + ' x ' + F(r.rough.w) + ' x ' + F(r.rough.l)) + '</td><td class="d">' + F(r.t) + ' x ' + F(r.p.w) + ' x ' + F(r.p.l) + '</td></tr>';
     }
-    const cls = sheet('Shop Cut List', shop + '<p class="note" style="font-size:.95rem">Sorted by stock and thickness, then widest to narrowest, then longest to shortest, so parts that share a saw setup sit together. Rough sizes add ' + (P.cutting_note ? 'the milling allowance' : '1" in length and ¼" in width') + ' on solid stock. Tick <b>R</b> when the blank is cut and <b>F</b> at finished size; ticks are kept in this browser.</p>' +
+    const cls = sheet('Shop Cut List', shop + '<p class="note" style="font-size:.95rem">Sorted by stock and thickness, then widest to narrowest, then longest to shortest, so parts that share a saw setup sit together. Rough sizes add ' + (P.cutting_note ? 'the milling allowance' : '1" in length and ¼" in width') + ' on solid stock; thinner parts are planed from the stock in their group. Tick <b>R</b> when the blank is cut and <b>F</b> at finished size; ticks are kept in this browser.</p>' +
       '<div class="tw"><table class="cl"><thead><tr><th title="Rough cut">R</th><th title="Final size">F</th><th>Part</th><th>Qty</th><th>Rough T x W x L</th><th>Finished T x W x L</th></tr></thead><tbody>' + body + '</tbody></table></div>');
     const ticks = store.get();
     const paint = tr => { const b = tr.querySelectorAll('.ck'); tr.classList.toggle('done', b.length === 2 && b[0].checked && b[1].checked); };
@@ -1575,46 +1820,131 @@ figcaption .zb button.one{width:auto;padding:0 4px}
 
   // ---- cutting diagrams ----
   const L = C.layouts(M, P);
+  const partById = Object.fromEntries((M.parts || []).map(p => [p.id, p]));
+  // label widths in drawing units, measured in the label's own font so labels can be kept apart
+  const measure = document.createElement('canvas').getContext('2d');
+  const numFont = (getComputedStyle(document.documentElement).getPropertyValue('--f-num') || 'sans-serif').trim();
+  const textW = (t, f, wt) => { measure.font = (wt || 600) + ' ' + f + 'px ' + numFont; return measure.measureText(t).width * 1.04; };
   if (L.length) {
-    const cs = sheet('Cutting Diagrams', '<p class="note" style="font-size:.95rem">' + esc(P.cutting_note || 'Rough-cut blanks include 1" extra length and ¼" extra width on solid stock for milling to final size. Grain runs the length of each board. White areas are offcuts.') + '</p>' +
-      (L.some(g => g.kind === 'sheet') ? '<div class="lgd"><span><span class="r">1, 2, 3…</span> cut order on each sheet: rip it into strips first, then crosscut each strip, then trim.</span><span>Arrows show face-grain direction; those parts can’t be turned to fit.</span></div>' : '') +
+    const cs = sheet('Cutting Diagrams', '<p class="note" style="font-size:.95rem">' + esc(P.cutting_note || 'Rough-cut blanks include 1" extra length and ¼" extra width on solid stock for milling to final size. Solid wood is grouped by the rough stock it comes from and planed to each part’s thickness. Boards are drawn at the width and length that waste least: pick boards at least that wide and long. Grain runs the length of each board. White areas are offcuts.') + '</p>' +
+      '<div class="lgd"><span><span class="r">1, 2, 3…</span> cut order on each board and sheet: rip it into strips first, then crosscut each strip' + (L.some(g => g.kind === 'sheet') ? ', then trim' : '') + '.</span>' + (L.some(g => g.kind === 'sheet') ? '<span>Arrows show face-grain direction; those parts can’t be turned to fit.</span>' : '') + (L.some(g => g.strips && g.strips.length) ? '<span>Strips marked 1/3, 2/3… edge-glue into one wide part.</span>' : '') + '</div>' +
       '<div class="figs" id="figs-cut"></div><div class="tw" id="bf"></div>', false);
     const ce = cs.querySelector('#figs-cut');
     for (const g of L) {
-      const svg = newSVG();
+      // boards stack in one drawing; each sheet gets its own, so a sheet prints as large as the page allows
+      const perSheet = g.kind === 'sheet' && g.boards.length > 1;
+      const title = g.kind === 'board' ? C.quarterName(g.t) + ' ' + (g.material || '') + ' Cutting Diagram' + (g.finished.length > 1 || g.finished[0] !== g.t ? ' (plane to ' + g.finished.map(FT).join(', ') + ')' : '') : FT(g.t) + ' ' + (g.material || '') + ' Cutting Diagram';
+      const ftIn = l => { const f = l / 12; return Math.abs(f - Math.round(f)) < 0.01 ? Math.round(f) + '′' : FT(l); };
+      const size = g.kind === 'sheet' ? FT(g.stock.w) + ' × ' + FT(g.stock.l) + ' sheet' : '';
+      let svg = newSVG();
       let y = 0;
-      const sw = g.stock.l, sh = g.stock.w;
       g.boards.forEach((bd, i) => {
+        // each board is drawn at its own width and length (solid wood is bought to fit)
+        const sw = bd.l, sh = bd.w;
+        if (perSheet && i > 0) { ce.appendChild(figure(svg, title, 'Sheet ' + i + ' of ' + g.boards.length + ' · ' + size, true, 14)); svg = newSVG(); y = 0; }
         const gy = y;
         svgEl('rect', { class: 'board', x: 0, y: gy * K, width: sw * K, height: sh * K }, svg);
+        // Pieces, balloons and grain first; then every label goes where it touches no line, balloon,
+        // arrow, cut number or other label. A piece too small to hold its label lists it under the board.
+        const keep = [], jobs = [];
+        const box = (x, y, w, h) => ({ x, y, w, h });
+        const hits = (r, q) => r.x < q.x + q.w && q.x < r.x + r.w && r.y < q.y + q.h && q.y < r.y + r.h;
         for (const it of bd.items) {
           const gg = svgEl('g', { 'data-part': it.pc.id }, svg);
-          svgEl('rect', { class: 'piece', x: it.x * K, y: (gy + it.y) * K, width: it.pc.l * K, height: it.pc.w * K }, gg);
-          const cr = Math.min(it.pc.w * K * .36, it.pc.l * K * .36, 13), cx = (it.x + it.pc.l / 2) * K, cy = (gy + it.y + it.pc.w / 2) * K;
-          const cg = svgEl('g', { class: 'callout' }, gg);
-          svgEl('circle', { cx, cy, r: cr }, cg);
-          svgEl('text', { x: cx, y: cy, 'font-size': cr * (String(it.pc.label).length > 2 ? .8 : 1.05) }, cg).textContent = it.pc.label;
-          // face grain on sheet parts: an arrow under the balloon, along the sheet's length
-          if (g.kind === 'sheet' && it.pc.grain && it.pc.w * K > cr * 2 + 26 && it.pc.l > 6) {
-            const gl = Math.min(it.pc.l * 0.5, 14) * K / 2, gy2 = cy + cr + Math.min(12, (it.pc.w * K / 2 - cr) * 0.55);
-            grainArrow(gg, cx - gl, gy2, cx + gl, gy2, 11);
-          }
+          const px = it.x * K, py = (gy + it.y) * K, pw = it.pc.l * K, ph = it.pc.w * K;
+          svgEl('rect', { class: 'piece', x: px, y: py, width: pw, height: ph }, gg);
+          const cr = Math.min(ph * .36, pw * .36, 13), cx = px + pw / 2, cy = py + ph / 2;
+          const nm = ((partById[it.pc.id] || {}).name || '') + (it.pc.strip ? ' strip ' + it.pc.strip : '');
+          jobs.push({ it, gg, px, py, pw, ph, cr, cx, cy, nm, dim: FT(it.pc.l) + ' × ' + FT(it.pc.w) + (g.kind === 'board' && g.finished.length > 1 ? ' · ' + FT(it.pc.ft) + ' thick' : '') });
         }
         // cut order, as red lines numbered where the saw starts; cut 1 is the first cut
         for (const c of (bd.cuts || [])) {
           svgEl('line', { class: 'cutl' + (c.n === 1 ? ' first' : ''), x1: c.x1 * K, y1: (gy + c.y1) * K, x2: c.x2 * K, y2: (gy + c.y2) * K }, svg);
-          const tx = c.kind === 'cross' ? c.x1 * K + 4 : c.x1 * K + 6, ty = c.kind === 'cross' ? (gy + c.y1) * K + 14 : (gy + c.y1) * K - 4;
-          svgEl('text', { class: 'cutn', x: tx, y: ty, 'font-size': 13 }, svg).textContent = c.n === 1 ? '1 First cut' : String(c.n);
+          let tx = c.kind === 'cross' ? c.x1 * K + 4 : c.x1 * K + 6, ty = c.kind === 'cross' ? (gy + c.y1) * K + 14 : (gy + c.y1) * K - 4;
+          const txt = c.n === 1 ? '1 First cut' : String(c.n), tw = textW(txt, 13, 700);
+          // two cuts that start side by side: step the later number along its cut until it is clear
+          for (let k = 0; k < 6 && keep.some(q => hits(box(tx - 2, ty - 12, tw + 4, 16), q)); k++) { if (c.kind === 'cross') ty += 15; else tx += tw + 8; }
+          svgEl('text', { class: 'cutn', x: tx, y: ty, 'font-size': 13 }, svg).textContent = txt;
+          keep.push(box(tx - 2, ty - 12, tw + 4, 16));
         }
-        y += sh + Math.max(2, sh * .35);
+        const legend = [];
+        for (const j of jobs) {
+          const sets = j.nm ? [[j.nm, j.dim], [j.nm + ' · ' + j.dim]] : [[j.dim]];
+          const inner = box(j.px + 3, j.py + 3, j.pw - 6, j.ph - 6);
+          const inside = r => r.x >= inner.x && r.y >= inner.y && r.x + r.w <= inner.x + inner.w && r.y + r.h <= inner.y + inner.h;
+          const ball = () => box(j.cx - j.cr - 2, j.cy - j.cr - 2, j.cr * 2 + 4, j.cr * 2 + 4);
+          let done = null;
+          // the balloon sits in the middle; when the label won't fit beside it there, it moves to the
+          // piece's left end to give the label the rest of the length
+          const homes = [j.cx, j.px + j.cr + 10, j.px + j.cr + 34, j.px + j.pw - j.cr - 10].filter((x, i) => i === 0 || Math.abs(x - j.cx) > 10);
+          for (const hx of homes) {
+          j.cx = hx;
+          if (hx !== homes[0] && (!inside(ball()) || keep.some(q => hits(ball(), q)))) continue;
+          keep.push(ball());
+          // bigger type on bigger pieces, so a sheet's labels read at arm's length
+          for (let f = Math.max(12, Math.min(20, Math.round(Math.min(j.pw, j.ph) / 14))); f >= 8 && !done; f--) for (const lines of sets) {
+            const lh = f * 1.2, h = lines.length * lh, w = Math.max(...lines.map((t, li) => textW(t, f, li === 0 && lines.length > 1 ? 700 : 600)));
+            const spots = [
+              [j.cx - w / 2, j.cy - j.cr - 4 - h, 'middle'],     // above the balloon
+              [j.cx + j.cr + 6, j.cy - h / 2, 'start'],          // right of it
+              [j.cx - j.cr - 6 - w, j.cy - h / 2, 'end'],        // left of it
+              [j.cx - w / 2, j.cy + j.cr + 4, 'middle']          // below it
+            ];
+            for (const [x, y0, anchor] of spots) {
+              const r = box(x - 1, y0 - 1, w + 2, h + 2);
+              if (!inside(r) || keep.some(q => hits(r, q))) continue;
+              const ax = anchor === 'middle' ? x + w / 2 : anchor === 'start' ? x : x + w;
+              const lg = svgEl('g', { class: 'plabel' }, j.gg);
+              lines.forEach((t, li) => svgEl('text', { class: 'pdim' + (li === 0 && lines.length > 1 ? ' pdim--name' : ''), x: ax, y: y0 + li * lh + f * 0.92, 'font-size': f, style: 'text-anchor:' + anchor }, lg).textContent = t);
+              keep.push(r); done = true; break;
+            }
+            if (done) break;
+          }
+          if (done) break;
+          keep.pop();
+          }
+          if (!done) { j.cx = homes[0]; keep.push(ball()); }
+          const cg = svgEl('g', { class: 'callout' }, j.gg);
+          svgEl('circle', { cx: j.cx, cy: j.cy, r: j.cr }, cg);
+          svgEl('text', { x: j.cx, y: j.cy, 'font-size': j.cr * (String(j.it.pc.label).length > 2 ? .8 : 1.05) }, cg).textContent = j.it.pc.label;
+          if (!done && !legend.some(e => e.j.it.pc.id === j.it.pc.id && e.j.dim === j.dim)) legend.push({ j });
+          // face grain on sheet parts: an arrow along the sheet's length, under the balloon or wherever
+          // it clears the label; shorter if it must be
+          if (g.kind === 'sheet' && j.it.pc.grain && j.it.pc.l > 6) {
+            const full = Math.min(j.it.pc.l * 0.5, 14) * K / 2;
+            const ys = [j.cy + j.cr + Math.min(12, (j.ph / 2 - j.cr) * 0.55)];
+            for (let yy = j.py + j.ph - 6; yy > j.py + 12; yy -= 4) ys.push(yy);
+            const xs = [j.cx, j.px + j.pw / 2, j.px + j.pw * 0.75, j.px + j.pw * 0.25];
+            let ok = false;
+            for (const fs of [11, 8]) { for (const gl of [full, full * 0.6, full * 0.35]) { for (const gx of xs) { for (const gy2 of ys) {
+              const r = box(gx - gl - 6, gy2 - fs * 1.1, gl * 2 + 12, fs * 1.1 + 5);
+              if (!inside(r) || keep.some(q => hits(r, q))) continue;
+              grainArrow(j.gg, gx - gl, gy2, gx + gl, gy2, fs); keep.push(r); ok = true; break;
+            } if (ok) break; } if (ok) break; } if (ok) break; }
+          }
+        }
+        // the pieces too small to label: balloon, name and size in rows under the board
+        let ly = (gy + sh) * K + 10, lx = 0;
+        if (legend.length) ly += 2;
+        for (const { j } of legend) {
+          const t = (j.nm ? j.nm + ' · ' : '') + j.dim, f = 11, r = 7, w = r * 2 + 5 + textW(t, f, 600);
+          if (lx > 0 && lx + w > sw * K) { lx = 0; ly += 20; }
+          const lg = svgEl('g', { 'data-part': j.it.pc.id, class: 'plegend' }, svg), cg = svgEl('g', { class: 'callout' }, lg);
+          svgEl('circle', { cx: lx + r, cy: ly + r, r }, cg);
+          svgEl('text', { x: lx + r, y: ly + r, 'font-size': r * (String(j.it.pc.label).length > 2 ? .8 : 1.05) }, cg).textContent = j.it.pc.label;
+          svgEl('text', { class: 'pdim', x: lx + r * 2 + 5, y: ly + r + f * 0.36, 'font-size': f, style: 'text-anchor:start' }, lg).textContent = t;
+          lx += w + 22;
+        }
+        const legendIn = legend.length ? (ly + 20) / K - (gy + sh) : 0;
+        y += sh + Math.max(2, sh * .35, legendIn + 1.5);
       });
-      const title = FT(g.t) + ' ' + (g.material || '') + ' Cutting Diagram' + (g.kind === 'board' ? ' (' + C.nominal(g.t) + ' stock)' : '');
-      const sub = g.boards.length + ' × ' + (g.kind === 'sheet' ? FT(g.stock.w) + ' × ' + FT(g.stock.l) + ' sheet' : FT(g.stock.w) + ' × ' + FT(g.stock.l) + ' board') + (g.boards.length > 1 ? 's' : '');
+      const sub = g.kind === 'board' ? g.boards.length + ' board' + (g.boards.length > 1 ? 's' : '') + ', ' + g.boards.map(bd => FT(bd.w) + ' × ' + ftIn(bd.l)).join(', ') + ' · ' + g.bf.toFixed(1) + ' bd ft, ' + Math.round(g.yield * 100) + '% ends up in parts' : perSheet ? 'Sheet ' + g.boards.length + ' of ' + g.boards.length + ' · ' + size : g.boards.length + ' × ' + size + (g.boards.length > 1 ? 's' : '');
       ce.appendChild(figure(svg, title, sub, true, 14));
       if (g.fail.length) ce.appendChild(T('<p class="note" style="color:var(--bad)">Too big for this stock, needs a glue-up or wider stock: ' + g.fail.map(f => '#' + esc(f.id)).join(', ') + '</p>'));
     }
-    const lum = C.lumberStats(M);
-    if (lum.length) cs.querySelector('#bf').innerHTML = '<table class="plain"><thead><tr><th>Finished</th><th>Stock</th><th>Material</th><th>Board feet (net)</th><th>Buy (+30%)</th><th>Parts</th></tr></thead><tbody>' + lum.map(r => '<tr><td>' + F(r.t) + '</td><td>' + C.nominal(r.t) + '</td><td>' + esc(r.material) + '</td><td>' + r.bf.toFixed(1) + '</td><td>' + (r.bf * 1.3).toFixed(1) + '</td><td>' + r.parts.map(chip).join('') + '</td></tr>').join('') + '</tbody></table>';
+    // board feet per rough stock: in the finished parts, as drawn, how much of it ends up in parts, and what to buy
+    const lum = BUY.filter(b => b.sold === 'bf');
+    if (lum.length) cs.querySelector('#bf').innerHTML = '<table class="plain"><thead><tr><th>Stock</th><th>Material</th><th>In the parts</th><th>In the diagrams</th><th>Used</th><th>Buy</th><th>Parts</th></tr></thead><tbody>' + lum.map(r => '<tr><td>' + C.quarterName(r.t) + '</td><td>' + esc(r.material) + '</td><td>' + r.net.toFixed(1) + ' bd ft</td><td>' + r.bf.toFixed(1) + ' bd ft</td><td>' + Math.round(r.yield * 100) + '%</td><td>' + esc(r.qty) + '</td><td>' + r.parts.map(chip).join('') + '</td></tr>').join('') + '</tbody></table>';
   }
 
   // ---- build steps, with "don't" panels at the steps people get wrong, and the finishing schedule ----
@@ -1633,7 +1963,7 @@ figcaption .zb button.one{width:auto;padding:0 4px}
     if (fin) {
       const rows = (fin.steps || []).map((f, i) => '<tr><td class="n">' + (i + 1) + '</td><td><b>' + esc(f.step || '') + '</b>' + (f.note ? '<div class="note">' + rich(f.note) + '</div>' : '') + '</td><td>' + esc(f.product || '') + '</td><td>' + esc(f.method || '') + '</td><td>' + esc(f.dry || '') + '</td></tr>').join('');
       bs.querySelector('.inner').appendChild(T('<div class="callbox"><h3>Finishing Schedule' + (fin.title ? ' <small>' + esc(fin.title) + '</small>' : '') + '</h3>' + (fin.note ? '<p style="margin:4px 0 8px">' + rich(fin.note) + '</p>' : '') +
-        (rows ? '<div class="tw"><table class="plain"><thead><tr><th>No.</th><th>Step</th><th>Product</th><th>How</th><th>Dry / recoat</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '') + '</div>'));
+        (rows ? '<div class="tw"><table class="plain ftab"><thead><tr><th>No.</th><th>Step</th><th>Product</th><th>How</th><th>Dry / recoat</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '') + '</div>'));
     }
   }
 
@@ -1644,27 +1974,43 @@ figcaption .zb button.one{width:auto;padding:0 4px}
   }
 
   // ---- revisions, adversarial review, live model check ----
-  const R = C.check(P);
   const vclass = v => 'v-' + String(v || 'pass').toLowerCase();
-  let rv = '';
-  for (const r of (P.revisions || [])) {
+  // What a builder needs first: the stamp, anything still open, and what to watch. Checks that passed
+  // (most of them proved by the model, or carried forward unchanged) and earlier revisions fold away.
+  const passed = k => /^(pass|passed|fixed|ok)$/i.test(String(k.result || 'pass'));
+  const crow = k => '<tr><td>' + rich(k.check) + '</td><td>' + rich(k.evidence || '') + '</td><td><span class="verdict ' + vclass(k.result) + '">' + esc(k.result) + '</span></td></tr>';
+  const ctable = ks => '<div class="tw" style="margin-top:6px"><table class="plain"><thead><tr><th>Check</th><th>Finding</th><th>Result</th></tr></thead><tbody>' + ks.map(crow).join('') + '</tbody></table></div>';
+  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  const tally = { all: 0, open: 0 };
+  const revHTML = (r, count) => {
     const reviews = (P.review || []).filter(x => x.rev === r.rev);
-    rv += '<div class="rev"><h3>Rev ' + esc(r.rev) + ' <small>' + esc(r.date || '') + ' · ' + esc(r.summary || '') + '</small></h3>';
+    let h = '<div class="rev"><h3>Rev ' + esc(r.rev) + ' <small>' + esc(r.date || '') + ' · ' + esc(r.summary || '') + '</small></h3>';
     for (const c of (r.changes || [])) {
       const rw = reviews.find(x => x.change === c.id) || {};
-      rv += '<div class="callbox"><h3>' + esc(c.id) + ' · ' + esc(c.summary) + ' <span class="verdict ' + vclass(rw.verdict) + '">' + esc(rw.verdict || 'not reviewed') + '</span></h3>' +
+      const ks = rw.checks || [], open = ks.filter(k => !passed(k)), ok = ks.filter(passed);
+      if (count) { tally.all += ks.length; tally.open += open.length; }
+      const proved = ok.filter(k => /^Proved by the model check/.test(k.evidence || '')).length, carried = ok.filter(k => /^Carried forward/.test(k.evidence || '')).length;
+      const bits = [proved ? proved + ' proved by the model check' : '', carried ? carried + ' carried forward unchanged' : ''].filter(Boolean).join(', ');
+      h += '<div class="callbox"><h3>' + esc(c.id) + ' · ' + esc(c.summary) + ' <span class="verdict ' + vclass(rw.verdict) + '">' + esc(rw.verdict || 'not reviewed') + '</span></h3>' +
         (c.reason ? '<p class="note">' + rich(c.reason) + '</p>' : '') +
         (c.parts ? '<p>Touches ' + c.parts.map(String).map(chip).join('') + (rw.mates ? ' · mates ' + rw.mates.map(String).map(chip).join('') : '') + '</p>' : '') +
-        (rw.checks ? '<div class="tw" style="margin-top:6px"><table class="plain"><thead><tr><th>Check</th><th>Finding</th><th>Result</th></tr></thead><tbody>' + rw.checks.map(k => '<tr><td>' + rich(k.check) + '</td><td>' + rich(k.evidence || '') + '</td><td><span class="verdict ' + vclass(k.result) + '">' + esc(k.result) + '</span></td></tr>').join('') + '</tbody></table></div>' : '') +
+        (open.length ? ctable(open) : '') +
+        (ok.length ? '<details class="fold"><summary>' + plural(ok.length, 'check') + ' passed' + (bits ? ' <small>(' + bits + ')</small>' : '') + '</summary>' + ctable(ok) + '</details>' : '') +
         '</div>';
     }
-    rv += '</div>';
-  }
+    return h + '</div>';
+  };
+  const revs = P.revisions || [];
+  const curRev = revs.some(r => String(r.rev) === String(meta.rev)) ? String(meta.rev) : revs.length ? String(revs.map(r => String(r.rev)).sort().pop()) : null;
+  const nowRevs = revs.filter(r => String(r.rev) === curRev), oldRevs = revs.filter(r => String(r.rev) !== curRev);
+  let rv = nowRevs.map(r => revHTML(r, true)).join('');
+  if (rv && tally.all) rv = '<p class="revsum"><b>Rev ' + esc(curRev) + ':</b> ' + plural(tally.all, 'check') + ' by the Foreman, ' + (tally.open ? '<b>' + tally.open + ' still open</b>, listed first.' : 'all passed or fixed.') + '</p>' + rv;
+  if (oldRevs.length) rv += '<details class="fold"><summary>Earlier revisions <small>(' + oldRevs.map(r => 'Rev ' + esc(r.rev)).join(', ') + ')</small></summary>' + oldRevs.map(r => revHTML(r, false)).join('') + '</details>';
   const li = (cls, label, msg, parts) => '<li><span class="verdict ' + cls + '">' + label + '</span><span>' + esc(msg) + ' ' + (parts || []).map(String).map(chip).join('') + '</span></li>';
-  const live = '<ul class="checks">' + R.errors.map(e => li('v-error', 'Error', e.msg, e.parts)).join('') + R.warnings.map(e => li('v-warn', 'Check', e.msg, e.parts)).join('') + R.passes.map(e => li('v-pass', 'Pass', e.msg)).join('') + '</ul>';
-  sheet('Revisions & Review', '<p>Every change to this plan gets an adversarial review: each change is walked against the parts it touches and the parts those mate with, and the geometry is re-checked by the model below. A change ships when every line passes or is fixed.</p>' +
+  const live = R => '<ul class="checks">' + R.errors.map(e => li('v-error', 'Error', e.msg, e.parts)).join('') + R.warnings.map(e => li('v-warn', 'Check', e.msg, e.parts)).join('') + '</ul>' + (R.passes.length ? '<details class="fold"><summary>' + R.passes.length + ' model check' + (R.passes.length === 1 ? '' : 's') + ' pass</summary><ul class="checks">' + R.passes.map(e => li('v-pass', 'Pass', e.msg)).join('') + '</ul></details>' : '');
+  const rs = sheet('Revisions & Review', '<p>The Foreman reviews every change against the parts it touches, and the model below re-checks the geometry. Anything still open is listed first; checks that passed fold away.</p>' +
     (rv || '<p class="note">No revisions yet.</p>') +
-    '<div class="rev"><h3>Model check <small>recomputed from the drawing data each time this page loads</small></h3>' + live + '</div>');
+    '<div class="rev"><h3>Model check <small>recomputed from the drawing data each time this page loads</small></h3><div class="livecheck"><p class="note">Checking the model…</p></div></div>');
 
   // page numbers
   sheets.forEach((s, i) => { s.querySelectorAll('.pg').forEach(e => e.textContent = String(i + 1)); if (i % 2) s.classList.add('even'); });
@@ -1689,7 +2035,30 @@ figcaption .zb button.one{width:auto;padding:0 4px}
   document.addEventListener('focusin', e => { const r = e.target.closest && e.target.closest('tr[data-part]'); if (r) bus.hover(r.dataset.part); });
   bus.hovers.push(id => { document.querySelectorAll('.mlx g.hv').forEach(x => x.classList.remove('hv')); if (id != null) document.querySelectorAll('.mlx g[data-part="' + CSS.escape(id) + '"]').forEach(x => x.classList.add('hv')); });
   document.addEventListener('mouseover', e => { const g = e.target.closest && e.target.closest('svg.dw g[data-part]'); if (g && g.dataset.part && !bus.sel) { document.querySelectorAll('svg.dw g.hi').forEach(x => x.classList.remove('hi')); document.querySelectorAll('svg.dw g[data-part="' + CSS.escape(g.dataset.part) + '"]').forEach(x => x.classList.add('hi')); } });
-  window.PlanModel = M; window.PlanCheck = R;
+  window.PlanModel = M;
+
+  // The model check runs after the page has drawn, so a big shaped plan (thousands of lattice cells)
+  // never holds up the drawings. It runs in a worker when the browser allows one, so the page stays
+  // responsive meanwhile, and on the page otherwise. window.PlanChecked resolves with the result (the
+  // PDF makers wait for it); window.PlanCheck holds it once done.
+  const slot = rs.querySelector('.livecheck');
+  const show = R => { window.PlanCheck = R; slot.innerHTML = live(R); return R; };
+  const here = () => new Promise(done => setTimeout(() => {
+    try { done(show(C.check(P))); } catch (e) { slot.innerHTML = '<p class="note">The model check could not run: ' + esc(e && e.message || String(e)) + '</p>'; done(null); }
+  }, 0));
+  const inWorker = () => new Promise((done, fail) => {
+    const src = [...document.scripts].map(x => x.textContent).find(t => t.startsWith('/* plan-core.js'));
+    if (!src || typeof Worker === 'undefined' || typeof Blob === 'undefined') return fail();
+    const slim = 'const slim = m => ({ code: m.code, msg: m.msg, parts: m.parts || [] });';
+    const body = src + '\n' + slim + '\nonmessage = e => { let R; try { R = PlanCore.check(e.data); } catch (err) { postMessage({ error: String(err && err.message || err) }); return; } postMessage({ errors: R.errors.map(slim), warnings: R.warnings.map(slim), passes: R.passes.map(slim) }); };';
+    let w, url;
+    try { url = URL.createObjectURL(new Blob([body], { type: 'text/javascript' })); w = new Worker(url); } catch (e) { return fail(); }
+    const end = () => { w.terminate(); URL.revokeObjectURL(url); };
+    w.onmessage = e => { end(); if (e.data && e.data.error) { slot.innerHTML = '<p class="note">The model check could not run: ' + esc(e.data.error) + '</p>'; done(null); } else done(show(e.data)); };
+    w.onerror = e => { if (e && e.preventDefault) e.preventDefault(); end(); fail(); };
+    try { w.postMessage(P); } catch (e) { end(); fail(); }
+  });
+  window.PlanChecked = new Promise(r => { requestAnimationFrame(() => setTimeout(r, 0)); setTimeout(r, 250); }).then(() => inWorker().catch(here));
 })();
 </script>
 <script>
@@ -1719,6 +2088,7 @@ figcaption .zb button.one{width:auto;padding:0 4px}
   }
   async function make() {
     out.textContent = 'Making the PDF…';
+    if (window.PlanChecked) await window.PlanChecked;
     if (!window.html2canvas || !window.jspdf) for (const u of LIBS) await load(u);
     document.documentElement.classList.add('printing');
     window.dispatchEvent(new Event('resize'));
@@ -1814,6 +2184,10 @@ import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 
 const P = window.PLAN, C = window.PlanCore, M = window.PlanModel, bus = window.PlanBus;
+// pages built before the stack and anti-collision passes get them here: a tall stack of parts resting on
+// each other comes off as one block, and no two parts overlap at full explode
+if (C.unstack) C.unstack(M);
+if (C.separate) C.separate(M, { fixed: () => true });
 const canvas = document.getElementById('gl'), ov = document.getElementById('ov'), tip = document.getElementById('tip'), viewer = document.getElementById('viewer');
 const css = () => getComputedStyle(document.documentElement);
 const tok = k => css().getPropertyValue(k).trim();
@@ -1844,7 +2218,7 @@ viewer.addEventListener('pointerleave', () => { armed = false; });
 canvas.addEventListener('wheel', e => { if (!armed && !e.ctrlKey && !e.metaKey) e.stopImmediatePropagation(); }, { capture: true });
 
 // materials: a flat tint per face direction, a little darker on end grain, like a hand-shaded plate
-const MATS = Object.assign({ wood: { color: '#f2e38a' }, hardware: { color: '#c5c2be' } }, P.materials || {});
+const MATS = Object.assign({ wood: { color: '#f1dfae' }, hardware: { color: '#d9dee1' } }, P.materials || {});
 // shading like the magazine's hand-coloured plates: lit tops go pale, faces turned away go to amber, not grey
 const LIT = new THREE.Color('#ffffff'), AMBER = new THREE.Color('#c98a3e'), GREY = new THREE.Color('#6d6a66');
 const SHADE = { '2,1': [LIT, 0.4], '1,-1': [null, 0], '0,-1': [1, 0.38], '0,1': [1, 0.5], '1,1': [1, 0.55], '2,-1': [1, 0.65] };
@@ -1915,7 +2289,7 @@ for (const p of M.parts) {
     const mesh = new THREE.Mesh(g, mat);
     const lg = new LineSegmentsGeometry();
     lg.setPositions(S.edges.flatMap(e => [...e[0], ...e[1]]));
-    const lmat = new LineMaterial({ color: new THREE.Color(tok('--ink') || '#231f20'), linewidth: 1.5, transparent: true });
+    const lmat = new LineMaterial({ color: new THREE.Color(tok('--ink') || '#2b3a42'), linewidth: 1.5, transparent: true });
     lineMats.push(lmat);
     const lines = new LineSegments2(lg, lmat);
     const group = new THREE.Group(); group.add(mesh); group.add(lines); root.add(group);
@@ -1927,9 +2301,28 @@ for (const p of M.parts) {
   }
 }
 
+// stand-ins (plan.standins): what the piece holds or sits beside (a TV, a mattress, a person for scale),
+// ghosted in place. Never parts: no cut list, no lumber, no checks. They fade out as the parts explode.
+const standins = [];
+for (const sd of (P.standins || [])) {
+  const b = (sd.box || []).map(v => C.parseLen(v));
+  if (b.length !== 6 || b.some(v => !isFinite(v)) || b[3] <= 0 || b[4] <= 0 || b[5] <= 0) continue;
+  const g = new THREE.BoxGeometry(b[3], b[4], b[5]);
+  const mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: new THREE.Color('#8fa3b3'), transparent: true, opacity: 0.16, depthWrite: false }));
+  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineDashedMaterial({ color: new THREE.Color('#5d7486'), dashSize: 1.2, gapSize: 0.8, transparent: true, opacity: 0.8 }));
+  edges.computeLineDistances();
+  const group = new THREE.Group(); group.add(mesh); group.add(edges);
+  group.position.set(b[0] + b[3] / 2, b[1] + b[4] / 2, b[2] + b[5] / 2);
+  group.userData.standin = sd.name || 'Stand-in';
+  root.add(group); standins.push(group);
+}
+
+let showStandins = standins.length > 0;
+
 // bounds of assembled + exploded positions, for framing
 const bounds = new THREE.Box3();
 for (const r of inst) { const b = r.I.solid.bbox; for (const t of [0, 1]) { bounds.expandByPoint(new THREE.Vector3(...b.min).addScaledVector(r.ex, t)); bounds.expandByPoint(new THREE.Vector3(...b.max).addScaledVector(r.ex, t)); } }
+for (const g of standins) bounds.expandByObject(g);
 const sphere = bounds.getBoundingSphere(new THREE.Sphere());
 
 const VIEWS = Object.assign({ 'Front right': [1, -1.15, 0.9], 'Front left': [-1, -1.15, 0.9], 'Rear': [0.9, 1.2, 0.8], 'Top': [0.0001, -0.0001, 1], 'Front': [0, -1, 0.0001] }, (P.view && P.view.presets) || {});
@@ -1983,6 +2376,7 @@ function apply() {
   const nStage = Math.max(0, ...inst.map(r => r.stage)) + 1;
   const shown = stepIdx >= 0 ? new Set(steps.slice(0, stepIdx + 1).flatMap(s => (s.parts || []).map(String))) : null;
   const cur = stepIdx >= 0 ? new Set((steps[stepIdx].parts || []).map(String)) : null;
+  for (const g of standins) g.visible = showStandins && explode < 0.15 && stepIdx < 0;
   for (const r of inst) {
     let t = explode;
     if (nStage > 1) t = Math.min(1, Math.max(0, explode * nStage - (nStage - 1 - r.stage)));
@@ -1992,23 +2386,38 @@ function apply() {
     let vis = true, ghost = false;
     if (shown && !shown.has(r.p.id)) vis = false;
     if (isolate && !isolate.has(r.p.id)) ghost = true;
+    if (bus.pending && bus.pending.has(String(r.p.id))) ghost = true; // a host app redrafting the plan: parts not written yet
     r.group.visible = vis;
     r.mat.opacity = ghost ? 0.1 : 1; r.lmat.opacity = ghost ? 0.12 : 1;
     r.mat.depthWrite = !ghost;
     const hv = !sel && bus.hov === r.p.id;
-    r.mat.color.set(sel ? '#b3cde0' : hv ? '#cfe0ec' : (cur && cur.has(r.p.id) ? '#ffd9c0' : '#ffffff'));
-    r.lmat.color.set(sel || hv ? (tok('--sel') || '#185578') : (tok('--ink') || '#231f20'));
+    r.mat.color.set(sel ? '#bfdcd9' : hv ? '#dcebea' : ((cur && cur.has(r.p.id)) || bus.fresh === String(r.p.id) ? '#ffd9c0' : '#ffffff'));
+    r.lmat.color.set(sel || hv ? (tok('--sel') || '#3a7d7e') : (tok('--ink') || '#2b3a42'));
     r.lmat.linewidth = sel ? 2.4 : hv ? 2 : 1.5;
     r.vis = vis && !ghost;
   }
   dirty = true;
 }
+bus.refresh = apply;
 ex.addEventListener('input', () => { explode = ex.value / 100; playing = null; apply(); });
 let playing = null;
 document.getElementById('play').addEventListener('click', () => {
   const from = explode > 0.5 ? 1 : 0, to = 1 - from, start = performance.now();
   playing = now => { const k = Math.min(1, (now - start) / 1800); const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; explode = from + (to - from) * e; ex.value = Math.round(explode * 100); apply(); if (k >= 1) playing = null; };
 });
+// Stand-ins button: shows the ghosted TV, mattress or person, which only make sense with the piece assembled
+if (standins.length) {
+  const sb = Object.assign(document.createElement('button'), { className: 'b', type: 'button', id: 'sdn', textContent: 'Stand-ins', title: 'Ghosted for scale and fit, not parts: ' + standins.map(g => g.userData.standin).join(', ') });
+  sb.setAttribute('aria-pressed', 'true');
+  document.getElementById('lbl').before(sb);
+  sb.addEventListener('click', () => {
+    // exploded, the press puts the piece together to show them; assembled, it turns them on and off
+    if (!(showStandins && explode >= 0.15)) showStandins = !showStandins;
+    sb.setAttribute('aria-pressed', String(showStandins));
+    if (showStandins && explode >= 0.15) { const from = explode, start = performance.now(); playing = now => { const k = Math.min(1, (now - start) / 1200); explode = from * (1 - (k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2)); ex.value = Math.round(explode * 100); apply(); if (k >= 1) playing = null; }; }
+    apply();
+  });
+}
 const vg = document.getElementById('views');
 for (const name in VIEWS) { const b = Object.assign(document.createElement('button'), { className: 'b', type: 'button', textContent: name }); b.addEventListener('click', () => { isolate = null; isoBtn.setAttribute('aria-pressed', 'false'); setView(VIEWS[name]); apply(); }); vg.appendChild(b); }
 const perBtn = Object.assign(document.createElement('button'), { className: 'b', type: 'button', id: 'per', textContent: 'Perspective', title: 'Draw the 3D view in perspective instead of parallel lines' });
@@ -2033,8 +2442,8 @@ mvBtn.addEventListener('click', () => {
   canvas.style.cursor = on ? 'move' : '';
 });
 const vhint = document.querySelector('.vbar .hint');
-if (vhint) vhint.textContent = 'Drag to orbit · Move, shift- or right-drag to slide · pinch or ctrl+scroll to zoom at the pointer';
-const lblBtn = document.getElementById('lbl'); let showLbl = true;
+if (vhint) vhint.textContent = matchMedia('(hover: none)').matches ? 'Drag to orbit · Move, then drag to slide · pinch to zoom' : 'Drag to orbit · Move, shift- or right-drag to slide · pinch or ctrl+scroll to zoom at the pointer';
+const lblBtn = document.getElementById('lbl'); let showLbl = false; // off by default: on a big build the balloons crowd the hero view
 lblBtn.addEventListener('click', () => { showLbl = !showLbl; lblBtn.setAttribute('aria-pressed', showLbl); dirty = true; });
 const isoBtn = document.getElementById('iso');
 isoBtn.addEventListener('click', () => {
@@ -2327,8 +2736,22 @@ function loop(now) {
   renderer.setClearColor(new THREE.Color('#ffffff'), 1);
   renderer.render(scene, camera);
   callouts();
+  announce();
 }
-document.getElementById('hint').textContent = (P.view && P.view.hint) || '';
+// Where the 3D view looks from, for anything on the page that shows the piece the same way (a photo of
+// it beside the title): dir from the target to the camera, zoom 1 when the piece fits, pan as the
+// target's offset from the middle in radii. Read window.PlanView.get(), or listen for 'planview'.
+const viewNow = () => ({ dir: camera.position.clone().sub(controls.target).normalize().toArray(), zoom: sphere.radius / curR,
+  pan: controls.target.clone().sub(sphere.center).divideScalar(sphere.radius).toArray(), perspective: camera === persp });
+window.PlanView = { get: viewNow };
+let told = '';
+function announce() {
+  const v = viewNow(), key = JSON.stringify(v, (k, x) => typeof x === 'number' ? Math.round(x * 1e4) / 1e4 : x);
+  if (key !== told) { told = key; window.dispatchEvent(new CustomEvent('planview', { detail: v })); }
+}
+// On a touch screen there is no hover: the hint says tap.
+const touchOnly = matchMedia('(hover: none)').matches;
+document.getElementById('hint').textContent = ((P.view && P.view.hint) || '').replace(/\b(Hover over|Hover|Click on|Click)\b/g, w => touchOnly ? 'Tap' + (/ on$/.test(w) ? ' on' : '') : w);
 setView((P.view && P.view.start && VIEWS[P.view.start]) || VIEWS['Front right'], null, null, true);
 curR = sphere.radius;
 apply(); resize();

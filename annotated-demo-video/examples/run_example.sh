@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Self-test: serves the demo site, records the sample storyboard and builds every output.
-# Expect 5 frames, demo.mp4 (~25 s), demo.html and sheet.png in ${1:-/tmp/wt-example}.
+# Expect 5 frames, demo.mp4 (~25 s) and sheet.png in ${1:-/tmp/wt-example}.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; OUT="${1:-/tmp/wt-example}"
 python3 -m http.server 8765 --bind 127.0.0.1 --directory "$HERE/demo-site" >/dev/null 2>&1 & SERVER=$!

@@ -18,9 +18,15 @@ here and warns on unknown keys.
     basis: [{ what: 'Seat height 18"', from: 'photo',  // where each governing size came from: 'you' (the
               note: 'Scaled from the 30" table beside it' }],  //   builder said it), 'reference' (their plan, PDF
                                                      //   or drawing), 'photo' (estimated from a photo; say what
-                                                     //   it was scaled from in note) or 'choice' (yours)
+                                                     //   it was scaled from in note), 'choice' (yours) or
+                                                     //   'estimate' (a real-world size it must fit that you had
+                                                     //   to guess: an alcove, a TV, a mattress, a cabinet opening;
+                                                     //   param: 'alcoveW' names the top-level PARAMS number it
+                                                     //   sets, so the builder can type the measured size)
     changed: [{ what: 'Mortise and tenon for pocket screws', why: 'Stronger, and you named it' }],  // departures from their reference
-    check: { min_wall: 0.25, tol: 1/64, bore_wall: 1/8 },  // optional check settings
+    check: { min_wall: 0.25, tol: 1/64, bore_wall: 1/8 },  // optional check settings (also saw_error,
+                                       // thickness_error, shelf_load, mc_swing, tip_fail)
+    mount: 'wall',                     // 'wall' or 'built-in': anchored, so no tip-over test
     tools: { dado: 2.5 },                            // optional: how deep each tool cuts (overrides)
     toolkit: ['Spokeshave']                          // extra tools for the list; false hides the derived list
   },
@@ -29,6 +35,9 @@ here and warns on unknown keys.
   // view: a preset name ('Front right', 'Front left', 'Rear', 'Top', 'Front') to draw it from
   sections: [{ id: 'frame', title: 'Bed Frame' }, { id: 'head', title: 'Headboard', view: 'Front right' }],
   parts: [ Part, ... ],
+  standins: [{ name: 'TV, 65"', box: [x, y, z, w, d, h], note: 'Measured: 57 x 33' }],  // things it holds or sits
+                                     // by (TV, mattress, a person), ghosted in the 3D view only: never parts,
+                                     // cut list, drawings or checks; box is the same x/y/z/w/d/h as a part box
   cutlist_notes: ['line', ...],
   joints: [ Joint, ... ],                            // usually from the J helpers
   bores: [ Bore, ... ],
@@ -46,10 +55,12 @@ here and warns on unknown keys.
     labels: { front: [{ at: [x, z], text, anchor }] },
     sections: [{ id: 'A', cut: 'y', at: 40, keep: '+', title, on: 'side' }]   // section views (below)
   },
-  stock: { sheet: { w: 48, l: 96, kerf: 0.125 }, board: { w: 7.25, l: 96, kerf: 0.125 },
-           boards: { '1-3/4': { w: 9.25 } },        // per-thickness board size overrides
+  stock: { sheet: { w: 48, l: 96, kerf: 0.125 }, board: { l: 96, kerf: 0.125 },   // board.l: longest board
+           boards: { '1-3/4': { w: 9.25 } },        // pin a board width for a thickness (else the diagrams pick it)
+           widths: [5.5, 7.5, 9.5],                 // rough hardwood widths to choose from (default 4-1/2 … 10-1/2)
+           mill_max: 0.375,                         // extra planing allowed to cut a part from thicker stock on the list
            sheets: { 'Baltic birch': { w: 60, l: 60 } },   // per-material sheet sizes (key = part material)
-           spare: 0.2, buy: 'dimensional' },          // shopping list: board spares; name boards 1x8, 2x4 …
+           spare: 0.2, buy: 'dimensional' },          // shopping list spare; 'dimensional' buys 1x4 … 1x12 by count
   cutting_note: 'text above the cutting diagrams',
   steps: [{ title, text, parts: ['1', '8'],          // parts added at this step (assembly mode)
              wrong: 'glue the laps; the bed has to come apart' }],   // optional "Don't" panel (or { text, items, w, h })
@@ -131,6 +142,7 @@ A problem shared by many copies of one bore is reported once, with the count.
   blank: { l_extra: 1, w_extra: 0.25 },   // milling allowance for diagrams (default 1" and 1/4" on solid)
   size: 'Adjustable steel',   // hardware: description in place of T x W x L
   note: 'one line for the cut list; {#id} chips allowed',
+  fixed: 'why',               // a part named like a door or drawer that does not move (false front, fixed panel)
   shape: [
     { box: [x, y, z, dx, dy, dz] },                 // material, part coordinates
     { cut: [x, y, z, dx, dy, dz], tool: 'dado' },   // removed material; tool: checked against its depth
@@ -139,6 +151,7 @@ A problem shared by many copies of one bore is reported once, with the count.
     // curves and angles, cut from the blank (modeling.md, Curves and angles):
     { outline: [[u, v], { arc: [u, v], rise }, ...], axis: 'y', span: [from, to], tool: 'bandsaw' },  // keep inside
     { cutout: [[u, v], ...], axis: 'z' },           // remove inside: mitres, bevels, coves, cutouts
+    { outline: [...], axis: 'y', turn: 45, from: [x, y] },   // seen along a level line turned about z: a taper down a part at 45° in plan
     { lathe: [[r, along], ...], axis: 'z', center: [u, v] },   // turned: keep inside the revolved profile
     { outline: [...], axis: 'z', ease: { roundover: 0.375, faces: 'top' } },   // round-over that follows the profile
     { splay: [front°, side°], section: [w, d], top: [x, y] },  // a leg splayed one or both ways, ends level
@@ -154,6 +167,7 @@ A problem shared by many copies of one bore is reported once, with the count.
   pattern: true,              // also print the face view at full size (Full-Size Patterns sheet)
   grain: false,               // sheet part with no grain direction (MDF etc. are detected by material)
   min_wall: 0.1875            // per-part override of the thin-wall warning
+  load: 40                    // lb per sq ft it carries, for the sag check (shelves default to 25)
 }
 ```
 
@@ -266,12 +280,17 @@ drawers: [{
                                        // { kind: 'under', name, k, side: [min, max], h, below, above, recess, notch, lengths }
   length: 18,                          // nominal slide length (NL for undermount runners)
   opening: { at: [[x, y, z], ...],     // front-left-bottom corner of each opening this size (x across, y back, z up)
-             w: 28.875, h: 5.625, d: 19 },   // between the faces the slides mount to; floor to underside of what is above; front to back
+             w: 28.875, h: 5.625, d: 19,     // between the faces the slides mount to; floor to underside of what is above; front to back
+             estimated: ['w', 'd'] },        // sizes not yet measured (true for all): warns until the builder measures
   box: ['10', '11', '12'],             // the box parts (sides, front and back, bottom)
   slides: '9',                         // the slide hardware part
   front: { part: '22', style: 'full-overlay' },   // inset | overlay | full-overlay | false-front
   pull: { item: '3-3/4" bar pull', cc: '96 mm', screw: '8-32 x 1"', through_box: false, at: 'centred, 2" down' },
-  waive: { 'drawer-wide': 'why this departure from the maker is fine' }   // warnings only, with a reason
+  waive: { 'drawer-wide': 'why this departure from the maker is fine' },  // warnings only, with a reason
+  interlock: 'one drawer per bank'    // only one drawer of each bank opens at a time (tip-over tests)
+  slide_screw: '#6 x 3/8" pan-head',   // the screw into the box side (or model it as a slide bore); checked against the side
+  joinery: 'pocket',                   // box corners pocket-screwed: the Breakout gives the hole heights
+  marks: ['A·1', 'B·1'],               // one per opening in opening.at order; default bay letter + position up from the bottom
 }]
 ```
 
@@ -281,9 +300,15 @@ in `plan-core.js` gives the box the slide wants; size the parts from it.
 
 Check codes: `drawer-clearance` (side-mount gap outside the window), `drawer-inside-width`,
 `drawer-side-thickness`, `drawer-height`, `drawer-under`, `drawer-recess`, `drawer-length`,
-`drawer-depth` (slide or runner longer than the case allows), `drawer-slides` (wrong number modeled),
-`drawer-front-fit` and `drawer-setback` (inset), and warnings `drawer-centred`, `drawer-gap`,
-`drawer-wide`, `drawer-slide-length`, `drawer-front-cover`, `drawer-pull-screw`, `drawer-play`.
+`drawer-depth` (slide or runner longer than the case allows), `drawer-path` (the box or front hits wood as
+the drawer runs out on its slides), `drawer-slides` (wrong number modeled),
+`drawer-front-fit` and `drawer-setback` (inset), `drawer-groove-screw` (slide screws reach the bottom
+groove), and warnings `drawer-centred`, `drawer-gap`, `drawer-wide`, `drawer-slide-length`,
+`drawer-front-cover`, `drawer-pull-screw`, `drawer-play`, `drawer-slide-screw` (screw long for the side),
+`drawer-pocket`, `drawer-rear` (under 1/4" behind a side-mount box), `drawer-estimated`,
+`drawer-no-pull` (no `pull`: name the pull, or `{ item: 'routed finger pull' }` / `{ item: 'push-to-open latch' }`).
+`undeclared-mover` (error): a part named as a drawer or door that no `drawers` or `doors` record names; the
+checks, and the tip-over test, would treat it as glued shut. Set `fixed: 'why'` on a part that doesn't move.
 
 ## Doors
 
@@ -316,12 +341,15 @@ doors: [{
 sizes; size the parts from them. Model the 35 mm cups as `bores` with "cup" in the label.
 
 Check codes: `door-hinge` (not in the catalogue), `door-hinge-type` (inset hinge on an overlay door
-or the reverse), `door-no-leaf`, `door-leaves`, `door-thickness`, `door-hinges` (none on the hinge
+or the reverse), `door-no-leaf`, `door-leaves` (a pair needs two leaves; a door hinged `left` or `right` must be the only
+leaf in its opening, so a pair sharing one opening is one entry with `hinged: 'pair'`), `door-thickness`, `door-hinges` (none on the hinge
 edge), `door-hinge-count`, `door-overlay` (no cup distance and plate gives it, or the declared ones
 miss by more than the adjustment), `door-cup` (cup distance out of range, bore not the hinge's
 diameter), `door-fit` (inset gaps), `door-swing` (under the minimum reveal), `door-gap` (pair bind),
 `door-panel` (panel longer than its grooves), and warnings `door-reveal`, `door-frame-show`,
-`door-hinge-position`, `door-pull-screw`, `door-no-hinges`.
+`door-hinge-position`, `door-pull-screw`, `door-no-hinges`, `door-no-pull`, and the error `undeclared-mover`
+(a part named as a door that no `doors` record names). A part named lid, flap, fall-front or drop leaf warns
+`lid-stay` until the hardware list names a lid stay or support that holds it open.
 
 ## Generated paperwork
 
@@ -329,14 +357,20 @@ These come from the model and need no fields:
 
 - **What You'll Need**: the shopping list (below) and a tools list worked out from the joints, cut
   tools, bores and stock (`meta.toolkit` adds to it).
-- **Shopping List** on the Shop Cut List sheet: sheets as drawn; boards in store units (hardwood by
-  the quarter, `4/4 White oak, 7-1/4" wide @ 8'`; softwood or `stock.buy: 'dimensional'` as `1x8`), with
-  `stock.spare` extra and at least one spare, counting strips for parts that need a glue-up. Hardware
-  lines follow.
+- **Shopping List** on the Shop Cut List sheet: sheets as drawn; hardwood in board feet of each
+  rough stock (`9 bd ft – 4/4 Walnut (rough), boards at least 7-1/2" wide; longest piece 23"`), the
+  diagrams' board feet plus `stock.spare` (default 20%); softwood or `stock.buy: 'dimensional'` by count
+  as `1x8 Pine @ 8'`, the spare rounded to the nearest board. Hardware lines follow.
 - **Shop Cut List**: every part sorted by stock, thickness, width, length; rough and finished sizes;
   R and F tick boxes kept in the reader's browser.
-- **Cutting diagrams**: sheets carry the breakdown order (rip into strips, crosscut, trim; cut 1 is
-  the "First cut") and face-grain arrows.
+- **Cutting diagrams**: solid wood is grouped by the rough stock it comes from (3/4, 5/8 and 1/2 all
+  from 4/4) and nested: boards are ripped into strips, strips crosscut, and narrow parts ripped from
+  the leftover width beside wide ones. Each group is drawn on the board widths and lengths (whole
+  feet) that waste least; a thin group moves to thicker stock already on the list when that saves
+  wood and takes off no more than `stock.mill_max` extra. Parts wider than the board are glue-up
+  strips nested with the rest. Boards and sheets carry the breakdown order (rip, crosscut, trim;
+  cut 1 is the "First cut"); sheets also show face-grain arrows. A table gives each stock's board
+  feet in the parts, in the diagrams, the share used and what to buy.
 - **Fasteners, Actual Size**: every bore except plain holes, grouped with a count, plus hardware with
   `draw`, after the hardware box; tiled at 100% in the PDF.
 - **Units**: the in / mm toggle re-renders every size in millimetres (store units stay imperial).

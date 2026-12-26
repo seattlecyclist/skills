@@ -1,9 +1,39 @@
-# Style guide: the magazine plan
+# Style guide: the plan
 
-The reference is a classic woodworking-magazine plan PDF for a miter saw station: a seven-page
-drawings supplement to a magazine article. It is dense, quiet, and entirely
-in service of building the thing. The template reproduces its structure and conventions and adds
-interactivity where paper falls short.
+The plan keeps the structure of a classic woodworking-magazine drawings supplement (below), set in
+the look of an engineering **design review**: quiet, near-white pages, one humanist sans, muted
+cream and tan drawings, teal for structure and rust only for the numbers that matter.
+
+## The design-review look
+
+- **Sheet head**: a small-caps teal breadcrumb (`PLAN TITLE / REV B`), the sheet's name as a large
+  bold dark-slate title, then a hairline rule. The masthead's breadcrumb is series / plan no. / rev;
+  under the title a grey deck (subtitle and date) and a **bold stats line** separated by thin bars:
+  `60" W x 20" D x 34" H | Walnut plywood | Intermediate | 3 weekends`.
+- **Type**: Noto Sans throughout (DejaVu Sans / Verdana fallbacks); no italics, no drop cap, no serif.
+- **Palette** (tokens in the template's `:root`): ink dark slate `#2b3a42`, grey `#66737b`, hairline
+  `#dde1e4`, teal `#3a7d7e`, part fill cream `#f6e6c4`, second tone tan `#e9cda2`, section hatch
+  `#d6aa63` with `#8c6a33` lines, part outline ochre `#bf8e3f`, steel cool grey `#e2e6e8` / `#86939a`,
+  rust `#a8603b`.
+- **Drawings**: parts filled cream with ochre outlines; cut faces hatched in deeper tan; dimension and
+  leader lines thin slate with plain labels; captions as `OVERALL DIMENSIONS / Front View` (bold caps,
+  slash, grey view name); cutting-plane lines teal.
+- **Rust** is for part letters ("All 4"), cut order lines, a missing mortise, "don't" panels, and
+  provisional numbers: sizes estimated from a photo are rust in "Where the Sizes Come From".
+- **Teal in drawings** means only a cutting-plane line or the selected part. Comparing revisions, the
+  "After" pane is teal and "Before" grey. A layer in front of others (door and drawer fronts on the
+  breakouts) is a wooden part like any other: a dashed outline in the darker wood brown over a faint fill, so the
+  opening, box and hinges behind it read.
+- **Boxes** (What You'll Need, Material List, Hard-to-Find Hardware, Shop Cut List): cream or pale teal
+  panels with a teal top rule, a hairline frame and a small-caps teal head.
+
+## The structure: a magazine drawings supplement
+
+The reference for the structure is a classic woodworking-magazine plan PDF for a miter saw station: a
+seven-page drawings supplement to a magazine article. It is dense, quiet, and entirely in service of
+building the thing. The template reproduces its structure and conventions and adds interactivity
+where paper falls short. Where the colours and type below differ from the design-review look above,
+the look above wins.
 
 ## What the reference does, page by page
 
@@ -43,7 +73,7 @@ Conventions throughout:
 |---|---|
 | White letter page, running footer: publication and issue (italic) left, copyright centre, folio right, mirrored on even pages | `.sheet` on a light ground; footer shows `meta.series` + `meta.date`, title + rev, and the page number, mirrored on even sheets |
 | Page 1: wordmark top left, red title, bold issue line, italic deck, lead photo, two-column serif text with a red drop cap | Masthead: `meta.series` as a two-line condensed wordmark, title in red, date, subtitle; the 3D exploded view is the lead illustration; intro in two columns with a drop cap; What You'll Need in a green box in the column |
-| Exploded view: hand-coloured parts with pen grain lines, black outlines, white numbered balloons, red lettered circles under the balloon for copies that differ (2 / A), "Carcass Exploded View" in bold italic | three.js exploded view: flat lit faces (tops paler, faces turned away lean amber), grain lines drawn in the shader along each part's grain, ink outlines, white balloons with plain numbers, red letters for `instances[].label`; explode slider, presets, hover, select, isolate, assembly steps |
+| Exploded view: hand-coloured parts with pen grain lines, black outlines, white numbered balloons, red lettered circles under the balloon for copies that differ (2 / A), "Carcass Exploded View" in bold italic | three.js exploded view: flat lit faces (tops paler, faces turned away lean amber), grain lines drawn in the shader along each part's grain, ink outlines, white balloons with plain numbers, red letters for `instances[].label` (balloons off until the builder presses Callouts, so a big build's hero view stays clean); explode slider, presets, hover, select, isolate, assembly steps |
 | Each assembly's page: its full exploded view, with the MATERIAL LIST box for just that assembly below it, the art just overlapping the box | One Material List sheet per `section`: a still exploded view of that section (rendered from the same model, framed on it, balloons clickable), captioned "Bed Frame Exploded View", over its green box |
 | MATERIAL LIST in a green-ruled box, two columns, `1 Bottom (1)  3/4" x 23-3/4" x 62-3/4"` with a black rule under every row | Same: green box, section and T x W x L heads, two columns (one on phones), material and the builder's note in light italic under the name |
 | Hard-to-Find Hardware in a solid blue box, white bold italic, dotted leaders to the price | Same box; dotted leader runs to `source`; notes in light italic under the line |

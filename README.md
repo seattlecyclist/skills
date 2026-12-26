@@ -7,7 +7,10 @@ Each skill is a folder with a `SKILL.md`, and each has a section below with what
 |---|---|
 | [annotated-demo-video](#annotated-demo-video) | Record an annotated demo video of a feature or bug from the running app, as proof the work was verified. |
 | [build-walkthrough-3d](#build-walkthrough-3d) | Turn a build plan into an interactive 3D step-by-step assembly walkthrough in a lit shop, with every move physics-checked. |
+| [end-grain-boards](#end-grain-boards) | Design end-grain cutting boards with 3D cubes, stars or any geometric pattern: a checked cut list, glue-up and re-cut sequence, diagrams and a photoreal render. |
+| [gta-render](#gta-render) | Turn a photo of people into painted open-world crime-game poster art with a neon sunset or any scene, keeping every face recognisable. |
 | [motion-video](#motion-video) | Make a short promo or explainer motion video for any product: real screens, 3D objects that assemble and get measured, captions, sound, voiceover, in 16:9 and 9:16. |
+| [print-ready-check](#print-ready-check) | Check that a 3D-printable part an agent designed (CadQuery, build123d, OpenSCAD, STL) will really print: verdict, fixes with coordinates, best orientation, time and grams. |
 | [plan-to-photo](#plan-to-photo) | Turn a furniture plan and a description of a room into a photorealistic render of the piece in that room, built from the plan's exact geometry. |
 | [woodworking-plans](#woodworking-plans) | Design furniture and shop projects as magazine-style woodworking plans with a 3D exploded view, cut list and drawings, with every design checked for fit and joinery. |
 
@@ -21,7 +24,10 @@ git clone https://github.com/seattlecyclist/skills ~/src/skills
 mkdir -p ~/.claude/skills
 ln -s ~/src/skills/annotated-demo-video ~/.claude/skills/annotated-demo-video
 ln -s ~/src/skills/build-walkthrough-3d ~/.claude/skills/build-walkthrough-3d
+ln -s ~/src/skills/end-grain-boards ~/.claude/skills/end-grain-boards
+ln -s ~/src/skills/gta-render ~/.claude/skills/gta-render
 ln -s ~/src/skills/motion-video ~/.claude/skills/motion-video
+ln -s ~/src/skills/print-ready-check ~/.claude/skills/print-ready-check
 ln -s ~/src/skills/plan-to-photo ~/.claude/skills/plan-to-photo
 ln -s ~/src/skills/woodworking-plans ~/.claude/skills/woodworking-plans
 ```
@@ -44,7 +50,6 @@ was verified against the running app, not just described.
 **What you get**
 
 - An MP4 with crossfades, each frame held for its reading time.
-- A self-contained HTML player with a step rail, chapters, keyboard controls and dark mode.
 - A contact sheet of every frame. The agent reads this to verify the recording before showing anyone.
 
 **Why it is a guardrail**
@@ -67,11 +72,7 @@ frames against the fixed page. Every caption carries the chapter name.
 https://github.com/user-attachments/assets/68274163-33cb-4c1b-8b47-ae092297337d
 
 
-[![Checkout bug demo, shown in the HTML player on the frame where the subtotal is wrong](annotated-demo-video/examples/checkout/output/player.png)](annotated-demo-video/examples/checkout/output/checkout-bug.mp4)
-
-
 - 🎬 Video: [checkout-bug.mp4](annotated-demo-video/examples/checkout/output/checkout-bug.mp4)
-- 🌐 HTML player: [checkout-bug.html](annotated-demo-video/examples/checkout/output/checkout-bug.html) (download and open)
 - 🖼 Contact sheet: [sheet.png](annotated-demo-video/examples/checkout/output/sheet.png)
 
 The pages, storyboard and run script are in
@@ -211,6 +212,147 @@ Full workflow, API and sequencing rules: [build-walkthrough-3d/SKILL.md](build-w
 
 ---
 
+## end-grain-boards
+
+Takes a pattern in words ("repeating 3D cubes", "six-point stars", "an eight-point quilt star") and the
+woods, and makes the plan to build that end-grain cutting board, plus a photo of it. Every board is
+built the same way: rip long bars with the pattern's cross-sections (bevelled on the table saw for
+the angles), glue bars into units and units into logs, crosscut the logs into slices, turn or flip
+slices as marked, glue them into the board, trim and flatten. The board face is modelled as exact
+polygons, so every number in the plan comes from the geometry.
+
+**What you get**
+
+- A self-contained HTML shop plan laid out as numbered sheets with title blocks: the photo, the finished face with dimensions, a material list in
+  board feet per species, a cut list (each bar's cross-section, blank thickness, blade tilt, count
+  and lengths), and eight build steps with diagrams: bar sections and rip setups, unit glue-ups,
+  each log in end and side view with its crosscuts, and the numbered slice layout with trim lines.
+- Patterns: tumbling blocks (3D cubes), six-point stars, snowflakes, LeMoyne eight-point stars, checkerboard,
+  brick, and any custom pattern of convex pieces.
+- A colour-coded guide drawing of the board and a photo made from it by plan-to-photo's Nano Banana
+  path; `board.obj` for the Blender path.
+
+**Why it is a guardrail**
+
+- The pieces are proven to tile the finished board with no gaps or overlaps before anything is drawn.
+- Every bar must be convex with bevels a table saw can cut (45 degrees or less); woods are checked
+  for hardness, open pores and food safety (red oak and spalted wood are refused), and pairs that
+  move differently are flagged.
+- Identical slices and units are matched by shape (turned or flipped), so the plan makes the fewest
+  logs and says exactly which slices to turn.
+- `scripts/selftest.py` proves the checks catch an overlap, a gap, a bevel past 45 degrees, a
+  concave piece and a bad wood.
+
+### Demo
+
+Tumbling blocks in maple, cherry and walnut, 11-29/32" x 16-1/4" x 1-1/2": one bar shape (a
+60-degree rhombus, blade at 30 degrees), 18 bars, 6 cube units, one 19" row log, 9 slices.
+
+![Tumbling blocks end-grain board on a kitchen counter](end-grain-boards/examples/tumbling-blocks/photo.jpg)
+
+| | |
+|---|---|
+| ![LeMoyne star board](end-grain-boards/examples/lemoyne-stars/photo.jpg) | ![Six-point star board](end-grain-boards/examples/six-point-stars/photo.jpg) |
+| LeMoyne stars: padauk and purpleheart points on maple, 20 blocks from one block log | Walnut six-point stars on maple, every piece the same 60-degree rhombus |
+| ![Purpleheart snowflake board](end-grain-boards/examples/snowflakes/photo.jpg) | ![Geodesic domes board](end-grain-boards/examples/geodesic-domes/photo.jpg) |
+| Purpleheart snowflakes on maple: 252 rhombus bars, 7 row logs, 18 slices | Geodesic domes: faceted triangle domes in maple, canarywood, cherry and walnut; one triangle bar, 6 row logs |
+| ![Kagome star lattice board](end-grain-boards/examples/kagome-stars/photo.jpg) | ![Hex rosettes board](end-grain-boards/examples/hex-rosettes/photo.jpg) |
+| Kagome star lattice: walnut hexagons ringed by maple and cherry triangles, built from trapezoid half-hexagons | Hex rosettes: purpleheart hexagons, maple squares, walnut triangles; one unit, one log, three saw setups |
+
+- 🌐 Plans: [tumbling-blocks](end-grain-boards/examples/tumbling-blocks/plan.html),
+  [lemoyne-stars](end-grain-boards/examples/lemoyne-stars/plan.html),
+  [six-point-stars](end-grain-boards/examples/six-point-stars/plan.html),
+  [snowflakes](end-grain-boards/examples/snowflakes/plan.html),
+  [geodesic-domes](end-grain-boards/examples/geodesic-domes/plan.html),
+  [kagome-stars](end-grain-boards/examples/kagome-stars/plan.html),
+  [hex-rosettes](end-grain-boards/examples/hex-rosettes/plan.html),
+  [checkerboard](end-grain-boards/examples/checkerboard/plan.html) (download and open)
+- 📐 Guide drawings the photos were made from: `examples/*/guide.jpg`
+
+### Usage
+
+**Prerequisites:** Python 3 with numpy and Pillow. For the photo, the plan-to-photo skill and a
+`GEMINI_API_KEY`.
+
+**Self-test:**
+
+```bash
+export EG=~/.claude/skills/end-grain-boards
+python3 $EG/scripts/selftest.py
+```
+
+**Ask Claude** for a board:
+
+> I want an end-grain cutting board with repeating 3D cubes, maple, cherry and walnut, about 12 by 16.
+
+> Make me a plan for a star pattern board in walnut and maple, with feet and a juice groove.
+
+> Same board but with 1" cubes and purpleheart instead of walnut.
+
+**Or drive it by hand:**
+
+```bash
+python3 $EG/scripts/cbplan.py $EG/examples/tumbling-blocks/design.json out/
+GEMINI_API_KEY=... python3 ~/.claude/skills/plan-to-photo/scripts/nano_banana.py out/guide.png out/spec.md out/room.md out/photo.jpg --takes 2
+python3 $EG/scripts/cbplan.py $EG/examples/tumbling-blocks/design.json out/ --photo out/photo-1.jpg
+```
+
+Full workflow, patterns and pitfalls: [end-grain-boards/SKILL.md](end-grain-boards/SKILL.md).
+
+---
+
+## gta-render
+
+Takes a photo of people and repaints it as bold loading-screen key art for an open-world
+crime-adventure game: thick outlines, painted cel shading, a neon Miami sunset or a scene you
+describe. Everyone stays in the same pose and outfit and keeps a recognisable face.
+
+**What you get**
+
+- Two takes from Google's Nano Banana Pro at 2K, plus a side-by-side sheet of photo and poster.
+- Optional hero text in your own words (`--hero "Frame compliance has you covered"`), lettered like a
+  game wallpaper headline: slanted brush script or condensed caps with a sunset gradient and neon glow.
+- Six scene presets (`miami-sunset`, `neon-night`, `desert-highway`, `beach-day`, `hills-sunset`,
+  `keep`) or any scene in your own words; `--aspect 9:16` for a phone wallpaper.
+- Fallback when Nano Banana Pro is unavailable: the other Gemini image models, then OpenAI's
+  `gpt-image-1`. The script says which model made each file.
+
+**Why it is a guardrail**
+
+- No logos, game titles or lettering other than your own headline, so it is a style tribute and not a copy.
+- No weapons, gang imagery, drugs or crime scenes on real people, baked into the prompt.
+- Claude reviews every take for changed faces, surviving text and panels before showing it.
+
+### Demo
+
+A fictional group photo (AI-generated) and Nano Banana Pro's take with the default `miami-sunset`
+preset:
+
+![Group photo and the poster made from it](gta-render/examples/patio-friends/compare.jpg)
+
+### Usage
+
+**Prerequisites:** Python 3 (Pillow optional) and `GEMINI_API_KEY` or `OPENAI_API_KEY`.
+
+```bash
+python3 ~/.claude/skills/gta-render/scripts/gta_render.py photo.jpg poster.jpg --takes 2 --compare
+python3 ~/.claude/skills/gta-render/scripts/gta_render.py photo.jpg poster.jpg --preset desert-highway --scene "a vintage convertible behind them"
+```
+
+**Ask Claude:**
+
+> Make this photo of my team GTA style.
+
+> Turn this into a Vice City loading screen at night in the rain, as a phone wallpaper.
+
+> Make this GTA style with the headline "Frame compliance has you covered".
+
+> GTA-render me and my dog on a desert highway at sunset.
+
+Full workflow and review rules: [gta-render/SKILL.md](gta-render/SKILL.md).
+
+---
+
 ## motion-video
 
 Makes a short promo, teaser or explainer film for whatever the user has: a product, an app, a feature,
@@ -289,12 +431,38 @@ Full workflow, beat sheet, principles, voiceover paths and pitfalls: [motion-vid
 
 ---
 
+## print-ready-check
+
+Before a coding agent shows you a part it designed for 3D printing, it checks that the part will really
+print. It exports an STL locally (CadQuery, build123d, OpenSCAD), sends it to a free checker, and loops on
+the fixes until the verdict is `ready`.
+
+**What you get**
+
+- A verdict: ready, ready with warnings, not ready, or needs a mesh.
+- Each problem with a concrete fix and its coordinates in the model's own frame. The checks cover walls
+  thinner than 0.4 or 0.8 mm, open edges, separate solids, bed fit (with the scale that fits), overhangs
+  and support, plate contact, gaps that fuse, and inch exports read as millimetres.
+- The best of six orientations, with the `rotate()` for OpenSCAD and CadQuery.
+- Print time and grams, labelled as an estimate unless a real slicer ran.
+- A report link to hand to a person.
+
+`scripts/check.py` uses only the Python standard library. The same check is an MCP tool
+(`check_print_ready`, no token) and a plain HTTP endpoint (`POST /api/print-ready`).
+The checker is tuned for FDM printing with a 0.4 mm nozzle. Python is never run on the server.
+
+---
+
 ## plan-to-photo
 
 Takes a plan and a description of a setting (a bedroom, a kitchen, a living room) and makes a
-photorealistic picture of the piece in that room. The plan's geometry is imported exactly, so the
-joinery, tapers and proportions in the picture are the ones that will be built; AI image generators
-redraw the piece and lose them, so this is done the archviz way, in Blender Cycles.
+photorealistic picture of the piece in that room. The plan can be a woodworking-plans `plan.js`, a
+plan PDF, or images of its pages (scans, phone photos, screenshots): Claude reads the drawings into a
+model of every part and checks it against the parts list and overall size before rendering. The plan's geometry is imported exactly, so the
+joinery, tapers and proportions in the picture are the ones that will be built. Given the plan pages,
+AI image generators redraw the piece and lose them, so there are two ways to the photo, both driven by
+the exact model: a quick one, where Google's Nano Banana Pro builds the room around a line drawing of the
+model, and the archviz way, in Blender Cycles.
 
 **What you get**
 
@@ -320,8 +488,20 @@ redraw the piece and lose them, so this is done the archviz way, in Blender Cycl
 
 ### Demo
 
-The queen walnut castle-leg bed from its Rev A plan, in a bedroom with matching walnut nightstands
-(render v6):
+The queen walnut castle-leg bed from its Rev A plan, photographed by Nano Banana Pro from a line
+drawing of the plan's exact 3D model (`run_nano_banana.sh`, about 30 seconds and $0.14):
+
+![Walnut castle-leg bed in a Pacific Northwest bedroom, made by Nano Banana from a line drawing](plan-to-photo/examples/walnut-bed/walnut-bed-nano-banana.jpg)
+
+The model only sees the drawing on the left plus a written spec
+([nano_banana_spec.md](plan-to-photo/examples/walnut-bed/nano_banana_spec.md)) and room brief
+([nano_banana_room.md](plan-to-photo/examples/walnut-bed/nano_banana_room.md)), so the headboard,
+legs and joinery stay as drawn while the room is invented:
+
+![Line drawing of the bed and the photo made from it](plan-to-photo/examples/walnut-bed/walnut-bed-lines-to-photo.jpg)
+
+The same bed rendered in Blender Cycles with scanned materials and cloth simulation, with matching
+walnut nightstands (render v6):
 
 ![Walnut castle-leg bed rendered in a bedroom](plan-to-photo/examples/walnut-bed/walnut-bed-bedroom.jpg)
 
@@ -330,15 +510,28 @@ The queen walnut castle-leg bed from its Rev A plan, in a bedroom with matching 
 - 🧾 Scene: [scene.json](plan-to-photo/examples/walnut-bed/scene.json) and
   [walnut_bed.py](plan-to-photo/examples/walnut-bed/walnut_bed.py) (rebuilt legs and curved headboard,
   the nightstands)
+- 📄 The same bed from its PDF shop plan: [Castle-Leg-Bed-rev-A.pdf](plan-to-photo/examples/walnut-bed/Castle-Leg-Bed-rev-A.pdf)
+  read into [takeoff.json](plan-to-photo/examples/walnut-bed/takeoff.json) and
+  [model.json](plan-to-photo/examples/walnut-bed/model.json); `run_pdf.sh` renders it with the same scene as
+  [walnut-bed-from-pdf.jpg](plan-to-photo/examples/walnut-bed/walnut-bed-from-pdf.jpg) (Blender 5.3, Metal). The plan.js
+  path renders a pixel-identical image on the same machine; it differs slightly from the v6 image
+  above (camera, cloth drape, sun patch) because renders vary between Blender versions
 - 📜 How it got there, v1 to v6: [original/](plan-to-photo/examples/walnut-bed/original/)
 
 ### Usage
 
 **Prerequisites:** Blender 4.2+ (`blender` on PATH, or `pip install bpy`), Node 18+ for plan.js
-export, Python 3 with Pillow. A GPU for the final: about 15 minutes at 3000x2000 on an Apple M2 Max,
-hours on a CPU. Network access to polyhaven.com and ambientcg.com for the scans.
+export, Python 3 with Pillow, poppler or PyMuPDF for PDF plans. A GPU for the final: about 15
+minutes at 3000x2000 on an Apple M2 Max, hours on a CPU. Network access to polyhaven.com and ambientcg.com for the scans.
 
-**Self-test** (exports the plan, fetches the scans, builds, renders a quarter-size preview):
+**Nano Banana self-test** (needs only Node, Python with numpy and Pillow, and a `GEMINI_API_KEY`;
+builds the model, draws it, makes two photos):
+
+```bash
+GEMINI_API_KEY=... ~/.claude/skills/plan-to-photo/examples/walnut-bed/run_nano_banana.sh /tmp/walnut-bed-nb 2
+```
+
+**Blender self-test** (exports the plan, fetches the scans, builds, renders a quarter-size preview):
 
 ```bash
 export P2P=~/.claude/skills/plan-to-photo
@@ -352,6 +545,12 @@ $P2P/examples/walnut-bed/run.sh /tmp/walnut-bed --preview
 
 > Put this walnut sideboard in a mid-century living room with a dark green wall, a wool rug and late
 > afternoon sun. Shoot it straight on at eye height.
+
+> Here's the PDF of my castle leg bed plan. Render it in a warm bedroom with a window on the left,
+> walnut nightstands and linen bedding.
+
+> I took photos of the plan pages for this bookcase (attached). Show it in a home office with a
+> green wall and afternoon light.
 
 > Here is my kitchen island model (island.glb). Show it in a bright kitchen with a white quartz
 > counter, brass pulls, two pendant lights and a bowl of lemons.
@@ -377,6 +576,11 @@ blender -b -P $P2P/scripts/build_scene.py -- scene.json
 blender -b -P $P2P/scripts/render.py -- scene.blend v1.png --hdri assets/hdri/borghese_gardens_4k.exr \
   --cam 2.45,-1.1,0.95 --target 0.6,1.3,0.5 --sun-az 160 --res 3000x2000 --samples 2048
 python3 $P2P/scripts/review.py v1.png
+
+# from a PDF or images instead of plan.js: render the pages, read them into takeoff.json and
+# model.json (references/drawings.md), then build and check the model
+python3 $P2P/scripts/read_drawings.py plan.pdf drawings/
+node $P2P/scripts/build_model.js model.json bed.obj --takeoff takeoff.json
 ```
 
 Full workflow, scene spec, room recipes and realism rules: [plan-to-photo/SKILL.md](plan-to-photo/SKILL.md).
