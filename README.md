@@ -5,6 +5,7 @@ Each skill is a folder with a `SKILL.md`, and each has a section below with what
 
 | Skill | What it does |
 |---|---|
+| [annotated-demo-capture](#annotated-demo-capture) | Film the work in a pull request as live, annotated footage of the running app, and put the video in the PR description. |
 | [annotated-demo-video](#annotated-demo-video) | Record an annotated demo video of a feature or bug from the running app, as proof the work was verified. |
 | [end-grain-boards](#end-grain-boards) | Design end-grain cutting boards with 3D cubes, stars or any geometric pattern: a checked cut list, glue-up and re-cut sequence, diagrams and a photoreal render. |
 | [gta-render](#gta-render) | Turn a photo of people into painted open-world crime-game poster art with a neon sunset or any scene, keeping every face recognisable. |
@@ -21,6 +22,7 @@ Clone the repo and symlink (or copy) the skills you want into `~/.claude/skills/
 ```bash
 git clone https://github.com/seattlecyclist/skills ~/src/skills
 mkdir -p ~/.claude/skills
+ln -s ~/src/skills/annotated-demo-capture ~/.claude/skills/annotated-demo-capture
 ln -s ~/src/skills/annotated-demo-video ~/.claude/skills/annotated-demo-video
 ln -s ~/src/skills/end-grain-boards ~/.claude/skills/end-grain-boards
 ln -s ~/src/skills/gta-render ~/.claude/skills/gta-render
@@ -32,6 +34,54 @@ ln -s ~/src/skills/woodworking-plans ~/.claude/skills/woodworking-plans
 
 Claude Code picks the skill up on the next session. Invoke it with its slash command, or just describe
 the task and it triggers on its own.
+
+---
+
+## annotated-demo-capture
+
+Films what a pull request changed, in the real running app, and puts the video in the PR description. It joins two
+ideas: the ringed and explained callouts of [annotated-demo-video](#annotated-demo-video), and live footage in the style of
+[Open Capture](https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/plugins/open-capture). The code is its own; it doesn't need either one installed.
+
+**What you get**
+
+- Live footage with a cursor, click ripples, typing, optional zoom and labelled fast-forwards through long waits.
+- The footage freezes on each result, rings the element and explains it, for as long as it takes to read.
+- Before and after playing side by side, in real time and at the same scale.
+- An inline player in a **Demo** section of the PR description. Attaching again replaces it.
+
+**Why a reviewer can trust it**
+
+- Every claim carries an `expect`. If the page doesn't show it, filming stops.
+- Captions read their numbers off the page.
+- The title card carries the PR number and commit, and the attach step refuses a video of an older commit.
+- Private data is blacked out in the page before it is drawn, so it never reaches the footage.
+
+### Demo
+
+A checkout where a discount goes stale when a quantity changes: the bug, the fix, then both at once.
+
+- 🎬 Video: [demo.mp4](annotated-demo-capture/examples/checkout/output/demo.mp4)
+- 🖼 Contact sheet: [sheet.png](annotated-demo-capture/examples/checkout/output/sheet.png)
+
+![Contact sheet of the demo](annotated-demo-capture/examples/checkout/output/sheet.png)
+
+### Usage
+
+Same prerequisites as annotated-demo-video below, plus `gh` 2.99 or later for attaching. Self-test:
+
+```bash
+bash ~/.claude/skills/annotated-demo-capture/examples/checkout/run.sh /tmp/demo-capture-example
+```
+
+Then ask Claude:
+
+> /annotated-demo-capture PR 123, before and after, and add it to the PR description
+
+**Which one?** Use this for a PR, or whenever motion matters. Use annotated-demo-video for a frame-by-frame walkthrough that
+comes out identical every time.
+
+Storyboard reference and the other ways to attach: [annotated-demo-capture/SKILL.md](annotated-demo-capture/SKILL.md).
 
 ---
 
