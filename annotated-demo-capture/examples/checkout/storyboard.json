@@ -1,0 +1,40 @@
+{
+  "title": "Discount follows the cart",
+  "kicker": "Ridgeline Outfitters checkout",
+  "base_url": "http://127.0.0.1:8767/index.html",
+  "redact": ["#account"],
+  "steps": [
+    { "shot": { "type": "title", "title": "Discount follows the cart",
+        "body": "A 20% code went stale when a quantity changed. The bug, then the fix." } },
+    { "say": "Before: Lena applies TRAIL20 to a $222 cart",
+      "zoom": 1.5,
+      "do": [
+        { "action": "fill", "label": "Discount code", "value": "TRAIL20" },
+        { "action": "click", "role": "button", "name": "Apply" },
+        { "action": "wait_for", "text": "TRAIL20 applied" } ],
+      "expect": { "selector": "#discount", "equals": "-$44.40" } },
+    { "id": "before",
+      "say": "Then she adds a second pair of Trail Runners",
+      "do": [ { "action": "click", "role": "button", "name": "Add one Trail Runner 2" } ],
+      "expect": [ { "selector": "#subtotal", "equals": "$342.00" }, { "selector": "#discount", "equals": "-$44.40" } ],
+      "shot": { "selector": "#discount", "target": "#totals", "chapter": "Before",
+        "title": "Discount stuck at {{ #discount }}",
+        "body": "20% of {{ #subtotal }} is $68.40. The old value stuck, so Lena is overcharged $24.00." } },
+    { "off_camera": true,
+      "do": [
+        { "action": "goto", "url": "index.html?build=after" },
+        { "action": "fill", "label": "Discount code", "value": "TRAIL20" },
+        { "action": "click", "role": "button", "name": "Apply" },
+        { "action": "wait_for", "text": "TRAIL20 applied" } ] },
+    { "id": "after",
+      "say": "After: same cart, same code, same click",
+      "do": [ { "action": "click", "role": "button", "name": "Add one Trail Runner 2" } ],
+      "expect": { "selector": "#discount", "equals": "-$68.40" },
+      "shot": { "selector": "#discount", "target": "#totals", "chapter": "After",
+        "title": "Discount moves to {{ #discount }}",
+        "body": "The discount is worked out again on every quantity change. The total is {{ #total }}." } },
+    { "shot": { "type": "compare", "before": "before", "after": "after",
+        "title": "Same click, right total",
+        "body": "Same cart, same code. Lena now pays {{ #total }}." } }
+  ]
+}
