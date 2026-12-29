@@ -5,7 +5,7 @@ Each skill is a folder with a `SKILL.md`, and each has a section below with what
 
 | Skill | What it does |
 |---|---|
-| [annotate-pr-capture](#annotate-pr-capture) | Film the work in a pull request as live, annotated footage of the running app, and put the video in the PR description. |
+| [annotated-pr-video](#annotated-pr-video) | Film the work in a pull request as live, annotated footage of the running app, and put the video in the PR description. |
 | [annotated-demo-video](#annotated-demo-video) | Record an annotated demo video of a feature or bug from the running app, as proof the work was verified. |
 | [end-grain-boards](#end-grain-boards) | Design end-grain cutting boards with 3D cubes, stars or any geometric pattern: a checked cut list, glue-up and re-cut sequence, diagrams and a photoreal render. |
 | [gta-render](#gta-render) | Turn a photo of people into painted open-world crime-game poster art with a neon sunset or any scene, keeping every face recognisable. |
@@ -22,7 +22,7 @@ Clone the repo and symlink (or copy) the skills you want into `~/.claude/skills/
 ```bash
 git clone https://github.com/seattlecyclist/skills ~/src/skills
 mkdir -p ~/.claude/skills
-ln -s ~/src/skills/annotate-pr-capture ~/.claude/skills/annotate-pr-capture
+ln -s ~/src/skills/annotated-pr-video ~/.claude/skills/annotated-pr-video
 ln -s ~/src/skills/annotated-demo-video ~/.claude/skills/annotated-demo-video
 ln -s ~/src/skills/end-grain-boards ~/.claude/skills/end-grain-boards
 ln -s ~/src/skills/gta-render ~/.claude/skills/gta-render
@@ -37,7 +37,7 @@ the task and it triggers on its own.
 
 ---
 
-## annotate-pr-capture
+## annotated-pr-video
 
 Films what a pull request changed, in the real running app, and puts the video in the PR description. It joins two
 ideas: the ringed and explained callouts of [annotated-demo-video](#annotated-demo-video), and live footage in the style of
@@ -61,27 +61,27 @@ ideas: the ringed and explained callouts of [annotated-demo-video](#annotated-de
 
 A checkout where a discount goes stale when a quantity changes: the bug, the fix, then both at once.
 
-- 🎬 Video: [demo.mp4](annotate-pr-capture/examples/checkout/output/demo.mp4)
-- 🖼 Contact sheet: [sheet.png](annotate-pr-capture/examples/checkout/output/sheet.png)
+- 🎬 Video: [demo.mp4](annotated-pr-video/examples/checkout/output/demo.mp4)
+- 🖼 Contact sheet: [sheet.png](annotated-pr-video/examples/checkout/output/sheet.png)
 
-![Contact sheet of the demo](annotate-pr-capture/examples/checkout/output/sheet.png)
+![Contact sheet of the demo](annotated-pr-video/examples/checkout/output/sheet.png)
 
 ### Usage
 
 Same prerequisites as annotated-demo-video below, plus `gh` 2.99 or later for attaching. Self-test:
 
 ```bash
-bash ~/.claude/skills/annotate-pr-capture/examples/checkout/run.sh /tmp/demo-capture-example
+bash ~/.claude/skills/annotated-pr-video/examples/checkout/run.sh /tmp/demo-capture-example
 ```
 
 Then ask Claude:
 
-> /annotate-pr-capture PR 123, before and after, and add it to the PR description
+> /annotated-pr-video PR 123, before and after, and add it to the PR description
 
 **Which one?** Use this for a PR, or whenever motion matters. Use annotated-demo-video for a frame-by-frame walkthrough that
 comes out identical every time.
 
-Storyboard reference and the other ways to attach: [annotate-pr-capture/SKILL.md](annotate-pr-capture/SKILL.md).
+Storyboard reference and the other ways to attach: [annotated-pr-video/SKILL.md](annotated-pr-video/SKILL.md).
 
 ---
 
