@@ -1,9 +1,9 @@
 ---
-name: annotate-pr-capture
-description: Film the work done in a pull request as a short annotated demo video and put it in the PR description. Live footage of the real running app (cursor, clicks, typing, zoom, sped-up waits) that freezes on each result with the element ringed and explained, before/after played side by side, private data blacked out, and every claim checked against the page while filming. Use for "demo this PR", "record what you built", "add a video to the PR", "before/after video of this change", "annotated demo capture". For a captioned slideshow of stills, or a bug walkthrough with no PR, use annotated-demo-video.
+name: annotated-pr-video
+description: Film the work done in a pull request as a short annotated demo video and put it in the PR description. Live footage of the real running app (cursor, clicks, typing, zoom, sped-up waits) that freezes on each result with the element ringed and explained, before/after played side by side, private data blacked out, and every claim checked against the page while filming. Use for "demo this PR", "record what you built", "add a video to the PR", "before/after video of this change", "annotated PR video". For a captioned slideshow of stills, or a bug walkthrough with no PR, use annotated-demo-video.
 ---
 
-# Annotate PR capture
+# Annotated PR video
 
 A reviewer should see what the PR changed without pulling the branch. The video alternates two things:
 
